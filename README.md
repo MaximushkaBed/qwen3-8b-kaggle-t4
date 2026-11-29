@@ -36,6 +36,8 @@ The public reference comes from `baseline.json` in version 1 of the kit. The low
 | Reserving more GPU memory reduces KV eviction | More in-window completions | `tp-memory` (0.94) versus stock TP2 | Pending GPU measurement |
 | Chunking allows decodes to progress during long prefills | Lower burst TTFT | `tp-chunk-off` versus stock TP2 | Pending GPU measurement |
 | Separating quantization from topology reveals which change helps | Identify where bandwidth or communication dominates | `fp16-tp-matched` → `awq-tp` keeps TP2 and the same scheduler. Then `awq-tp` → `awq-replicas` keeps the AWQ model and per-engine settings | Pending GPU measurement |
+| Reusing a replica's KV blocks can beat strict shortest-queue routing | Higher S1 prefix hits without an S4 load imbalance | `awq-replicas-locality` remembers up to 4,096 first-turn digests after successful responses and allows a warm worker to be one request busier at selection | Pending GPU measurement |
+| Bounding active sequences reduces KV preemption in long document batches | More S2 documents meet 207 s | `awq-replicas-seqs16` admits 16 active sequences per worker versus 64, with the same waiting queue | Pending GPU measurement |
 | Target-verified n-gram proposals can accelerate decode without a second model | Higher S3 goodput if enough proposed tokens are accepted, potential extra work in bursts | `awq-replicas-ngram` versus `awq-replicas`, K=3, maximum lookup length 4 | Pending GPU measurement |
 | Two AWQ replicas can outperform FP16 TP2 on PCIe | Greater goodput at similar quality | First `awq-single` for API and quality, then `awq-replicas` under full load | Pending GPU measurement |
 

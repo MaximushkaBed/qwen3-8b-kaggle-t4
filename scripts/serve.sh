@@ -17,7 +17,7 @@ case "$profile" in
         repo=Qwen/Qwen3-8B
         revision=b968826d9c46dd6066d109eabc6255188de91218
         ;;
-    awq-single|awq-tp|awq-replicas|awq-replicas-ngram)
+    awq-single|awq-tp|awq-replicas|awq-replicas-ngram|awq-replicas-locality|awq-replicas-seqs16)
         repo=Qwen/Qwen3-8B-AWQ
         revision=4da05a8edb55c6046cce958586c33b61da07bb79
         ;;
@@ -41,8 +41,10 @@ if [[ "$profile" == tp-* ]]; then
     exec vllm "${args[@]}" --tensor-parallel-size 2 "${change[@]}" --port 8000
 fi
 export OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+max_seqs=64
+if [[ "$profile" == awq-replicas-seqs16 ]]; then max_seqs=16; fi
 args+=(--max-model-len 16384 --enable-prefix-caching --enable-chunked-prefill
-       --max-num-batched-tokens 2048 --max-num-seqs 64 --gpu-memory-utilization 0.92)
+       --max-num-batched-tokens 2048 --max-num-seqs "$max_seqs" --gpu-memory-utilization 0.92)
 if [[ "$profile" == fp16-tp-matched ]]; then
     exec vllm "${args[@]}" --tensor-parallel-size 2 --port 8000
 fi
@@ -66,6 +68,7 @@ for gpu in 0 1; do
     CUDA_VISIBLE_DEVICES=$gpu vllm "${args[@]}" --port "$((8100+gpu))" &
     pids+=("$!")
 done
+if [[ "$profile" == awq-replicas-locality ]]; then export ROUTING_POLICY=locality; fi
 python -u scripts/router.py &
 pids+=("$!")
 wait -n "${pids[@]}"
