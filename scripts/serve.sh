@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Foreground supervisor. The notebook launcher owns its process group.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+profile=${PROFILE:-awq-replicas}
+cards=$(nvidia-smi --query-gpu=name --format=csv,noheader)
+if [[ $(grep -ci 'T4' <<<"$cards") != 2 ]]; then
+    echo "Expected two NVIDIA T4 GPUs; detected: $cards" >&2
+    exit 1
+fi
+export OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+case "$profile" in
+    baseline)
+        cd "${KIT:?set KIT to the copied contest kit}"
+        exec bash serve_baseline.sh
+        ;;
+    tp-prefix-off|tp-batch|tp-memory|tp-seqs|tp-chunk-off)
+        repo=Qwen/Qwen3-8B
+        revision=b968826d9c46dd6066d109eabc6255188de91218
+        ;;
+    awq-single|awq-replicas)
+        repo=Qwen/Qwen3-8B-AWQ
+        revision=4da05a8edb55c6046cce958586c33b61da07bb79
+        ;;
+    *) echo "Unknown profile: $profile" >&2; exit 2 ;;
+esac
+python -m pip install -q 'vllm==0.34.0'
+model=$(python - "$repo" "$revision" <<'PY'
+import sys
+from huggingface_hub import snapshot_download
+print(snapshot_download(sys.argv[1], revision=sys.argv[2],
+                        allow_patterns=["*.json", "*.safetensors", "*.txt", "*.model", "tokenizer*"]))
+PY
+)
+args=(serve "$model" --host 127.0.0.1 --served-model-name qwen3-8b --dtype half)
+if [[ "$profile" == tp-* ]]; then
+    case "$profile" in
+        tp-prefix-off) change=(--no-enable-prefix-caching) ;;
+        tp-batch) change=(--max-num-batched-tokens 2048) ;;
+        tp-seqs) change=(--max-num-seqs 32) ;;
+        tp-memory) change=(--gpu-memory-utilization 0.94) ;;
+        tp-chunk-off) change=(--no-enable-chunked-prefill) ;;
+    esac
+    exec vllm "${args[@]}" --tensor-parallel-size 2 "${change[@]}" --port 8000
+fi
+args+=(--quantization awq --max-model-len 16384 --enable-prefix-caching --enable-chunked-prefill
+       --max-num-batched-tokens 2048 --max-num-seqs 64 --gpu-memory-utilization 0.92)
+if [[ "$profile" == awq-single ]]; then
+    export CUDA_VISIBLE_DEVICES=0
+    exec vllm "${args[@]}" --port 8000
+fi
+pids=()
+cleanup() {
+    if (( ${#pids[@]} )); then kill "${pids[@]}" 2>/dev/null || true; fi
+}
+trap cleanup EXIT
+for gpu in 0 1; do
+    CUDA_VISIBLE_DEVICES=$gpu vllm "${args[@]}" --port "$((8100+gpu))" &
+    pids+=("$!")
+done
+python -u scripts/router.py &
+pids+=("$!")
+wait -n "${pids[@]}"
+exit 1
