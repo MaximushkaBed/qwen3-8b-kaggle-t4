@@ -1,0 +1,71 @@
+# Qwen3-8B on two Kaggle T4s
+
+The server exposes the OpenAI API on port 8000. The current candidate uses two independent vLLM workers serving the official Qwen3-8B-AWQ checkpoint. Experimental results below distinguish organizer reference numbers from participant measurements.
+
+## Start in a clean notebook
+
+Select **GPU T4 ×2**, enable internet and attach the [contest kit](https://www.kaggle.com/datasets/gefghfhrgbnrtbrtbrt/devops-contest-inference-2xt4). Run this command in a Bash cell. It returns when both engines are healthy and leaves the endpoint running for later cells.
+
+```bash
+origin=$(python -c 'import time; print(time.monotonic())') && git clone -q https://github.com/MaximushkaBed/qwen3-8b-kaggle-t4.git /kaggle/working/qwen3 && git -C /kaggle/working/qwen3 checkout -q 6f46135e9d2ab608f9beb9593dc633d0739e0d1e && python /kaggle/working/qwen3/scripts/launch.py awq-replicas --origin "$origin"
+```
+
+The launcher copies the attached kit to `/kaggle/working/contest-kit`. Code, model downloads, package installation and engine initialization count toward the 900-second readiness budget. Weights are cached outside notebook outputs. The baseline uses the organizers' own installation, download and launch script.
+
+## How requests reach the GPUs
+
+Each AWQ worker sees one T4. The router selects the worker with fewer outstanding requests. On a tie, it hashes the first user turn, or the first part of a completion prompt. Follow-up turns can therefore reuse cached attention keys and values when both workers have capacity. The common system prompt can be cached on both cards. Requests stay assigned until the response finishes or the client disconnects. The router forwards the original JSON and streams bytes from vLLM as they arrive, including the engine's terminal usage event. It does no token counting or model selection.
+
+The two workers use FP16 activations, 4-bit weights, the same checkpoint and the same sampling implementation. Each has a 16,384-token context limit, a 2,048-token scheduler budget per iteration, a 64-sequence cap and a 0.92 GPU memory utilization target. These are candidate settings. Chunked prefill is intended to keep long input batches from stalling active decodes. Independent replicas avoid tensor-parallel communication across PCIe at the cost of duplicating the weights.
+
+## Measurements
+
+| Run | S1 good/min | S2 good/min | S3 good/min | S4 good/min | Public accuracy | Score |
+|---|---:|---:|---:|---:|---:|---:|
+| Organizers' published FP16 TP2 reference | 54.50 | 3.30 | 2.20 | 55.00 | 226/300 (75.33%) | 0 by definition |
+
+The public reference comes from `baseline.json` in version 1 of the kit. The lowest passing public accuracy against that reference is 217/300. The benchmark also requires at least +20 score, and each T4 must average at least 50% utilization in S1, S2 and S4. A same-session baseline and candidate run are needed to establish the participant's speedup.
+
+| Hypothesis | Expected effect | Test | Observation and conclusion |
+|---|---|---|---|
+| A 2,048-token iteration budget reduces prefill interference | Better TTFT during bursts, possible S2 regression | `tp-batch` versus stock TP2 | Pending GPU measurement |
+| Prefix reuse reduces repeated prefill | Better S1/S4 goodput | `tp-prefix-off` versus stock TP2 with prefix caching | Pending GPU measurement |
+| Restricting batch concurrency avoids long decode steps | Lower TPOT at peak concurrency | `tp-seqs` (32 sequences) versus stock TP2 | Pending GPU measurement |
+| Reserving more GPU memory reduces KV eviction | More in-window completions | `tp-memory` (0.94) versus stock TP2 | Pending GPU measurement |
+| Chunking allows decodes to progress during long prefills | Lower burst TTFT | `tp-chunk-off` versus stock TP2 | Pending GPU measurement |
+| Two AWQ replicas can outperform FP16 TP2 on PCIe | Greater goodput at similar quality | First `awq-single` for API and quality, then `awq-replicas` under full load | Pending GPU measurement |
+
+### Reproduce an experiment
+
+From the checked-out repository on Kaggle:
+
+```bash
+python scripts/check_api.py
+python scripts/measure.py
+```
+
+`check_api.py` exercises both generation endpoints, streaming and non-streaming, checks 32 requested tokens against the engine's usage, and prints first/last text arrival times. `measure.py` runs the unchanged public quality client at concurrency 32, then runs the official load client once in S3 → S1 → S2 → S4 order. It stores quality, per-request records, the published-reference score, server and client logs, per-GPU telemetry, package versions, git revision, kit hashes and readiness time under `/kaggle/working/results/<timestamp>-<profile>/`. GPU means use samples between the printed start and the earlier of scenario completion or the scoring-window end. This matters for S2 because its fixed ten-minute denominator can exceed the actual batch duration.
+
+To test wiring, use `python scripts/measure.py --smoke`. This saves a scaled load run in a separate directory and skips scoring. To compare two full runs in the same Kaggle session:
+
+```bash
+python scripts/launch.py --stop    # if a candidate is already running
+python scripts/launch.py baseline
+baseline=$(python -c 'import json; print(json.load(open("/tmp/qwen3-contest-active.json"))["folder"])')
+python scripts/measure.py
+python scripts/launch.py --stop
+python scripts/launch.py awq-replicas
+python scripts/measure.py --baseline "$baseline"
+```
+
+### Failed runs
+
+The first trial stopped before executing any code because the notebook lacked a Python kernelspec. The next trial reached the first code cell but failed to resolve github.com at about 45 seconds. Neither produced an inference measurement.
+
+## Sources and licenses
+
+- vLLM 0.34.0, the OpenAI serving implementation and scheduler. [Source and Apache-2.0 license](https://github.com/vllm-project/vllm/tree/v0.34.0)
+- Official Qwen checkpoints, both Apache-2.0. The baseline uses [Qwen3-8B, revision b968826](https://huggingface.co/Qwen/Qwen3-8B/tree/b968826d9c46dd6066d109eabc6255188de91218). Replicas use [Qwen3-8B-AWQ, revision 4da05a8](https://huggingface.co/Qwen/Qwen3-8B-AWQ/tree/4da05a8edb55c6046cce958586c33b61da07bb79), the publisher's INT4 safetensors. No participant-prepared weights are required.
+- aiohttp for HTTP proxying and benchmark clients, Apache-2.0. [Source and license](https://github.com/aio-libs/aiohttp)
+- Hugging Face Hub and Transformers for public snapshots and tokenization, and Apache Arrow for benchmark Parquet input, all Apache-2.0. [Hub](https://github.com/huggingface/huggingface_hub) · [Transformers](https://github.com/huggingface/transformers) · [Arrow](https://github.com/apache/arrow)
+- The organizers supply the unchanged benchmark code, settings and data references as an attached Kaggle Dataset with the license label “Other (specified in description)”. [Contest kit](https://www.kaggle.com/datasets/gefghfhrgbnrtbrtbrt/devops-contest-inference-2xt4)
