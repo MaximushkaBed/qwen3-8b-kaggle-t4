@@ -17,7 +17,7 @@ case "$profile" in
         repo=Qwen/Qwen3-8B
         revision=b968826d9c46dd6066d109eabc6255188de91218
         ;;
-    awq-single|awq-tp|awq-replicas|awq-replicas-ngram|awq-replicas-locality|awq-replicas-seqs16)
+    awq-single|awq-tp|awq-replicas|awq-replicas-ngram|awq-replicas-locality|awq-replicas-seqs16|awq-replicas-kv8)
         repo=Qwen/Qwen3-8B-AWQ
         revision=4da05a8edb55c6046cce958586c33b61da07bb79
         ;;
@@ -51,6 +51,9 @@ fi
 args+=(--quantization awq)
 if [[ "$profile" == awq-tp ]]; then
     exec vllm "${args[@]}" --tensor-parallel-size 2 --port 8000
+fi
+if [[ "$profile" == awq-replicas-kv8 ]]; then
+    args+=(--kv-cache-dtype int8_per_token_head)
 fi
 if [[ "$profile" == awq-replicas-ngram ]]; then
     args+=(--speculative-config '{"method":"ngram","num_speculative_tokens":3,"prompt_lookup_max":4}')
