@@ -13,11 +13,11 @@ case "$profile" in
         cd "${KIT:?set KIT to the copied contest kit}"
         exec bash serve_baseline.sh
         ;;
-    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|pp2)
+    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|pp2)
         repo=Qwen/Qwen3-8B
         revision=b968826d9c46dd6066d109eabc6255188de91218
         ;;
-    awq-single|awq-replicas)
+    awq-single|awq-tp|awq-replicas|awq-replicas-ngram)
         repo=Qwen/Qwen3-8B-AWQ
         revision=4da05a8edb55c6046cce958586c33b61da07bb79
         ;;
@@ -48,8 +48,18 @@ if [[ "$profile" == tp-* ]]; then
     exec vllm "${args[@]}" --tensor-parallel-size 2 "${change[@]}" --port 8000
 fi
 export OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
-args+=(--quantization awq --max-model-len 16384 --enable-prefix-caching --enable-chunked-prefill
+args+=(--max-model-len 16384 --enable-prefix-caching --enable-chunked-prefill
        --max-num-batched-tokens 2048 --max-num-seqs 64 --gpu-memory-utilization 0.92)
+if [[ "$profile" == fp16-tp-matched ]]; then
+    exec vllm "${args[@]}" --tensor-parallel-size 2 --port 8000
+fi
+args+=(--quantization awq)
+if [[ "$profile" == awq-tp ]]; then
+    exec vllm "${args[@]}" --tensor-parallel-size 2 --port 8000
+fi
+if [[ "$profile" == awq-replicas-ngram ]]; then
+    args+=(--speculative-config '{"method":"ngram","num_speculative_tokens":3,"prompt_lookup_max":4}')
+fi
 if [[ "$profile" == awq-single ]]; then
     export CUDA_VISIBLE_DEVICES=0
     exec vllm "${args[@]}" --port 8000

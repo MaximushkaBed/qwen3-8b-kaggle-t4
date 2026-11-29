@@ -10,6 +10,7 @@ import subprocess
 import sys
 import threading
 import time
+from urllib.request import urlopen
 
 from launch import KIT, STATE
 
@@ -42,6 +43,25 @@ def run(command, logfile, callback=None):
             raise subprocess.CalledProcessError(proc.returncode, command)
 
 
+def snapshot_metrics(folder, ports, scenario, phase, marker_time):
+    keys = ("vllm:prefix_cache_", "vllm:num_preemptions", "vllm:num_requests_",
+            "vllm:kv_cache_usage_perc", "vllm:spec_decode_", "vllm:generation_tokens",
+            "vllm:prompt_tokens", "vllm:request_queue_time_seconds",
+            "vllm:request_prefill_time_seconds", "vllm:request_decode_time_seconds")
+    with (folder / "engine-metrics.jsonl").open("a") as log:
+        for port in ports:
+            record = dict(scenario=scenario, phase=phase, port=port, marker_time=marker_time,
+                          sampled_at=time.monotonic())
+            try:
+                with urlopen(f"http://127.0.0.1:{port}/metrics", timeout=2) as response:
+                    lines = response.read().decode().splitlines()
+                record["observations"] = [line for line in lines if line.startswith(keys)
+                                          and "_bucket{" not in line]
+            except OSError as exc:
+                record["error"] = str(exc)
+            log.write(json.dumps(record) + "\n")
+
+
 def measure(smoke, baseline, quality_only=False):
     state = json.loads(STATE.read_text())
     folder = Path(state["folder"])
@@ -63,14 +83,19 @@ def measure(smoke, baseline, quality_only=False):
             return
 
     spans = {}
+    ports = (8100, 8101) if state["profile"].startswith("awq-replicas") else (8000,)
+    metrics = ThreadPoolExecutor(max_workers=1)
+    snapshots = []
     def marker(line, stamp):
         start = re.match(r"== (S[1-4]): window (\d+) s", line)
         end = re.match(r"\s+(S[1-4]): \d+ requests,", line)
         if start:
             spans[start[1]] = [stamp, stamp + int(start[2])]
+            snapshots.append(metrics.submit(snapshot_metrics, folder, ports, start[1], "start", stamp))
         if end:
             span = spans[end[1]]
             span[1] = min(stamp, span[1])
+            snapshots.append(metrics.submit(snapshot_metrics, folder, ports, end[1], "end", stamp))
 
     samples = []
     done = threading.Event()
@@ -84,7 +109,10 @@ def measure(smoke, baseline, quality_only=False):
     finally:
         done.set()
         pool.shutdown()
+        metrics.shutdown()
         monitor.result()
+        for snapshot in snapshots:
+            snapshot.result()
     gpu_summary = {}
     for sc, (start, end) in spans.items():
         gpu_summary[sc] = {}

@@ -42,7 +42,7 @@ if __name__ == "__main__":
     failures = []
     single_failed = False
     for profile in args.profiles:
-        if profile == "awq-replicas" and single_failed:
+        if profile.startswith("awq-") and profile != "awq-single" and single_failed:
             print("Skipping replicas because the single-worker preflight failed", flush=True)
             continue
         try:
