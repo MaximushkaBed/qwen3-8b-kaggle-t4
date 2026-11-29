@@ -52,6 +52,7 @@ class Router:
         else:
             worker = 0
         self.active[worker] += 1
+        out = None
         try:
             headers = {"Content-Type": "application/json", "Accept-Encoding": "identity"}
             async with self.http.request(request.method, self.origins[worker] + request.path,
@@ -65,7 +66,7 @@ class Router:
                 await out.write_eof()
                 return out
         except (aiohttp.ClientError, TimeoutError):
-            if 'out' in locals() and out.prepared:
+            if out is not None and out.prepared:
                 if request.transport:
                     request.transport.close()
                 raise

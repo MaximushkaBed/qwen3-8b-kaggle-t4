@@ -1,7 +1,9 @@
 """Run the unchanged contest clients and align GPU samples with their scenario markers."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import csv
 import json
+from pathlib import Path
 import re
 import statistics
 import subprocess
@@ -9,7 +11,7 @@ import sys
 import threading
 import time
 
-from launch import KIT, STATE, Path
+from launch import KIT, STATE
 
 
 def sample(stop, samples, path):
@@ -70,8 +72,8 @@ def measure(smoke, baseline):
 
     samples = []
     done = threading.Event()
-    monitor = threading.Thread(target=sample, args=(done, samples, folder / "gpu.csv"))
-    monitor.start()
+    pool = ThreadPoolExecutor(max_workers=1)
+    monitor = pool.submit(sample, done, samples, folder / "gpu.csv")
     try:
         cmd = [sys.executable, "-u", "loadgen.py", "--out", folder / "run.json"]
         if smoke:
@@ -79,7 +81,8 @@ def measure(smoke, baseline):
         run(cmd, folder / "loadgen.log", marker)
     finally:
         done.set()
-        monitor.join()
+        pool.shutdown()
+        monitor.result()
     gpu_summary = {}
     for sc, (start, end) in spans.items():
         gpu_summary[sc] = {}
