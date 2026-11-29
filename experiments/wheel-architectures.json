@@ -1,0 +1,128 @@
+{
+  "wheel": "vllm-0.34.0-cp38-abi3-manylinux_2_28_x86_64.whl",
+  "sha256": "79ca4b3cd74aec08c4bf476bdf0cb15735b605ae5368526a2faae1e30f044ca2",
+  "tools": "nvidia_cuda_cuobjdump-13.5.37-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "libraries": {
+    "vllm/_C_stable_libtorch.abi3.so": {
+      "-lelf": [
+        "sm_100",
+        "sm_120",
+        "sm_75",
+        "sm_80",
+        "sm_86",
+        "sm_89",
+        "sm_90",
+        "sm_90a"
+      ],
+      "-lptx": [
+        "sm_80",
+        "sm_89",
+        "sm_90"
+      ],
+      "sm75_marlin_symbols": 314,
+      "sm75_marlin_examples": [
+        "FUNC          GLOBAL  DEFAULT    ENTRY                                _ZN6marlin6MarlinILl1125899906910725ELl562949953487106ELl1125899906910725ELl2814749767172868ELi128ELi4ELi4ELi8ELb0ELi2ELi1ELb0EEEvPK4int4S3_PS1_S4_S3_S3_PKfS3_iiiiPibbbi",
+        "FUNC          GLOBAL  DEFAULT    ENTRY                                _ZN6marlin6MarlinILl1125899906910725ELl562949953487106ELl1125899906910725ELl2814749767172868ELi128ELi4ELi8ELi4ELb0ELi2ELi1ELb0EEEvPK4int4S3_PS1_S4_S3_S3_PKfS3_iiiiPibbbi",
+        "FUNC          GLOBAL  DEFAULT    ENTRY                                _ZN6marlin6MarlinILl1125899906910725ELl562949953487106ELl1125899906910725ELl2814749767172868ELi256ELi4ELi16ELi4ELb0ELi2ELi1ELb0EEEvPK4int4S3_PS1_S4_S3_S3_PKfS3_iiiiPibbbi",
+        "FUNC          GLOBAL  DEFAULT    ENTRY                                _ZN6marlin6MarlinILl1125899906910725ELl562949953487106ELl1125899906910725ELl2814749767172868ELi128ELi3ELi4ELi8ELb0ELi2ELi1ELb0EEEvPK4int4S3_PS1_S4_S3_S3_PKfS3_iiiiPibbbi",
+        "FUNC          GLOBAL  DEFAULT    ENTRY                                _ZN6marlin6MarlinILl1125899906910725ELl562949953487106ELl1125899906910725ELl2814749767172868ELi128ELi3ELi8ELi4ELb0ELi2ELi1ELb0EEEvPK4int4S3_PS1_S4_S3_S3_PKfS3_iiiiPibbbi",
+        "FUNC          GLOBAL  DEFAULT    ENTRY                                _ZN6marlin6MarlinILl1125899906910725ELl562949953487106ELl1125899906910725ELl2814749767172868ELi256ELi3ELi16ELi4ELb0ELi2ELi1ELb0EEEvPK4int4S3_PS1_S4_S3_S3_PKfS3_iiiiPibbbi",
+        "FUNC          GLOBAL  DEFAULT    ENTRY                                _ZN6marlin6MarlinILl1125899906910725ELl562949953487106ELl1125899906910725ELl2814749767172868ELi128ELi2ELi4ELi8ELb0ELi2ELi1ELb0EEEvPK4int4S3_PS1_S4_S3_S3_PKfS3_iiiiPibbbi",
+        "FUNC          GLOBAL  DEFAULT    ENTRY                                _ZN6marlin6MarlinILl1125899906910725ELl562949953487106ELl1125899906910725ELl2814749767172868ELi128ELi2ELi8ELi4ELb0ELi2ELi1ELb0EEEvPK4int4S3_PS1_S4_S3_S3_PKfS3_iiiiPibbbi",
+        "FUNC          GLOBAL  DEFAULT    ENTRY                                _ZN6marlin6MarlinILl1125899906910725ELl562949953487106ELl1125899906910725ELl2814749767172868ELi256ELi2ELi16ELi4ELb0ELi2ELi1ELb0EEEvPK4int4S3_PS1_S4_S3_S3_PKfS3_iiiiPibbbi",
+        "FUNC          GLOBAL  DEFAULT    ENTRY                                _ZN6marlin6MarlinILl1125899906910725ELl562949953487106ELl1125899906910725ELl2814749767172868ELi128ELi1ELi4ELi8ELb0ELi2ELi1ELb0EEEvPK4int4S3_PS1_S4_S3_S3_PKfS3_iiiiPibbbi",
+        "FUNC          GLOBAL  DEFAULT    ENTRY                                _ZN6marlin6MarlinILl1125899906910725ELl562949953487106ELl1125899906910725ELl2814749767172868ELi128ELi1ELi8ELi4ELb0ELi2ELi1ELb0EEEvPK4int4S3_PS1_S4_S3_S3_PKfS3_iiiiPibbbi",
+        "FUNC          GLOBAL  DEFAULT    ENTRY                                _ZN6marlin6MarlinILl1125899906910725ELl562949953487106ELl1125899906910725ELl2814749767172868ELi256ELi1ELi8ELi8ELb0ELi2ELi1ELb0EEEvPK4int4S3_PS1_S4_S3_S3_PKfS3_iiiiPibbbi"
+      ]
+    },
+    "vllm/_deepselect_C.abi3.so": {
+      "-lelf": [
+        "sm_100"
+      ],
+      "-lptx": []
+    },
+    "vllm/_flashkda_C.abi3.so": {
+      "-lelf": [
+        "sm_100",
+        "sm_120",
+        "sm_90a"
+      ],
+      "-lptx": []
+    },
+    "vllm/_flashmla_C.abi3.so": {
+      "-lelf": [
+        "sm_100",
+        "sm_90a"
+      ],
+      "-lptx": []
+    },
+    "vllm/_flashmla_extension_C.abi3.so": {
+      "-lelf": [
+        "sm_100",
+        "sm_90a"
+      ],
+      "-lptx": []
+    },
+    "vllm/_moe_C_stable_libtorch.abi3.so": {
+      "-lelf": [
+        "sm_100",
+        "sm_120",
+        "sm_75",
+        "sm_80",
+        "sm_86",
+        "sm_89",
+        "sm_90"
+      ],
+      "-lptx": [
+        "sm_80"
+      ]
+    },
+    "vllm/cumem_allocator.abi3.so": {
+      "-lelf": [],
+      "-lptx": []
+    },
+    "vllm/fs_io_C.abi3.so": {
+      "-lelf": [],
+      "-lptx": []
+    },
+    "vllm/spinloop.abi3.so": {
+      "-lelf": [],
+      "-lptx": []
+    },
+    "vllm/third_party/deep_gemm/_C_extension.abi3.so": {
+      "-lelf": [],
+      "-lptx": []
+    },
+    "vllm/vllm_flash_attn/_vllm_fa2_C.abi3.so": {
+      "-lelf": [
+        "sm_80"
+      ],
+      "-lptx": [
+        "sm_80"
+      ]
+    },
+    "vllm/vllm_flash_attn/_vllm_fa3_C.abi3.so": {
+      "-lelf": [
+        "sm_90a"
+      ],
+      "-lptx": []
+    },
+    "torch/lib/libtorch_cuda.so": {
+      "wheel": "torch-2.14.0-cp313-cp313-manylinux_2_28_x86_64.whl",
+      "-lelf": [
+        "sm_100",
+        "sm_100a",
+        "sm_103",
+        "sm_120",
+        "sm_120a",
+        "sm_121a",
+        "sm_75",
+        "sm_80",
+        "sm_86",
+        "sm_89",
+        "sm_90",
+        "sm_90a"
+      ]
+    }
+  }
+}
