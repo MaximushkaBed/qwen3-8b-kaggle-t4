@@ -18,14 +18,14 @@ from launch import KIT, STATE
 def sample(stop, samples, path):
     with path.open("w", newline="") as stream:
         writer = csv.writer(stream)
-        writer.writerow(["monotonic_s", "gpu", "util_percent", "memory_MiB"])
+        writer.writerow(["monotonic_s", "gpu", "util_percent", "memory_MiB", "sm_clock_MHz", "power_W", "temperature_C"])
         while not stop.is_set():
-            output = subprocess.check_output(["nvidia-smi", "--query-gpu=index,utilization.gpu,memory.used",
+            output = subprocess.check_output(["nvidia-smi", "--query-gpu=index,utilization.gpu,memory.used,clocks.current.sm,power.draw,temperature.gpu",
                                               "--format=csv,noheader,nounits"], text=True)
             stamp = time.monotonic()
-            for gpu, util, memory in csv.reader(output.splitlines(), skipinitialspace=True):
+            for gpu, util, memory, clock, power, temperature in csv.reader(output.splitlines(), skipinitialspace=True):
                 row = (stamp, int(gpu), int(util), int(memory))
-                writer.writerow(row)
+                writer.writerow((*row, clock, power, temperature))
                 samples.append(row)
             stream.flush()
             stop.wait(1)
