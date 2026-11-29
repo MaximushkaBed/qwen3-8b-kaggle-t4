@@ -18,6 +18,8 @@ Each AWQ worker sees one T4. The router selects the worker with fewer outstandin
 
 The two workers use FP16 activations, 4-bit weights, the same checkpoint and the same sampling implementation. Each has a 16,384-token context limit, a 2,048-token scheduler budget per iteration, a 64-sequence cap and a 0.92 GPU memory utilization target. These are candidate settings. Chunked prefill is intended to keep long input batches from stalling active decodes. Independent replicas avoid tensor-parallel communication across PCIe at the cost of duplicating the weights.
 
+The [Russian engineering review](docs/research-ru.md) derives KV capacity and score limits, compares serving architectures, and links the relevant papers and vLLM implementation.
+
 ## Measurements
 
 | Run | S1 good/min | S2 good/min | S3 good/min | S4 good/min | Public accuracy | Score |
