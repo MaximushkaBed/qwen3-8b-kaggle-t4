@@ -1,0 +1,13 @@
+{
+  "wheels": 199,
+  "platform_python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "model": "/kaggle/input/datasets/raufrahim/qwen3-8b-awq/Qwen3-8B-AWQ",
+  "verified_weight_read_seconds": 44.36884667600003,
+  "isolated_install_seconds": 270.546909471,
+  "versions": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0",
+    "transformers": "5.22.2",
+    "aiohttp": "3.14.5"
+  }
+}

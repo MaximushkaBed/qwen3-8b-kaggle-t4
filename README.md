@@ -16,6 +16,8 @@ The launcher copies the attached kit to `/kaggle/working/contest-kit`. Code, mod
 
 A private Kaggle CPU run resolved vLLM 0.34.0 into **199 Linux wheels, 4.21 GB in total, in 125 seconds** including SHA-256 generation. The startup script recognizes the attached wheel manifest and asks pip to install from local wheels. It falls back to public PyPI when the cache is absent or incompatible. The preparation duration measures the CPU packaging task. GPU readiness is measured separately. [Wheel preparation notebook](https://www.kaggle.com/code/wefffwe/qwen3-t4-wheel-cache)
 
+A second Kaggle CPU session with internet disabled verified the mounted checkpoint bytes in **44.37 s**, then installed all dependencies into an empty directory in **270.55 s**. Both operations together took **314.92 s**. Engine initialization and first GPU health response still require timing on the T4 pair. [Offline run](https://www.kaggle.com/code/wefffwe/qwen3-t4-offline-preflight) · [Raw measurements](experiments/offline-preflight.json) · [Wheel versions and SHA-256](experiments/wheel-manifest.json)
+
 ## How requests reach the GPUs
 
 Each AWQ worker sees one T4. The router selects the worker with fewer outstanding requests. On a tie, it hashes the first user turn, or the first part of a completion prompt. Follow-up turns can therefore reuse cached attention keys and values when both workers have capacity. The common system prompt can be cached on both cards. Requests stay assigned until the response finishes or the client disconnects. The router forwards the original JSON and streams bytes from vLLM as they arrive, including the engine's terminal usage event. It does no token counting or model selection.
