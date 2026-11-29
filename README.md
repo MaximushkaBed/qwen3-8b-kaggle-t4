@@ -71,6 +71,10 @@ python scripts/measure.py --baseline "$baseline"
 
 To collect the organizer baseline, a TP batch-budget trial, the single-card AWQ API/quality preflight and the dual-replica trial consecutively, run `python scripts/paired.py` in a fresh two-T4 session. Each full candidate is scored against both references. Individual profiles can be passed as positional arguments.
 
+### CPU tokenizer check
+
+Using the pinned FP16 tokenizer and its official chat template, the kit’s public system prompt contains 402 tokens. Two different test questions after that prompt shared 410 leading tokens including the chat framing. At a 16-token cache block size that covers 25 complete blocks. The template with `enable_thinking=false` inserts an empty closed thinking segment before generation. These observations validate the template and establish the maximum common prefix for those two probes. Actual cache hits and generated answers require the running server.
+
 ### Failed runs
 
 The first trial stopped before executing any code because the notebook lacked a Python kernelspec. The next trial reached the first code cell but failed to resolve github.com at about 45 seconds. A separate launch of the AWQ notebook also stopped at DNS resolution. The diagnostic trial found the contest kit mounted but reported `torch 2.11.0+cpu`, no `nvidia-smi`, and DNS failures for GitHub, Hugging Face and PyPI despite the saved T4 ×2 and internet settings. None of these runs reached model inference.
