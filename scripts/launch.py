@@ -98,14 +98,17 @@ def start(profile, origin):
     with log_path.open("w") as log:
         proc = subprocess.Popen(["bash", str(ROOT / "scripts/serve.sh")], env=env,
                                 stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
-    state = {"profile": profile, "folder": str(folder), "pid": proc.pid,
+    # The clean-start contest limit applies to the submission. Allow the
+    # unchanged reference script extra time for its larger FP16 download.
+    deadline = 1800 if profile == "baseline" else DEADLINE_S
+    state = {"profile": profile, "folder": str(folder), "pid": proc.pid, "startup_budget_s": deadline,
              "commit": commit, "session": session, "kit_sha256": kit_sha256}
     def record():
         (folder / "launch.json").write_text(json.dumps(state, indent=2))
     try:
         STATE.write_text(json.dumps(state))
         record()
-        while time.monotonic() - origin < DEADLINE_S:
+        while time.monotonic() - origin < deadline:
             if proc.poll() is not None:
                 code = proc.returncode
                 how = f"signal {-code} ({signal.strsignal(-code)})" if code < 0 else f"exit code {code}"
@@ -121,7 +124,7 @@ def start(profile, origin):
             except (OSError, http.client.HTTPException):
                 pass
             time.sleep(2)
-        raise TimeoutError(f"{profile!r} was not ready within the {DEADLINE_S}-second budget; see {log_path}")
+        raise TimeoutError(f"{profile!r} was not ready within the {deadline}-second budget; see {log_path}")
     except BaseException as exc:
         terminate(proc.pid)
         STATE.unlink(missing_ok=True)

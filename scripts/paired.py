@@ -9,6 +9,7 @@ import time
 from launch import KIT, STATE, start, stop
 
 HERE = Path(__file__).resolve().parent
+TRIAL_ERRORS = (RuntimeError, TimeoutError, subprocess.CalledProcessError)
 
 
 def run(script, *args):
@@ -49,8 +50,13 @@ if __name__ == "__main__":
     target = "awq-replicas"
     if spec in args.profiles and target not in args.profiles[:args.profiles.index(spec)]:
         parser.error("Place awq-replicas before awq-replicas-eagle3 for a matched greedy check")
-    reference = evaluate("baseline")
     failures = []
+    try:
+        reference = evaluate("baseline")
+    except TRIAL_ERRORS as exc:
+        reference = None
+        failures.append("baseline")
+        print(f"Baseline failed: {exc}. Continuing with the published reference.", flush=True)
     single_failed = False
     token_reference = None
     for profile in args.profiles:
@@ -58,7 +64,7 @@ if __name__ == "__main__":
             print("Skipping replicas because the single-worker preflight failed", flush=True)
             continue
         try:
-            print(f"Starting {profile} after baseline {reference.name}", flush=True)
+            print(f"Starting {profile} against {reference.name if reference else 'published baseline'}", flush=True)
             if profile == spec and token_reference is None:
                 raise RuntimeError("The matched AWQ target failed before saving its greedy tokens")
             capture_tokens = spec in args.profiles and profile in (target, spec)
@@ -67,12 +73,15 @@ if __name__ == "__main__":
                 token_reference = folder / "greedy-tokens.json"
             if profile == "awq-single":
                 margin = json.loads((KIT / "contest.json").read_text())["quality_margin"]
-                baseline_acc = json.loads((reference / "quality.json").read_text())["acc"]
+                if reference:
+                    baseline_acc = json.loads((reference / "quality.json").read_text())["acc"]
+                else:
+                    baseline_acc = json.loads((KIT / "baseline.json").read_text())["quality_acc"]
                 acc = json.loads((folder / "quality.json").read_text())["acc"]
                 if acc < baseline_acc - margin:
                     raise RuntimeError(f"Single-worker accuracy {acc:.3%}, baseline {baseline_acc:.3%}, "
                                        f"allowed drop {margin:.1%}")
-        except (RuntimeError, TimeoutError, subprocess.CalledProcessError) as exc:
+        except TRIAL_ERRORS as exc:
             print(f"{profile}: {exc}", flush=True)
             failures.append(profile)
             if profile == "awq-single":
