@@ -8,7 +8,6 @@ if [[ $(grep -ci 'T4' <<<"$cards") != 2 ]]; then
     echo "Expected two NVIDIA T4 GPUs; detected: $cards" >&2
     exit 1
 fi
-export OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
 case "$profile" in
     baseline)
         cd "${KIT:?set KIT to the copied contest kit}"
@@ -37,13 +36,14 @@ args=(serve "$model" --host 127.0.0.1 --served-model-name qwen3-8b --dtype half)
 if [[ "$profile" == tp-* ]]; then
     case "$profile" in
         tp-prefix-off) change=(--no-enable-prefix-caching) ;;
-        tp-batch) change=(--max-num-batched-tokens 2048) ;;
+        tp-batch) change=(--max-num-batched-tokens 4096) ;;
         tp-seqs) change=(--max-num-seqs 32) ;;
         tp-memory) change=(--gpu-memory-utilization 0.94) ;;
         tp-chunk-off) change=(--no-enable-chunked-prefill) ;;
     esac
     exec vllm "${args[@]}" --tensor-parallel-size 2 "${change[@]}" --port 8000
 fi
+export OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
 args+=(--quantization awq --max-model-len 16384 --enable-prefix-caching --enable-chunked-prefill
        --max-num-batched-tokens 2048 --max-num-seqs 64 --gpu-memory-utilization 0.92)
 if [[ "$profile" == awq-single ]]; then

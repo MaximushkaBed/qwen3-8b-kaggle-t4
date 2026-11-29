@@ -28,12 +28,14 @@ The public reference comes from `baseline.json` in version 1 of the kit. The low
 
 | Hypothesis | Expected effect | Test | Observation and conclusion |
 |---|---|---|---|
-| A 2,048-token iteration budget reduces prefill interference | Better TTFT during bursts, possible S2 regression | `tp-batch` versus stock TP2 | Pending GPU measurement |
+| A 4,096-token iteration budget admits longer prefills | Better S2 goodput, possible S1/S4 TTFT regression | `tp-batch` versus stock TP2 | Pending GPU measurement |
 | Prefix reuse reduces repeated prefill | Better S1/S4 goodput | `tp-prefix-off` versus stock TP2 with prefix caching | Pending GPU measurement |
 | Restricting batch concurrency avoids long decode steps | Lower TPOT at peak concurrency | `tp-seqs` (32 sequences) versus stock TP2 | Pending GPU measurement |
 | Reserving more GPU memory reduces KV eviction | More in-window completions | `tp-memory` (0.94) versus stock TP2 | Pending GPU measurement |
 | Chunking allows decodes to progress during long prefills | Lower burst TTFT | `tp-chunk-off` versus stock TP2 | Pending GPU measurement |
 | Two AWQ replicas can outperform FP16 TP2 on PCIe | Greater goodput at similar quality | First `awq-single` for API and quality, then `awq-replicas` under full load | Pending GPU measurement |
+
+vLLM 0.34.0 already enables prefix caching and chunked prefill. Its default OpenAI serving budget for a T4 is 2,048 tokens. The TP trial doubles it to 4,096 while keeping the other launch settings from the baseline. [vLLM engine defaults](https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/engine/arg_utils.py)
 
 ### Reproduce an experiment
 
