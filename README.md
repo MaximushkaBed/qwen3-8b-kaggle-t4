@@ -33,6 +33,9 @@ The [Russian engineering review](docs/research-ru.md) derives KV capacity and sc
 | Run | S1 good/min | S2 good/min | S3 good/min | S4 good/min | Public accuracy | Score |
 |---|---:|---:|---:|---:|---:|---:|
 | Organizers' published FP16 TP2 reference | 54.50 | 3.30 | 2.20 | 55.00 | 226/300 (75.33%) | 0 by definition |
+| AWQ replicas, clean Kaggle run v5 | 66.50 | 3.00 | 4.00 | 72.00 | 217/300 (72.33%) | **+24.5** against the published reference |
+
+The clean version 5 run reached health in 390.7 s. Per-card mean utilization was 100% and 100% in S1, 100% and 93.41% in S2, and 98.25% and 99.12% in S4. Thirty of 64 S2 requests finished within 207 s. The FP16 control in the separate paired trial scored 227/300, giving a quality floor of 218/300 for that comparison. The AWQ result from the clean run is one question below that floor. [Complete Kaggle run](https://www.kaggle.com/code/wefffwe/qwen3-8b-inference-on-two-t4s)
 
 The public reference comes from `baseline.json` in version 1 of the kit. The lowest passing public accuracy against that reference is 217/300. The benchmark also requires at least +20 score, and each T4 must average at least 50% utilization in S1, S2 and S4. A same-session baseline and candidate run are needed to establish the participant's speedup.
 
@@ -51,7 +54,7 @@ The public reference comes from `baseline.json` in version 1 of the kit. The low
 | Bounding active sequences reduces KV preemption in long document batches | More S2 documents meet 207 s | `awq-replicas-seqs16` admits 16 active sequences per worker versus 64, with the same waiting queue | Pending GPU measurement |
 | Target-verified n-gram proposals can accelerate decode without a second model | Higher S3 goodput if enough proposed tokens are accepted, potential extra work in bursts | `awq-replicas-ngram` versus `awq-replicas`, K=3, maximum lookup length 4 | Pending GPU measurement |
 | The target and draft could share the input embedding if both store the same FP16 inference values | Save 1.16 GiB per replica | Compared all 622,329,856 entries of the pinned AWQ and Red Hat head on Kaggle CPU, after conversion to FP16 | 622,271,839 entries differed. Maximum absolute difference 0.1171875. Keep the original head embedding in the matched trial. [Raw comparison](experiments/eagle3-embeddings.json) |
-| Two AWQ replicas can outperform FP16 TP2 on PCIe | Greater goodput at similar quality | First `awq-single` for API and quality, then `awq-replicas` under full load | Pending GPU measurement |
+| Two AWQ replicas can outperform FP16 TP2 on PCIe | Greater goodput at similar quality | First `awq-single` for API and quality, then `awq-replicas` under full load | +24.5 on the clean run. S1, S3 and S4 improved. S2 fell to 3.00 good/min. Quality was exactly at the published floor. |
 
 vLLM 0.34.0 already enables prefix caching and chunked prefill. Its default OpenAI serving budget for a T4 is 2,048 tokens. The TP trial doubles it to 4,096 while keeping the other launch settings from the baseline. [vLLM engine defaults](https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/engine/arg_utils.py)
 
