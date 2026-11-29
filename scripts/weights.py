@@ -1,4 +1,4 @@
-"""Resolve a pinned checkpoint, verifying the public Kaggle AWQ mirror when mounted."""
+"""Resolve a pinned checkpoint and verify mounted mirrors before loading them."""
 import hashlib
 import json
 from pathlib import Path
@@ -17,17 +17,26 @@ def matches(folder, files):
 
 
 def resolve(repo, revision):
-    manifest = json.loads(Path(__file__).with_name("awq-files.json").read_text())
-    if (repo, revision) == (manifest["repo"], manifest["revision"]):
-        for mount in (Path("/kaggle/input/datasets/raufrahim"), Path("/kaggle/input")):
-            folder = mount / "qwen3-8b-awq" / "Qwen3-8B-AWQ"
+    root = Path("/kaggle/input")
+    mirrors = {
+        "awq-files.json": (root / "datasets/raufrahim/qwen3-8b-awq/Qwen3-8B-AWQ",
+                           root / "qwen3-8b-awq/Qwen3-8B-AWQ"),
+        "eagle3-files.json": (root / "notebooks/wefffwe/qwen3-eagle3-weight-cache/eagle3",
+                              root / "qwen3-eagle3-weight-cache/eagle3"),
+    }
+    patterns = ["*.json", "*.safetensors", "*.txt", "*.model", "tokenizer*"]
+    for name, folders in mirrors.items():
+        manifest = json.loads(Path(__file__).with_name(name).read_text())
+        if (repo, revision) != (manifest["repo"], manifest["revision"]):
+            continue
+        patterns = list(manifest["files"])
+        for folder in folders:
             if folder.is_dir() and matches(folder, manifest["files"]):
-                print("Using verified Kaggle AWQ checkpoint", file=sys.stderr, flush=True)
+                print(f"Using verified Kaggle copy of {repo}", file=sys.stderr, flush=True)
                 return str(folder)
     from huggingface_hub import snapshot_download
     local = "/tmp/models/Qwen3-8B" if repo == "Qwen/Qwen3-8B" else None
-    return snapshot_download(repo, revision=revision, local_dir=local,
-                             allow_patterns=["*.json", "*.safetensors", "*.txt", "*.model", "tokenizer*"])
+    return snapshot_download(repo, revision=revision, local_dir=local, allow_patterns=patterns)
 
 
 if __name__ == "__main__":

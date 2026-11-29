@@ -85,6 +85,24 @@ Using the pinned FP16 tokenizer and its official chat template, the kit’s publ
 
 The first trial stopped before executing any code because the notebook lacked a Python kernelspec. The next trial reached the first code cell but failed to resolve github.com at about 45 seconds. A separate launch of the AWQ notebook also stopped at DNS resolution. The diagnostic trial found the contest kit mounted but reported `torch 2.11.0+cpu`, no `nvidia-smi`, and DNS failures for GitHub, Hugging Face and PyPI despite the saved T4 ×2 and internet settings. None of these runs reached model inference.
 
+### EAGLE3 experiment
+
+On 29 November the organizer clarified that the contest is individual and permits EAGLE3, Medusa, MTP, an external draft model and prompt lookup when Qwen3-8B verifies each token with standard acceptance. At temperature zero the generated tokens must match the target's greedy output within numerical noise. The head counts toward the 900-second cold start and its work counts toward per-card utilization. Training excludes the UltraChat test_sft and GovReport test files used by loadgen, GSM8K test, CRUXEval and TriviaQA validation.
+
+`awq-replicas-eagle3` is an experimental profile. It adds the Red Hat Apache-2.0 EAGLE3 head to each AWQ replica and proposes up to three tokens at a time. The publisher names ShareGPT Vicuna Unfiltered and UltraChat-200k as training corpora and reports training with thinking disabled. The authors’ Qwen data loader, committed on July 16 before the July 27 checkpoint release, calls the loader with its training partition and defaults to the SFT subset. This supports use of training data. The card does not give a run-specific split manifest. [Training recipe at release](https://github.com/vllm-project/speculators/blob/fce9ca14ec53e24fff5e085ca0da5257b18891f9/research/eagle3/ge_data/qwenultrachat.py#L20-L34) T4 compatibility, startup, greedy equivalence and performance still require measurement. [Pinned public checkpoint and model card](https://huggingface.co/RedHatAI/Qwen3-8B-speculator.eagle3/tree/08610ffa01dd9f16731fe8f627b85905b6aa51c4)
+
+For an end-to-end experiment, run `python scripts/paired.py awq-replicas awq-replicas-eagle3`. This measures the organizer baseline and both candidate servers on one T4 pair. The token checks run after each candidate's full workload so their prompts do not warm its measured caches.
+
+For a token check on its own, run the first probe with ordinary AWQ replicas, then run the second with the EAGLE3 profile on the same hardware. The probes use six original prompts on both endpoints, with ordinary stopping on half the requests and fixed-length generation on the others. They save every generated token ID, report the position of the first difference in each response and exit with an error for any discrepancy. A passing probe covers those 12 responses.
+
+```bash
+python scripts/launch.py awq-replicas
+python scripts/greedy_parity.py --out /kaggle/working/greedy-target.json
+python scripts/launch.py --stop
+python scripts/launch.py awq-replicas-eagle3
+python scripts/greedy_parity.py --reference /kaggle/working/greedy-target.json --out /kaggle/working/greedy-eagle3.json
+```
+
 ## Sources and licenses
 
 - vLLM 0.34.0, the OpenAI serving implementation and scheduler. [Source and Apache-2.0 license](https://github.com/vllm-project/vllm/tree/v0.34.0)

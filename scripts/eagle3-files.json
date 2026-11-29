@@ -1,0 +1,22 @@
+{
+  "repo": "RedHatAI/Qwen3-8B-speculator.eagle3",
+  "revision": "08610ffa01dd9f16731fe8f627b85905b6aa51c4",
+  "files": {
+    "config.json": {
+      "bytes": 1378,
+      "sha256": "84870e0313ac492b78fd0d96de0f1e2958c230a32ca47d0295158f9d3c21981a"
+    },
+    "generation_config.json": {
+      "bytes": 69,
+      "sha256": "4aa74108ece1c260dc6a11176acb4a4e185d59f0d76f881e748ee6747f120330"
+    },
+    "eagle3.py": {
+      "bytes": 20427,
+      "sha256": "51a594450e6b67065e7902fbf50f550e294c9958703bead20d864f19612430b9"
+    },
+    "model.safetensors": {
+      "bytes": 2044116968,
+      "sha256": "ca1fa9bba3eaa6a42848d6f7aede55ec0cc3a72e23381ee58afb8d594917a69a"
+    }
+  }
+}

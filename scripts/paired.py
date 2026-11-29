@@ -15,7 +15,7 @@ def run(script, *args):
     subprocess.run([sys.executable, HERE / script, *args], check=True)
 
 
-def evaluate(profile, baseline=None):
+def evaluate(profile, baseline=None, capture_tokens=False, token_reference=None):
     start(profile, time.monotonic())
     try:
         folder = Path(json.loads(STATE.read_text())["folder"])
@@ -28,6 +28,13 @@ def evaluate(profile, baseline=None):
             run("measure.py")
         else:
             run("measure.py", "--baseline", baseline)
+        if capture_tokens:
+            args = ["--out", folder / "greedy-tokens.json"]
+            if token_reference:
+                args.extend(["--reference", token_reference])
+            with (folder / "greedy-check.log").open("w") as log:
+                subprocess.run([sys.executable, HERE / "greedy_parity.py", *args],
+                               stdout=log, stderr=subprocess.STDOUT, check=True)
         return folder
     finally:
         stop()
@@ -38,16 +45,26 @@ if __name__ == "__main__":
     parser.add_argument("profiles", nargs="*", default=["tp-batch", "awq-single", "awq-replicas"],
                         help="Each full trial uses the same hardware and reference")
     args = parser.parse_args()
+    spec = "awq-replicas-eagle3"
+    target = "awq-replicas"
+    if spec in args.profiles and target not in args.profiles[:args.profiles.index(spec)]:
+        parser.error("Place awq-replicas before awq-replicas-eagle3 for a matched greedy check")
     reference = evaluate("baseline")
     failures = []
     single_failed = False
+    token_reference = None
     for profile in args.profiles:
         if profile.startswith("awq-") and profile != "awq-single" and single_failed:
             print("Skipping replicas because the single-worker preflight failed", flush=True)
             continue
         try:
             print(f"Starting {profile} after baseline {reference.name}", flush=True)
-            folder = evaluate(profile, reference)
+            if profile == spec and token_reference is None:
+                raise RuntimeError("The matched AWQ target failed before saving its greedy tokens")
+            capture_tokens = spec in args.profiles and profile in (target, spec)
+            folder = evaluate(profile, reference, capture_tokens, token_reference if profile == spec else None)
+            if profile == target and capture_tokens:
+                token_reference = folder / "greedy-tokens.json"
             if profile == "awq-single":
                 margin = json.loads((KIT / "contest.json").read_text())["quality_margin"]
                 baseline_acc = json.loads((reference / "quality.json").read_text())["acc"]

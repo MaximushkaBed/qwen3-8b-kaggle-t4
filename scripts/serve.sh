@@ -17,7 +17,7 @@ case "$profile" in
         repo=Qwen/Qwen3-8B
         revision=b968826d9c46dd6066d109eabc6255188de91218
         ;;
-    awq-single|awq-tp|awq-replicas|awq-replicas-ngram|awq-replicas-locality|awq-replicas-seqs16|awq-replicas-kv8)
+    awq-single|awq-tp|awq-replicas|awq-replicas-ngram|awq-replicas-eagle3|awq-replicas-locality|awq-replicas-seqs16|awq-replicas-kv8)
         repo=Qwen/Qwen3-8B-AWQ
         revision=4da05a8edb55c6046cce958586c33b61da07bb79
         ;;
@@ -65,6 +65,11 @@ if [[ "$profile" == awq-replicas-kv8 ]]; then
 fi
 if [[ "$profile" == awq-replicas-ngram ]]; then
     args+=(--speculative-config '{"method":"ngram","num_speculative_tokens":3,"prompt_lookup_max":4}')
+fi
+if [[ "$profile" == awq-replicas-eagle3 ]]; then
+    draft=$(python scripts/weights.py RedHatAI/Qwen3-8B-speculator.eagle3 08610ffa01dd9f16731fe8f627b85905b6aa51c4)
+    spec=$(python -c 'import json, sys; print(json.dumps(dict(method="eagle3", model=sys.argv[1], num_speculative_tokens=3, rejection_sample_method="standard")))' "$draft")
+    args+=(--speculative-config "$spec")
 fi
 if [[ "$profile" == awq-single ]]; then
     export CUDA_VISIBLE_DEVICES=0
