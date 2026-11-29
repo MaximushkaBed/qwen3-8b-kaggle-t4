@@ -23,7 +23,15 @@ case "$profile" in
         ;;
     *) echo "Unknown profile: $profile" >&2; exit 2 ;;
 esac
-python -m pip install -q 'vllm==0.34.0'
+wheel_manifest=$(find /kaggle/input -path '*qwen3-t4-wheel-cache*/wheels/manifest.json' -print -quit)
+if [[ -n "$wheel_manifest" ]] && echo "ca996c61bc78b78d38dd2d7c773ae9f4fdad77042f2384128c0dbbffbe406d1f  $wheel_manifest" | sha256sum --check --status; then
+    wheel_dir=$(dirname "$wheel_manifest")
+    echo "Installing vLLM from the attached Kaggle wheel cache"
+    python -m pip install -q --no-index --find-links "$wheel_dir" 'vllm==0.34.0' ||
+        python -m pip install -q 'vllm==0.34.0'
+else
+    python -m pip install -q 'vllm==0.34.0'
+fi
 model=$(python scripts/weights.py "$repo" "$revision")
 args=(serve "$model" --host 127.0.0.1 --served-model-name qwen3-8b --dtype half)
 if [[ "$profile" == pp2 ]]; then

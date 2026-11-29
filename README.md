@@ -12,6 +12,10 @@ origin=$(python -c 'import time; print(time.monotonic())') && nvidia-smi -L && b
 
 The launcher copies the attached kit to `/kaggle/working/contest-kit`. Code, model downloads, package installation and engine initialization count toward the 900-second readiness budget. Weights are cached outside notebook outputs. The submission notebook also attaches a public [AWQ mirror](https://www.kaggle.com/datasets/raufrahim/qwen3-8b-awq). Before loading it, the launcher checks the SHA-256 and length of every model shard, tokenizer file and configuration file against the pinned Hugging Face snapshot. Without a matching mount it downloads the pinned official weights. The baseline uses the organizers' own installation, download and launch script.
 
+### Cold-start package cache
+
+A private Kaggle CPU run resolved vLLM 0.34.0 into **199 Linux wheels, 4.21 GB in total, in 125 seconds** including SHA-256 generation. The startup script recognizes the attached wheel manifest and asks pip to install from local wheels. It falls back to public PyPI when the cache is absent or incompatible. The preparation duration measures the CPU packaging task. GPU readiness is measured separately. [Wheel preparation notebook](https://www.kaggle.com/code/wefffwe/qwen3-t4-wheel-cache)
+
 ## How requests reach the GPUs
 
 Each AWQ worker sees one T4. The router selects the worker with fewer outstanding requests. On a tie, it hashes the first user turn, or the first part of a completion prompt. Follow-up turns can therefore reuse cached attention keys and values when both workers have capacity. The common system prompt can be cached on both cards. Requests stay assigned until the response finishes or the client disconnects. The router forwards the original JSON and streams bytes from vLLM as they arrive, including the engine's terminal usage event. It does no token counting or model selection.
