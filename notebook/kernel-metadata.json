@@ -12,5 +12,8 @@
     "gefghfhrgbnrtbrtbrt/devops-contest-inference-2xt4",
     "raufrahim/qwen3-8b-awq",
     "wefffwe/qwen3-inference-source"
+  ],
+  "kernel_sources": [
+    "wefffwe/qwen3-t4-wheel-cache"
   ]
 }
