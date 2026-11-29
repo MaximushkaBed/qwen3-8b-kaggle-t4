@@ -10,7 +10,7 @@ Select **GPU T4 ×2**, enable internet and attach the [contest kit](https://www.
 origin=$(python -c 'import time; print(time.monotonic())') && nvidia-smi -L && git clone -q https://github.com/MaximushkaBed/qwen3-8b-kaggle-t4.git /kaggle/working/qwen3 && git -C /kaggle/working/qwen3 checkout -q c0ccc0bc281c54a15e0d20b62b4b23359671c5cd && python /kaggle/working/qwen3/scripts/launch.py awq-replicas --origin "$origin"
 ```
 
-The launcher copies the attached kit to `/kaggle/working/contest-kit`. Code, model downloads, package installation and engine initialization count toward the 900-second readiness budget. Weights are cached outside notebook outputs. The baseline uses the organizers' own installation, download and launch script.
+The launcher copies the attached kit to `/kaggle/working/contest-kit`. Code, model downloads, package installation and engine initialization count toward the 900-second readiness budget. Weights are cached outside notebook outputs. The submission notebook also attaches a public [AWQ mirror](https://www.kaggle.com/datasets/raufrahim/qwen3-8b-awq). Before loading it, the launcher checks the SHA-256 and length of every model shard, tokenizer file and configuration file against the pinned Hugging Face snapshot. Without a matching mount it downloads the pinned official weights. The baseline uses the organizers' own installation, download and launch script.
 
 ## How requests reach the GPUs
 

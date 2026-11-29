@@ -24,14 +24,7 @@ case "$profile" in
     *) echo "Unknown profile: $profile" >&2; exit 2 ;;
 esac
 python -m pip install -q 'vllm==0.34.0'
-model=$(python - "$repo" "$revision" <<'PY'
-import sys
-from huggingface_hub import snapshot_download
-local = "/tmp/models/Qwen3-8B" if sys.argv[1] == "Qwen/Qwen3-8B" else None
-print(snapshot_download(sys.argv[1], revision=sys.argv[2], local_dir=local,
-                        allow_patterns=["*.json", "*.safetensors", "*.txt", "*.model", "tokenizer*"]))
-PY
-)
+model=$(python scripts/weights.py "$repo" "$revision")
 args=(serve "$model" --host 127.0.0.1 --served-model-name qwen3-8b --dtype half)
 if [[ "$profile" == pp2 ]]; then
     exec vllm "${args[@]}" --pipeline-parallel-size 2 --port 8000
