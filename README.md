@@ -29,6 +29,8 @@ The public reference comes from `baseline.json` in version 1 of the kit. The low
 | Hypothesis | Expected effect | Test | Observation and conclusion |
 |---|---|---|---|
 | A 4,096-token iteration budget admits longer prefills | Better S2 goodput, possible S1/S4 TTFT regression | `tp-batch` versus stock TP2 | Pending GPU measurement |
+| Two FP16 pipeline stages reduce inter-GPU transfers during decode | Lower PCIe traffic, possible S3 latency loss from pipeline bubbles | `pp2` versus FP16 TP2, same checkpoint | Pending GPU measurement |
+| A smaller prefill budget favors interactive decodes | Shorter TPOT tails during S1/S4, possible S2 slowdown | `tp-batch-small` (1,024 tokens) versus stock TP2 | Pending GPU measurement |
 | Prefix reuse reduces repeated prefill | Better S1/S4 goodput | `tp-prefix-off` versus stock TP2 with prefix caching | Pending GPU measurement |
 | Restricting batch concurrency avoids long decode steps | Lower TPOT at peak concurrency | `tp-seqs` (32 sequences) versus stock TP2 | Pending GPU measurement |
 | Reserving more GPU memory reduces KV eviction | More in-window completions | `tp-memory` (0.94) versus stock TP2 | Pending GPU measurement |

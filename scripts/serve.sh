@@ -13,7 +13,7 @@ case "$profile" in
         cd "${KIT:?set KIT to the copied contest kit}"
         exec bash serve_baseline.sh
         ;;
-    tp-prefix-off|tp-batch|tp-memory|tp-seqs|tp-chunk-off)
+    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|pp2)
         repo=Qwen/Qwen3-8B
         revision=b968826d9c46dd6066d109eabc6255188de91218
         ;;
@@ -33,10 +33,14 @@ print(snapshot_download(sys.argv[1], revision=sys.argv[2], local_dir=local,
 PY
 )
 args=(serve "$model" --host 127.0.0.1 --served-model-name qwen3-8b --dtype half)
+if [[ "$profile" == pp2 ]]; then
+    exec vllm "${args[@]}" --pipeline-parallel-size 2 --port 8000
+fi
 if [[ "$profile" == tp-* ]]; then
     case "$profile" in
         tp-prefix-off) change=(--no-enable-prefix-caching) ;;
         tp-batch) change=(--max-num-batched-tokens 4096) ;;
+        tp-batch-small) change=(--max-num-batched-tokens 1024) ;;
         tp-seqs) change=(--max-num-seqs 32) ;;
         tp-memory) change=(--gpu-memory-utilization 0.94) ;;
         tp-chunk-off) change=(--no-enable-chunked-prefill) ;;
