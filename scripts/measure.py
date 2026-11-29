@@ -42,7 +42,7 @@ def run(command, logfile, callback=None):
             raise subprocess.CalledProcessError(proc.returncode, command)
 
 
-def measure(smoke, baseline):
+def measure(smoke, baseline, quality_only=False):
     state = json.loads(STATE.read_text())
     folder = Path(state["folder"])
     if smoke:
@@ -59,6 +59,8 @@ def measure(smoke, baseline):
     (folder / "packages.txt").write_text(subprocess.check_output([sys.executable, "-m", "pip", "list", "--format=freeze"], text=True))
     if not smoke:
         run([sys.executable, "quality.py", "--out", folder / "quality.json"], folder / "quality.log")
+        if quality_only:
+            return
 
     spans = {}
     def marker(line, stamp):
@@ -102,7 +104,9 @@ def measure(smoke, baseline):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--smoke", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--smoke", action="store_true")
+    mode.add_argument("--quality-only", action="store_true")
     parser.add_argument("--baseline", type=Path)
     args = parser.parse_args()
-    measure(args.smoke, args.baseline)
+    measure(args.smoke, args.baseline, args.quality_only)
