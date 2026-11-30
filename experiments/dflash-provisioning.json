@@ -1,0 +1,15 @@
+{
+  "repo": "z-lab/Qwen3-8B-DFlash-b16",
+  "revision": "9b41424b7109f9c5413454f481b09a82b85333f4",
+  "files": {
+    "config.json": {
+      "bytes": 1099,
+      "sha256": "9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102"
+    },
+    "model.safetensors": {
+      "bytes": 2097259104,
+      "sha256": "c702878094f38ad5843e6ac40b327720b3147ffbf669a5d9ca1974865ca6c080"
+    }
+  },
+  "download_and_verify_seconds": 13.51862035900001
+}
