@@ -17,7 +17,7 @@ case "$profile" in
         repo=Qwen/Qwen3-8B
         revision=b968826d9c46dd6066d109eabc6255188de91218
         ;;
-    awq-single|awq-tp|awq-replicas|awq-replicas-ngram|awq-replicas-eagle3|awq-replicas-locality|awq-replicas-seqs16|awq-replicas-kv8)
+    awq-single|awq-tp|awq-tp-batch4096|awq-tp-seqs32|awq-replicas|awq-replicas-ngram|awq-replicas-eagle3|awq-replicas-locality|awq-replicas-seqs16|awq-replicas-kv8)
         repo=Qwen/Qwen3-8B-AWQ
         revision=4da05a8edb55c6046cce958586c33b61da07bb79
         ;;
@@ -50,14 +50,17 @@ if [[ "$profile" == tp-* ]]; then
 fi
 export OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
 max_seqs=64
+batch_tokens=2048
+if [[ "$profile" == awq-tp-batch4096 ]]; then batch_tokens=4096; fi
+if [[ "$profile" == awq-tp-seqs32 ]]; then max_seqs=32; fi
 if [[ "$profile" == awq-replicas-seqs16 ]]; then max_seqs=16; fi
 args+=(--max-model-len 16384 --enable-prefix-caching --enable-chunked-prefill
-       --max-num-batched-tokens 2048 --max-num-seqs "$max_seqs" --gpu-memory-utilization 0.92)
+       --max-num-batched-tokens "$batch_tokens" --max-num-seqs "$max_seqs" --gpu-memory-utilization 0.92)
 if [[ "$profile" == fp16-tp-matched ]]; then
     exec vllm "${args[@]}" --tensor-parallel-size 2 --port 8000
 fi
 args+=(--quantization awq)
-if [[ "$profile" == awq-tp ]]; then
+if [[ "$profile" == awq-tp* ]]; then
     exec vllm "${args[@]}" --tensor-parallel-size 2 --port 8000
 fi
 if [[ "$profile" == awq-replicas-kv8 ]]; then
