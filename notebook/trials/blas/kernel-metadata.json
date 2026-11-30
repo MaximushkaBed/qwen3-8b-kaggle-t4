@@ -9,7 +9,8 @@
   "enable_internet": true,
   "machine_shape": "NvidiaTeslaT4",
   "dataset_sources": [
-    "wefffwe/qwen3-inference-source"
+    "wefffwe/qwen3-inference-source",
+    "natmin322/qwen3-8b"
   ],
   "kernel_sources": [
     "wefffwe/qwen3-t4-wheel-cache"
