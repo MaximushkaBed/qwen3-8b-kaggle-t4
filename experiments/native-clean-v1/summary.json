@@ -1,0 +1,58 @@
+{
+  "kaggle_version": "wefffwe/qwen3-t4-native-clean-check/1",
+  "commit": "f06129e203427970228813c8e2e01cca4cb815fe",
+  "ready_seconds": 595.157371706,
+  "score": 111.8,
+  "correct": 228,
+  "total_quality": 300,
+  "probes": 16,
+  "matched": 16,
+  "requests_by_scenario": {
+    "S3": 33,
+    "S1": 489,
+    "S2": 64,
+    "S4": 201
+  },
+  "gpu": {
+    "S3": {
+      "0": {
+        "mean_util": 99.96727272727273,
+        "samples": 275
+      },
+      "1": {
+        "mean_util": 99.95636363636363,
+        "samples": 275
+      }
+    },
+    "S1": {
+      "0": {
+        "mean_util": 100,
+        "samples": 223
+      },
+      "1": {
+        "mean_util": 99.99103139013452,
+        "samples": 223
+      }
+    },
+    "S2": {
+      "0": {
+        "mean_util": 100,
+        "samples": 109
+      },
+      "1": {
+        "mean_util": 100,
+        "samples": 109
+      }
+    },
+    "S4": {
+      "0": {
+        "mean_util": 99.09909909909909,
+        "samples": 111
+      },
+      "1": {
+        "mean_util": 99.09909909909909,
+        "samples": 111
+      }
+    }
+  }
+}

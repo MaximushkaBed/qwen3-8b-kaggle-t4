@@ -1,0 +1,26 @@
+[
+  {
+    "probe": 2,
+    "first_different_token_in_original": 12,
+    "original_plain": 508,
+    "original_eagle3": 1565,
+    "repeat_plain": 1565,
+    "repeat_eagle3": 1565,
+    "repeat_plain_prefill_top2": {
+      "1565": -1.3289151191711426,
+      "508": -1.3445401191711426
+    }
+  },
+  {
+    "probe": 13,
+    "first_different_token_in_original": 0,
+    "original_plain": 22464,
+    "original_eagle3": 3830,
+    "repeat_plain": 22464,
+    "repeat_eagle3": 22464,
+    "repeat_plain_prefill_top2": {
+      "22464": -0.8792446851730347,
+      "3830": -0.9417446851730347
+    }
+  }
+]
