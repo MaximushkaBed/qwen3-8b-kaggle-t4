@@ -13,7 +13,7 @@ case "$profile" in
         cd "${KIT:?set KIT to the copied contest kit}"
         exec bash serve_baseline.sh
         ;;
-    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-nccl|fp16-tp-short-jobs|fp16-tp-batch1024|fp16-tp-long-admission|fp16-tp-dflash|fp16-tp-eagle3-feedback|fp16-tp-sharded-sampling|fp16-tp-eagle3-sharded-sampling|fp16-tp-qk-rope|fp16-tp-eagle3-qk-rope|fp16-tp-prefill-tile|fp16-tp-eagle3-prefill-tile|fp16-tp-tensor-attention|fp16-tp-eagle3-tensor-attention|fp16-tp-eagle3-profile|fp16-tp-prefill-graphs|fp16-tp-eagle3-prefill-graphs|fp16-tp-kv8|fp16-tp-eagle3-kv8|fp16-tp-eagle3-cache-window|fp16-tp-host-embeddings|fp16-tp-eagle3-host-embeddings|fp16-tp-eagle3|fp16-tp-eagle3-local-argmax|fp16-tp-eagle3-embedexact|fp16-tp-eagle3-embed4|fp16-tp-eagle3-embed8|fp16-tp-eagle3-embedshared|fp16-tp-eagle3-k5|fp16-tp-eagle3-short-jobs|fp16-tp-eagle3-dynamic|fp16-tp-eagle3-batch1024|pp2)
+    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-nccl|fp16-tp-short-jobs|fp16-tp-batch1024|fp16-tp-long-admission|fp16-tp-dflash|fp16-tp-eagle3-feedback|fp16-tp-sharded-sampling|fp16-tp-eagle3-sharded-sampling|fp16-tp-qk-rope|fp16-tp-eagle3-qk-rope|fp16-tp-prefill-tile|fp16-tp-eagle3-prefill-tile|fp16-tp-tensor-attention|fp16-tp-eagle3-tensor-attention|fp16-tp-eagle3-k2-tensor-attention|fp16-tp-eagle3-profile|fp16-tp-prefill-graphs|fp16-tp-eagle3-prefill-graphs|fp16-tp-kv8|fp16-tp-eagle3-kv8|fp16-tp-eagle3-cache-window|fp16-tp-host-embeddings|fp16-tp-eagle3-host-embeddings|fp16-tp-eagle3|fp16-tp-eagle3-local-argmax|fp16-tp-eagle3-embedexact|fp16-tp-eagle3-embed4|fp16-tp-eagle3-embed8|fp16-tp-eagle3-embedshared|fp16-tp-eagle3-k5|fp16-tp-eagle3-short-jobs|fp16-tp-eagle3-dynamic|fp16-tp-eagle3-batch1024|pp2)
         repo=Qwen/Qwen3-8B
         revision=b968826d9c46dd6066d109eabc6255188de91218
         ;;
@@ -21,7 +21,7 @@ case "$profile" in
         repo=Qwen/Qwen3-8B-AWQ
         revision=4da05a8edb55c6046cce958586c33b61da07bb79
         ;;
-    gptq8-tp|gptq8-replicas|gptq8-replicas-eagle3)
+    gptq8-tp|gptq8-tp-tensor-attention|gptq8-tp-eagle3-tensor-attention|gptq8-replicas|gptq8-replicas-eagle3)
         repo=JunHowie/Qwen3-8B-GPTQ-Int8
         revision=e131f54dea2ba1f99bbee218f75548ed00646cb9
         ;;
@@ -99,7 +99,7 @@ if [[ "$profile" == *eagle3* ]]; then
 import json
 import sys
 
-depth = 5 if sys.argv[2] == "fp16-tp-eagle3-k5" else 3
+depth = {"fp16-tp-eagle3-k5": 5, "fp16-tp-eagle3-k2-tensor-attention": 2}.get(sys.argv[2], 3)
 config = dict(method="eagle3", model=sys.argv[1], num_speculative_tokens=depth,
               rejection_sample_method="standard")
 if sys.argv[2].endswith("-local-argmax"):
@@ -151,7 +151,7 @@ if [[ "$profile" == gptq8-* || "$profile" == w8a8-* ]]; then
 else
     args+=(--quantization awq)
 fi
-if [[ "$profile" == awq-tp* || "$profile" == gptq8-tp || "$profile" == w8a8-tp || "$profile" == mlp-awq-tp* ]]; then
+if [[ "$profile" == awq-tp* || "$profile" == gptq8-tp* || "$profile" == w8a8-tp || "$profile" == mlp-awq-tp* ]]; then
     exec vllm "${args[@]}" --tensor-parallel-size 2 --port 8000
 fi
 if [[ "$profile" == awq-replicas-kv8 ]]; then

@@ -55,7 +55,7 @@ def evaluate(profile, baseline=None, capture_tokens=False, token_reference=None,
                 raise RuntimeError("No increase in native long-prefill calls observed during quality and load")
         if capture_tokens:
             args = ["--out", folder / "greedy-tokens.json"]
-            if profile in ("fp16-tp-tensor-attention", "fp16-tp-prefill-tile"):
+            if profile in ("fp16-tp-tensor-attention", "fp16-tp-prefill-tile", "gptq8-tp-tensor-attention"):
                 # Cross-kernel rounding is measured separately from draft verification.
                 args.append("--report-only")
             if long_probes:
@@ -90,6 +90,8 @@ if __name__ == "__main__":
     controls = {
         "awq-replicas-eagle3": "awq-replicas",
         "gptq8-replicas-eagle3": "gptq8-replicas",
+        "gptq8-tp-tensor-attention": "gptq8-tp",
+        "gptq8-tp-eagle3-tensor-attention": "gptq8-tp-tensor-attention",
         "w8a8-replicas-eagle3": "w8a8-replicas",
         "mlp-awq-tp-eagle3": "mlp-awq-tp",
         "mlp-awq-replicas-eagle3": "mlp-awq-replicas",
@@ -101,6 +103,7 @@ if __name__ == "__main__":
         "fp16-tp-tensor-attention": "fp16-tp-matched",
         "fp16-tp-prefill-tile": "fp16-tp-matched",
         "fp16-tp-eagle3-tensor-attention": "fp16-tp-tensor-attention",
+        "fp16-tp-eagle3-k2-tensor-attention": "fp16-tp-tensor-attention",
         "fp16-tp-eagle3-prefill-graphs": "fp16-tp-prefill-graphs",
         "fp16-tp-eagle3-prefill-tile": "fp16-tp-prefill-tile",
         "fp16-tp-eagle3-qk-rope": "fp16-tp-qk-rope",
