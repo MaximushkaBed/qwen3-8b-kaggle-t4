@@ -21,6 +21,10 @@ case "$profile" in
         repo=Qwen/Qwen3-8B-AWQ
         revision=4da05a8edb55c6046cce958586c33b61da07bb79
         ;;
+    gptq8-tp|gptq8-replicas)
+        repo=JunHowie/Qwen3-8B-GPTQ-Int8
+        revision=e131f54dea2ba1f99bbee218f75548ed00646cb9
+        ;;
     *) echo "Unknown profile: $profile" >&2; exit 2 ;;
 esac
 wheel_manifest=$(find /kaggle/input -path '*qwen3-t4-wheel-cache*/wheels/manifest.json' -print -quit)
@@ -74,8 +78,13 @@ fi
 if [[ "$profile" == fp16-tp-* ]]; then
     exec vllm "${args[@]}" --tensor-parallel-size 2 --port 8000
 fi
-args+=(--quantization awq)
-if [[ "$profile" == awq-tp* ]]; then
+if [[ "$profile" == gptq8-* ]]; then
+    args+=(--quantization gptq --tokenizer Qwen/Qwen3-8B
+           --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218)
+else
+    args+=(--quantization awq)
+fi
+if [[ "$profile" == awq-tp* || "$profile" == gptq8-tp ]]; then
     exec vllm "${args[@]}" --tensor-parallel-size 2 --port 8000
 fi
 if [[ "$profile" == awq-replicas-kv8 ]]; then

@@ -98,6 +98,12 @@ python scripts/measure.py --baseline "$baseline"
 
 To collect the organizer baseline, a TP batch-budget trial, the single-card AWQ API/quality preflight and the dual-replica trial consecutively, run `python scripts/paired.py` in a fresh two-T4 session. Each full candidate is scored against both references. Individual profiles can be passed as positional arguments.
 
+### Full-precision speculation and 8-bit weights
+
+The FP16 TP2 experiment compares `fp16-tp-matched`, `fp16-tp-eagle3` and `fp16-tp-eagle3-dynamic` on one T4 pair. The static profile proposes up to three tokens. The dynamic profile proposes three at batch sizes 1–4, one at 5–16, and zero at 17–64. Both use standard target verification and compare greedy output tokens with the matched FP16 control. The thresholds are experimental. [vLLM dynamic speculative decoding](https://github.com/vllm-project/vllm/blob/v0.34.0/docs/features/speculative_decoding/dynamic_speculative_decoding.md)
+
+The 8-bit trial compares `gptq8-tp` with `gptq8-replicas` as a potential way to recover quality. Both profiles use the same public GPTQ INT8 Qwen3-8B weights, symmetric groups of 128 and FP16 activations. They load the original Qwen tokenizer at its pinned revision. The checkpoint is third-party and licensed Apache-2.0. [Checkpoint](https://huggingface.co/JunHowie/Qwen3-8B-GPTQ-Int8/tree/e131f54dea2ba1f99bbee218f75548ed00646cb9) · [Pinned file hashes](scripts/gptq8-files.json)
+
 ### CPU tokenizer check
 
 Using the pinned FP16 tokenizer and its official chat template, the kit’s public system prompt contains 402 tokens. Two different test questions after that prompt shared 410 leading tokens including the chat framing. At a 16-token cache block size that covers 25 complete blocks. The template with `enable_thinking=false` inserts an empty closed thinking segment before generation. These observations validate the template and establish the maximum common prefix for those two probes. Actual cache hits and generated answers require the running server.
