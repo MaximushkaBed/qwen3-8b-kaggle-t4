@@ -67,6 +67,12 @@ The two workers use FP16 activations, 4-bit weights, the same checkpoint and the
 
 The [Russian engineering review](docs/research-ru.md) derives KV capacity and score limits, compares serving architectures, and links the relevant papers and vLLM implementation.
 
+### Compact EAGLE3 proposals
+
+The draft has a 32,000-row output table and a 12,288-channel SwiGLU layer. A private CPU trial tests four output vocabularies at three intermediate widths. Qwen3-8B stays in FP16 and retains its full vocabulary. SwiGLU selection ranks channels by the product of their gate, up and down weight norms. The exported checkpoint selects the same channel indices in all three matrices and rebuilds both vocabulary mappings. [Builder](scripts/compact_draft.py) · [CPU replay](scripts/probe_compact_draft.py) · [Private experiment](https://www.kaggle.com/code/wefffwe/qwen3-compact-draft-replay/versions/1)
+
+A second vocabulary ranking counts 262,144 tokenizer tokens from each of two pinned SmolLM training shards and the CPython standard library, for 786,432 total. It reserves special tokens. On 667 original probe positions, a 24,576-row head kept 657 of the original top choices using the frequency ranking and 640 using tokenizer order. The full head agreed with the target on 477 positions. With fixed logits, the frequency-ranked head can match the target on 469–471 positions. Three-step acceptance and serving speed require GPU measurement. [Selection script](scripts/rank_draft_vocab.py) · [Ranking and source revisions](experiments/draft-vocab-ranking.json) · [Coverage bounds](experiments/draft-vocab-coverage.json) · [SmolLM corpus](https://huggingface.co/datasets/HuggingFaceTB/smollm-corpus) · [CPython source and license](https://github.com/python/cpython/tree/4f8bb3947cfbc20f970ff9d9531e1132a9e95396)
+
 ## Measurements
 
 | Run | S1 good/min | S2 good/min | S3 good/min | S4 good/min | Public accuracy | Score |

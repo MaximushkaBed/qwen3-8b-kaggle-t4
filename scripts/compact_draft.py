@@ -17,14 +17,21 @@ def target_ids(weights):
     return ids
 
 
-def vocabulary_rows(ids, size, special_ids):
+def vocabulary_rows(ids, size, special_ids, ranked_target_ids=None):
     if not 0 < size <= len(ids):
         raise ValueError("Invalid draft vocabulary size")
     keep = torch.isin(ids, torch.tensor(special_ids, dtype=torch.long))
     if keep.sum().item() > size:
         raise ValueError("Vocabulary too small for special tokens")
-    # Low target IDs are early tokenizer entries. Keep the original row order.
-    keep[torch.where(~keep)[0][:size - int(keep.sum())]] = True
+    remaining = torch.where(~keep)[0]
+    if ranked_target_ids is not None:
+        if len(set(ranked_target_ids)) != len(ranked_target_ids):
+            raise ValueError("Duplicate target token in calibration ranking")
+        priority = {token: i for i, token in enumerate(ranked_target_ids)}
+        remaining = torch.tensor(sorted(remaining.tolist(), key=lambda j: priority.get(int(ids[j]), len(priority))),
+                                 dtype=torch.long)
+    # Unranked entries retain their original tokenizer order.
+    keep[remaining[:size - int(keep.sum())]] = True
     return torch.where(keep)[0]
 
 
@@ -43,7 +50,7 @@ def mlp_rows(weights, indices):
             for name, dim in (("up", 0), ("gate", 0), ("down", 1))}
 
 
-def build(source, dest, vocab, width, tokenizer_path):
+def build(source, dest, vocab, width, tokenizer_path, ranking=None):
     from safetensors.torch import load_file, save_file
     from transformers import AutoTokenizer
     from weights import matches
@@ -58,7 +65,8 @@ def build(source, dest, vocab, width, tokenizer_path):
     if not 0 < width <= original_width or width % 128 or vocab % 128:
         raise ValueError("Use positive TP2-aligned widths and vocabulary sizes in multiples of 128")
     tokenizer = AutoTokenizer.from_pretrained(tokenizer_path, local_files_only=True)
-    rows = vocabulary_rows(ids, vocab, tokenizer.all_special_ids)
+    priorities = None if ranking is None else json.loads(ranking.read_text())["ranked_target_ids"]
+    rows = vocabulary_rows(ids, vocab, tokenizer.all_special_ids, priorities)
     neurons = neuron_order(original)[:width].sort().values
     result = dict(original)
     result.update(mlp_rows(original, neurons))
@@ -90,5 +98,6 @@ if __name__ == "__main__":
     parser.add_argument("--tokenizer", required=True, type=Path)
     parser.add_argument("--vocab", type=int, required=True)
     parser.add_argument("--width", type=int, required=True)
+    parser.add_argument("--ranking", type=Path, help="Token frequencies produced by rank_draft_vocab.py")
     args = parser.parse_args()
-    build(args.source, args.out, args.vocab, args.width, args.tokenizer)
+    build(args.source, args.out, args.vocab, args.width, args.tokenizer, args.ranking)

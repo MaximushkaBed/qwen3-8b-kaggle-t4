@@ -17,6 +17,8 @@ class CompactDraftTest(unittest.TestCase):
         rows = vocabulary_rows(ids, 3, [9, 10, 11])
         self.assertEqual(ids[rows].tolist(), [1, 9, 11])
         self.assertEqual(vocabulary_rows(ids, 5, []).tolist(), list(range(5)))
+        ranked = vocabulary_rows(ids, 3, [11], [6, 9, 3])
+        self.assertEqual(ids[ranked].tolist(), [6, 9, 11])
 
     def test_neurons_share_the_same_gate_up_and_down_indices(self):
         prefix = "layers.0.mlp."
