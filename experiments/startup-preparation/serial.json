@@ -1,0 +1,22 @@
+{
+  "mode": "serial",
+  "commit": "111498c8b54eff013c01f5eb3f41710c04c58cb8",
+  "elapsed_seconds": 422.79587994499997,
+  "install": {
+    "seconds": 263.65138872899996,
+    "versions": {
+      "vllm": "0.34.0",
+      "torch": "2.14.0",
+      "transformers": "5.22.2"
+    }
+  },
+  "weights": {
+    "seconds": 159.14378142700002,
+    "paths": {
+      "fp16": "/kaggle/input/datasets/natmin322/qwen3-8b",
+      "eagle3": "/kaggle/input/notebooks/wefffwe/qwen3-eagle3-weight-cache/eagle3"
+    }
+  },
+  "python": "3.13.18",
+  "cpus": 4
+}

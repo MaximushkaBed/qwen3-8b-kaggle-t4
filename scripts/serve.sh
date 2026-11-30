@@ -30,23 +30,20 @@ case "$profile" in
         revision=c950738a755f4698d0de6485edb508a9d3585de9
         ;;
     mlp-awq-tp|mlp-awq-replicas|mlp-awq-replicas-eagle3)
+        repo=
+        revision=
         ;;
     *) echo "Unknown profile: $profile" >&2; exit 2 ;;
 esac
 wheel_manifest=$(find /kaggle/input -path '*qwen3-t4-wheel-cache*/wheels/manifest.json' -print -quit)
-if [[ -n "$wheel_manifest" ]] && echo "ca996c61bc78b78d38dd2d7c773ae9f4fdad77042f2384128c0dbbffbe406d1f  $wheel_manifest" | sha256sum --check --status; then
-    wheel_dir=$(dirname "$wheel_manifest")
-    echo "Installing vLLM from the attached Kaggle wheel cache"
-    python -m pip install -q --no-index --find-links "$wheel_dir" 'vllm==0.34.0' ||
-        python -m pip install -q 'vllm==0.34.0'
-else
-    python -m pip install -q 'vllm==0.34.0'
-fi
-if [[ "$profile" == mlp-awq-* ]]; then
-    model=$(python scripts/weights.py --attention-awq)
-else
-    model=$(python scripts/weights.py "$repo" "$revision")
-fi
+case "$profile" in
+    *eagle3*) draft_kind=eagle3 ;;
+    fp16-tp-dflash) draft_kind=dflash ;;
+    *) draft_kind= ;;
+esac
+checkpoints=$(python scripts/prepare.py "$wheel_manifest" "$repo" "$revision" "$draft_kind")
+mapfile -t paths <<<"$checkpoints"
+model=${paths[0]}
 args=(serve "$model" --host 127.0.0.1 --served-model-name qwen3-8b --dtype half)
 if [[ "$profile" == pp2 ]]; then
     exec vllm "${args[@]}" --pipeline-parallel-size 2 --port 8000
@@ -92,8 +89,7 @@ if [[ -n "$plugin" ]]; then
     export PYTHONPATH="$plugin_dir${PYTHONPATH:+:$PYTHONPATH}"
 fi
 if [[ "$profile" == *eagle3* ]]; then
-    draft=$(python scripts/weights.py RedHatAI/Qwen3-8B-speculator.eagle3 08610ffa01dd9f16731fe8f627b85905b6aa51c4)
-    spec=$(python - "$draft" "$profile" <<'PYCONFIG'
+    spec=$(python - "${paths[1]}" "$profile" <<'PYCONFIG'
 import json
 import sys
 
@@ -112,8 +108,7 @@ PYCONFIG
     args+=(--speculative-config "$spec")
 fi
 if [[ "$profile" == fp16-tp-dflash ]]; then
-    draft=$(python scripts/weights.py z-lab/Qwen3-8B-DFlash-b16 9b41424b7109f9c5413454f481b09a82b85333f4)
-    spec=$(python - "$draft" <<'PYCONFIG'
+    spec=$(python - "${paths[1]}" <<'PYCONFIG'
 import json
 import sys
 

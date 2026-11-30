@@ -16,7 +16,7 @@ def matches(folder, files):
     return True
 
 
-def resolve(repo, revision):
+def find_mirror(repo, revision):
     root = Path("/kaggle/input")
     mirrors = {
         "fp16-files.json": (root / "datasets/natmin322/qwen3-8b", root / "qwen3-8b"),
@@ -40,10 +40,19 @@ def resolve(repo, revision):
         for folder in folders:
             if folder.is_dir() and matches(folder, manifest["files"]):
                 print(f"Using verified Kaggle copy of {repo}", file=sys.stderr, flush=True)
-                return str(folder)
+                return str(folder), patterns
+    return None, patterns
+
+
+def download(repo, revision, patterns):
     from huggingface_hub import snapshot_download
     local = "/tmp/models/Qwen3-8B" if repo == "Qwen/Qwen3-8B" else None
     return snapshot_download(repo, revision=revision, local_dir=local, allow_patterns=patterns)
+
+
+def resolve(repo, revision):
+    mounted, patterns = find_mirror(repo, revision)
+    return mounted or download(repo, revision, patterns)
 
 
 def resolve_attention_awq():

@@ -16,6 +16,8 @@ The FP16 candidate profiles also accept the public Kaggle mirror `natmin322/qwen
 
 ### Cold-start package cache
 
+On two fresh four-CPU Kaggle workers with internet disabled, verifying all original FP16 and EAGLE3 files while installing the same wheels into an empty directory took **327.68 s**, compared to **422.80 s** sequentially. The difference was **95.11 s (22.5%)** in preparation. Each mode ran once on a separate worker. The new launcher performs both operations concurrently and waits for both before starting vLLM. [Sequential measurement](experiments/startup-preparation/serial.json) · [Concurrent measurement](experiments/startup-preparation/overlap.json)
+
 A private Kaggle CPU run resolved vLLM 0.34.0 into **199 Linux wheels, 4.21 GB in total, in 125 seconds** including SHA-256 generation. The startup script recognizes the attached wheel manifest and asks pip to install from local wheels. It falls back to public PyPI when the cache is absent or incompatible. The preparation duration measures the CPU packaging task. GPU readiness is measured separately. [Wheel preparation notebook](https://www.kaggle.com/code/wefffwe/qwen3-t4-wheel-cache)
 
 A second Kaggle CPU session with internet disabled verified the mounted checkpoint bytes in **44.37 s**, then installed all dependencies into an empty directory in **270.55 s**. Both operations together took **314.92 s**. The subsequent clean T4 run reached health in 390.7 s from the first launch command. [Offline run](https://www.kaggle.com/code/wefffwe/qwen3-t4-offline-preflight) · [Raw measurements](experiments/offline-preflight.json) · [Wheel versions and SHA-256](experiments/wheel-manifest.json)
