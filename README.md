@@ -1,6 +1,6 @@
 # Qwen3-8B on two Kaggle T4s
 
-The leading measured configuration serves Qwen3-8B in FP16 across two T4s on port 8000. The Red Hat EAGLE3 head proposes three tokens, which Qwen3-8B verifies with standard acceptance. It scored **+65.8** against the published reference and **+53.1** against the organizer baseline run in the same Kaggle session.
+The leading measured configuration serves Qwen3-8B in FP16 across two T4s on port 8000. The Red Hat EAGLE3 head proposes three tokens, which Qwen3-8B verifies with standard acceptance. It scored **+71.6** against the published reference in a fresh Kaggle session and reached health in **784.81 s**. An independent run scored **+65.8** against the published reference and **+53.1** against the organizer baseline on the same pair of T4s.
 
 ## Start in a clean notebook
 
@@ -43,9 +43,14 @@ The [Russian engineering review](docs/research-ru.md) derives KV capacity and sc
 | Organizers' published FP16 TP2 reference | 54.50 | 3.30 | 2.20 | 55.00 | 226/300 (75.33%) | 0 by definition |
 | Organizer baseline on the EAGLE3 pair | 55.25 | 3.30 | 3.20 | 55.00 | 225/300 (75.00%) | +8.1 against the published reference |
 | FP16 TP2, EAGLE3 with three draft tokens | **90.75** | **3.50** | **6.60** | **87.50** | **226/300 (75.33%)** | **+65.8** published, **+53.1** same session |
+| FP16 TP2, EAGLE3 clean Kaggle run v6 | **93.00** | **3.90** | **6.40** | **89.50** | **226/300 (75.33%)** | **+71.6** against the published reference |
 | AWQ replicas, clean Kaggle run v5 | 66.50 | 3.00 | 4.00 | 72.00 | 217/300 (72.33%) | **+24.5** against the published reference |
 
-The EAGLE3 run recorded 0.0% request errors. Both GPUs averaged at least 99.09% utilization in S1, S2 and S4. The engine became healthy in 280.5 s after earlier profiles had populated the session caches. Clean startup is measured separately. [Paired Kaggle trial](https://www.kaggle.com/code/wefffwe/qwen3-t4-fp16-eagle3/versions/1)
+The EAGLE3 run recorded 0.0% request errors. Both GPUs averaged at least 99.09% utilization in S1, S2 and S4. The engine became healthy in 280.5 s after earlier profiles had populated the session caches. The clean run in version 6 reached health in 784.81 s from the first command, 115.19 s inside the startup limit. [Paired Kaggle trial](https://www.kaggle.com/code/wefffwe/qwen3-t4-fp16-eagle3/versions/1)
+
+Version 6 finished the four official scenarios on one uninterrupted server. It had zero errors across 685 requests. In S2, 39 of 64 documents met the 207-second deadline. Both T4s averaged at least 99.12% utilization in each required scenario. All four API routes passed. The streaming checks generated exactly 32 tokens in both API formats, with multiple text events and terminal usage. [Executed private notebook](https://www.kaggle.com/code/wefffwe/qwen3-8b-inference-on-two-t4s/versions/6) · [Raw results and recomputed score](experiments/clean-eagle-v6/summary.json) · [API checks](experiments/clean-eagle-v6/api-check.json)
+
+Comparing the clean server with the earlier session's plain FP16 control, 11 of 12 greedy responses matched exactly. On the Python tuple completion the two paths agreed for the first 12 generated tokens and then selected IDs 1565 and 508, respectively. Both emitted 64 tokens and finished on length. These captures contain no logit margins, so the cause of this cross-session difference is unresolved. [Clean token capture](experiments/clean-eagle-v6/fp16-tp-eagle3/greedy-tokens.json) · [Control token capture](experiments/eagle-v1/fp16-tp-matched/greedy-tokens.json)
 
 The matched FP16 control and three-token EAGLE3 produced the same 667 generated token IDs, usage counts and finish reasons on 12 greedy probes across both endpoints. The dynamic experiment also matched the control on all probes. Its proposal depth fell from 3 to 1 at five active requests and to 0 at 17. S2 improved to 3.70 good/min, but S1 fell to 51.25 and S4 to 55.50. It scored +25.7 against the published baseline and +16.1 in the same session. [Matched captures and reproduced scores](experiments/eagle-v1/summary.json) · [Greedy check](experiments/eagle-v1/fp16-tp-eagle3/greedy-check.log)
 
