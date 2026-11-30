@@ -1,0 +1,143 @@
+{
+  "maximum_suffix": 8,
+  "results": {
+    "2": {
+      "historical": {
+        "positions": 667,
+        "matches": 477,
+        "lookup_used": 202,
+        "lookup_correct": 158,
+        "rescued": 7,
+        "lost": 25,
+        "hybrid_correct": 459
+      },
+      "independent": {
+        "positions": 215,
+        "matches": 63,
+        "lookup_used": 4,
+        "lookup_correct": 1,
+        "rescued": 0,
+        "lost": 2,
+        "hybrid_correct": 61
+      }
+    },
+    "3": {
+      "historical": {
+        "positions": 667,
+        "matches": 477,
+        "lookup_used": 157,
+        "lookup_correct": 140,
+        "rescued": 6,
+        "lost": 11,
+        "hybrid_correct": 472
+      },
+      "independent": {
+        "positions": 215,
+        "matches": 63,
+        "lookup_used": 1,
+        "lookup_correct": 0,
+        "rescued": 0,
+        "lost": 1,
+        "hybrid_correct": 62
+      }
+    },
+    "4": {
+      "historical": {
+        "positions": 667,
+        "matches": 477,
+        "lookup_used": 137,
+        "lookup_correct": 129,
+        "rescued": 4,
+        "lost": 4,
+        "hybrid_correct": 477
+      },
+      "independent": {
+        "positions": 215,
+        "matches": 63,
+        "lookup_used": 0,
+        "lookup_correct": 0,
+        "rescued": 0,
+        "lost": 0,
+        "hybrid_correct": 63
+      }
+    },
+    "6": {
+      "historical": {
+        "positions": 667,
+        "matches": 477,
+        "lookup_used": 115,
+        "lookup_correct": 108,
+        "rescued": 2,
+        "lost": 3,
+        "hybrid_correct": 476
+      },
+      "independent": {
+        "positions": 215,
+        "matches": 63,
+        "lookup_used": 0,
+        "lookup_correct": 0,
+        "rescued": 0,
+        "lost": 0,
+        "hybrid_correct": 63
+      }
+    },
+    "8": {
+      "historical": {
+        "positions": 667,
+        "matches": 477,
+        "lookup_used": 97,
+        "lookup_correct": 95,
+        "rescued": 1,
+        "lost": 0,
+        "hybrid_correct": 478
+      },
+      "independent": {
+        "positions": 215,
+        "matches": 63,
+        "lookup_used": 0,
+        "lookup_correct": 0,
+        "rescued": 0,
+        "lost": 0,
+        "hybrid_correct": 63
+      }
+    }
+  },
+  "long_greedy_lookup": {
+    "2": {
+      "positions": 223,
+      "opportunities": 161,
+      "correct_first": 137,
+      "correct_two": 120,
+      "correct_three": 108
+    },
+    "3": {
+      "positions": 223,
+      "opportunities": 144,
+      "correct_first": 123,
+      "correct_two": 110,
+      "correct_three": 98
+    },
+    "4": {
+      "positions": 223,
+      "opportunities": 127,
+      "correct_first": 111,
+      "correct_two": 99,
+      "correct_three": 90
+    },
+    "6": {
+      "positions": 223,
+      "opportunities": 98,
+      "correct_first": 90,
+      "correct_two": 82,
+      "correct_three": 74
+    },
+    "8": {
+      "positions": 223,
+      "opportunities": 81,
+      "correct_first": 74,
+      "correct_two": 66,
+      "correct_three": 58
+    }
+  },
+  "method": "First proposal at each archived prefix. Copy the token following the longest previous suffix match; otherwise use the original EAGLE3 proposal. The independent set consists of teacher-forced passages with the plain model's argmax at each prefix."
+}
