@@ -29,6 +29,13 @@ def evaluate(profile, baseline=None, capture_tokens=False, token_reference=None,
             run("measure.py")
         else:
             run("measure.py", "--baseline", baseline)
+        launch_marker = {
+            "tensor-attention": "t4_tensor_attention: first candidate launch",
+            "prefill-tile": "SM75 prefill tile: first tuned 2D launch",
+        }
+        for suffix, marker in launch_marker.items():
+            if profile.endswith(suffix) and marker not in (folder / "server.log").read_text(errors="replace"):
+                raise RuntimeError(f"{profile}: no evidence of experimental attention dispatch in server.log")
         if capture_tokens:
             args = ["--out", folder / "greedy-tokens.json"]
             if trace:
@@ -61,6 +68,8 @@ if __name__ == "__main__":
         "fp16-tp-eagle3": "fp16-tp-matched",
         "fp16-tp-eagle3-cache-window": "fp16-tp-matched",
         "fp16-tp-eagle3-kv8": "fp16-tp-kv8",
+        "fp16-tp-eagle3-tensor-attention": "fp16-tp-tensor-attention",
+        "fp16-tp-eagle3-prefill-tile": "fp16-tp-prefill-tile",
         "fp16-tp-eagle3-qk-rope": "fp16-tp-qk-rope",
         "fp16-tp-eagle3-sharded-sampling": "fp16-tp-sharded-sampling",
         "fp16-tp-eagle3-host-embeddings": "fp16-tp-host-embeddings",

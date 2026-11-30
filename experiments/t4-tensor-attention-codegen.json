@@ -1,0 +1,10 @@
+{
+  "nvrtc": "12.8",
+  "target": "sm_75",
+  "source_sha256": "dc76df486d82c189beec6ea3579af0470ca10e8a669d620eefda5c3bde6c0b45",
+  "cubin_bytes": 23840,
+  "hmma_instructions": 128,
+  "ldsm_instructions": 32,
+  "resources": "Resource usage:\n Common:\n  GLOBAL:0\n Function t4_paged_prefill_fwd:\n  REG:226 STACK:0 SHARED:16384 LOCAL:0 CONSTANT[0]:520 TEXTURE:0 SURFACE:0 SAMPLER:0",
+  "execution": "Offline compilation and SASS inspection. No GPU timing or numerical validation."
+}

@@ -1,0 +1,108 @@
+{
+  "source_sha256": "dc76df486d82c189beec6ea3579af0470ca10e8a669d620eefda5c3bde6c0b45",
+  "method": "Actual paged kernel control flow compiled as host C++ with cooperative per-thread contexts and software implementations of SM75 warp instructions; FP32 dense NumPy reference. This does not test device code, driver behavior, or speed.",
+  "cases": [
+    {
+      "token_groups": 2,
+      "block_n": 32,
+      "q_lens": [
+        1,
+        17,
+        33
+      ],
+      "seq_lens": [
+        8,
+        17,
+        49
+      ],
+      "output_elements": 52224,
+      "max_abs_error": 0.0010650157928466797,
+      "rms_error": 9.273275645682588e-05
+    },
+    {
+      "token_groups": 2,
+      "block_n": 32,
+      "q_lens": [
+        35,
+        0,
+        4
+      ],
+      "seq_lens": [
+        145,
+        7,
+        37
+      ],
+      "output_elements": 39936,
+      "max_abs_error": 0.00048065185546875,
+      "rms_error": 4.276625986676663e-05
+    },
+    {
+      "token_groups": 1,
+      "block_n": 32,
+      "q_lens": [
+        1,
+        17,
+        33
+      ],
+      "seq_lens": [
+        8,
+        17,
+        49
+      ],
+      "output_elements": 52224,
+      "max_abs_error": 0.0010650157928466797,
+      "rms_error": 9.273275645682588e-05
+    },
+    {
+      "token_groups": 1,
+      "block_n": 32,
+      "q_lens": [
+        35,
+        0,
+        4
+      ],
+      "seq_lens": [
+        145,
+        7,
+        37
+      ],
+      "output_elements": 39936,
+      "max_abs_error": 0.00048065185546875,
+      "rms_error": 4.276625986676663e-05
+    },
+    {
+      "token_groups": 1,
+      "block_n": 64,
+      "q_lens": [
+        1,
+        17,
+        33
+      ],
+      "seq_lens": [
+        8,
+        17,
+        49
+      ],
+      "output_elements": 52224,
+      "max_abs_error": 0.0010650157928466797,
+      "rms_error": 9.27610817598179e-05
+    },
+    {
+      "token_groups": 1,
+      "block_n": 64,
+      "q_lens": [
+        35,
+        0,
+        4
+      ],
+      "seq_lens": [
+        145,
+        7,
+        37
+      ],
+      "output_elements": 39936,
+      "max_abs_error": 0.00048065185546875,
+      "rms_error": 4.319777508499101e-05
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qwen-t4-prefill"
+version = "0.1.0"
+
+[tool.setuptools]
+packages = ["qwen_t4_prefill"]
+
+[project.entry-points."vllm.general_plugins"]
+qwen_t4_prefill = "qwen_t4_prefill:register"

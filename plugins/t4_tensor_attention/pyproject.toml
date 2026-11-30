@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qwen-t4-tensor-attention"
+version = "0.1.0"
+
+[project.entry-points."vllm.general_plugins"]
+qwen_t4_tensor_attention = "qwen_t4_tensor_attention:register"
+
+[tool.setuptools]
+packages = ["qwen_t4_tensor_attention"]
+
+[tool.setuptools.package-data]
+qwen_t4_tensor_attention = ["kernel.cu", "cubin/*.cubin", "cubin/manifest.json"]

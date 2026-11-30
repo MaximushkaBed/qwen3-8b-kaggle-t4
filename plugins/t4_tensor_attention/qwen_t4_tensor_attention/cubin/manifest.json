@@ -1,0 +1,92 @@
+{
+  "kernel": "t4_paged_prefill_fwd",
+  "arch": "sm_75",
+  "source": "kernel.cu",
+  "source_sha256": "dc76df486d82c189beec6ea3579af0470ca10e8a669d620eefda5c3bde6c0b45",
+  "nvrtc_version": "12.8",
+  "nvrtc_library": "libnvrtc.so.12",
+  "variants": {
+    "tg2_n32": {
+      "file": "t4_paged_prefill_fwd_tg2_n32.sm_75.cubin",
+      "macros": {
+        "TOKEN_GROUPS": 2,
+        "BLOCK_N": 32
+      },
+      "options": [
+        "--gpu-architecture=sm_75",
+        "--std=c++17",
+        "--ptxas-options=-v",
+        "-DBLOCK_N=32",
+        "-DTOKEN_GROUPS=2"
+      ],
+      "cubin_sha256": "5e1035e0614f953503c962041779509ca49788f5da9b0adebf40a92f6766ee7e",
+      "cubin_bytes": 23840,
+      "threads": 256,
+      "block_q": 32,
+      "ptxas": {
+        "registers": 226,
+        "stack_frame": 0,
+        "spill_stores": 0,
+        "spill_loads": 0,
+        "static_smem": 16384
+      },
+      "ptxas_log": [
+        "ptxas info    : 0 bytes gmem",
+        "ptxas info    : Compiling entry function 't4_paged_prefill_fwd' for 'sm_75'",
+        "ptxas info    : Function properties for t4_paged_prefill_fwd",
+        "ptxas         .     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads",
+        "ptxas info    : Used 226 registers, used 1 barriers, 16384 bytes smem, 520 bytes cmem[0]"
+      ],
+      "sass": {
+        "HMMA.1688.F32": 128,
+        "LDG.E.128.CONSTANT.SYS": 8,
+        "LDG.E.SYS": 40,
+        "LDSM.16.M88.4": 16,
+        "LDSM.16.MT88.4": 16,
+        "MUFU.EX2": 18,
+        "STS.128": 8
+      }
+    },
+    "tg1_n32": {
+      "file": "t4_paged_prefill_fwd_tg1_n32.sm_75.cubin",
+      "macros": {
+        "TOKEN_GROUPS": 1,
+        "BLOCK_N": 32
+      },
+      "options": [
+        "--gpu-architecture=sm_75",
+        "--std=c++17",
+        "--ptxas-options=-v",
+        "-DBLOCK_N=32",
+        "-DTOKEN_GROUPS=1"
+      ],
+      "cubin_sha256": "27913d37a289c8d0612b087a1f20928c5bd5fc6a2350dba81721b2b23f614b6d",
+      "cubin_bytes": 29472,
+      "threads": 128,
+      "block_q": 16,
+      "ptxas": {
+        "registers": 252,
+        "stack_frame": 0,
+        "spill_stores": 0,
+        "spill_loads": 0,
+        "static_smem": 16384
+      },
+      "ptxas_log": [
+        "ptxas info    : 0 bytes gmem",
+        "ptxas info    : Compiling entry function 't4_paged_prefill_fwd' for 'sm_75'",
+        "ptxas info    : Function properties for t4_paged_prefill_fwd",
+        "ptxas         .     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads",
+        "ptxas info    : Used 252 registers, used 1 barriers, 16384 bytes smem, 520 bytes cmem[0]"
+      ],
+      "sass": {
+        "HMMA.1688.F32": 128,
+        "LDG.E.128.CONSTANT.SYS": 16,
+        "LDG.E.SYS": 44,
+        "LDSM.16.M88.4": 16,
+        "LDSM.16.MT88.4": 16,
+        "MUFU.EX2": 18,
+        "STS.128": 16
+      }
+    }
+  }
+}

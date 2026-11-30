@@ -1,0 +1,75 @@
+{
+  "triton": "3.8.0",
+  "source_sha256": "4f376e7a028866d3bff3c28839d0f9ea2e09257d1bfb2e0e666e2fd623bc2ff7",
+  "target": "cuda:75",
+  "kv_layout": "LBNHC split packed K/V",
+  "kv_strides": [
+    65536,
+    1024,
+    256,
+    1
+  ],
+  "kv_scale_strides": [
+    0,
+    0
+  ],
+  "shapes": [
+    {
+      "block_m": 16,
+      "block_q": 4,
+      "tile_size": 32,
+      "warps": 4,
+      "stages": 3,
+      "bytes": 129312,
+      "shared": 24576,
+      "ptx_mma": 0,
+      "ptx_fma": 1030
+    },
+    {
+      "block_m": 32,
+      "block_q": 8,
+      "tile_size": 32,
+      "warps": 4,
+      "stages": 1,
+      "bytes": 236320,
+      "shared": 32768,
+      "ptx_mma": 0,
+      "ptx_fma": 2060
+    },
+    {
+      "block_m": 64,
+      "block_q": 16,
+      "tile_size": 32,
+      "warps": 4,
+      "stages": 1,
+      "bytes": 509856,
+      "shared": 49152,
+      "ptx_mma": 0,
+      "ptx_fma": 4116
+    },
+    {
+      "block_m": 64,
+      "block_q": 16,
+      "tile_size": 32,
+      "warps": 4,
+      "stages": 2,
+      "bytes": 509856,
+      "shared": 49152,
+      "ptx_mma": 0,
+      "ptx_fma": 4116
+    },
+    {
+      "block_m": 128,
+      "block_q": 32,
+      "tile_size": 32,
+      "warps": 8,
+      "stages": 1,
+      "bytes": 502944,
+      "shared": 81920,
+      "ptx_mma": 0,
+      "ptx_fma": 4116
+    }
+  ],
+  "vllm_wheel_sha": "79ca4b3cd74aec08c4bf476bdf0cb15735b605ae5368526a2faae1e30f044ca2",
+  "triton_wheel_sha": "1f0497218e26b7d79773ad9c2a3fa3b539ee69f587a13fac2e552b1d322a8015"
+}

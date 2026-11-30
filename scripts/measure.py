@@ -16,16 +16,30 @@ from launch import KIT, STATE
 
 
 def sample(stop, samples, path):
+    fields = ["index", "utilization.gpu", "memory.used", "clocks.current.sm", "power.draw", "temperature.gpu"]
+    columns = ["gpu", "util_percent", "memory_MiB", "sm_clock_MHz", "power_W", "temperature_C"]
+    help_text = subprocess.run(["nvidia-smi", "--help-query-gpu"], capture_output=True, text=True).stdout
+    available = set(re.findall(r'"([a-z0-9._]+)"', help_text))
+    extra = [("clocks.current.memory", "memory_clock_MHz"), ("pstate", "pstate"),
+             ("pcie.link.gen.current", "pcie_generation"), ("pcie.link.width.current", "pcie_width")]
+    for reason in ("clocks_event_reasons.active", "clocks_throttle_reasons.active"):
+        if reason in available:
+            extra.append((reason, "clock_reason_mask"))
+            break
+    for field, column in extra:
+        if field in available:
+            fields.append(field)
+            columns.append(column)
+    command = ["nvidia-smi", "--query-gpu=" + ",".join(fields), "--format=csv,noheader,nounits"]
     with path.open("w", newline="") as stream:
         writer = csv.writer(stream)
-        writer.writerow(["monotonic_s", "gpu", "util_percent", "memory_MiB", "sm_clock_MHz", "power_W", "temperature_C"])
+        writer.writerow(["monotonic_s", *columns])
         while not stop.is_set():
-            output = subprocess.check_output(["nvidia-smi", "--query-gpu=index,utilization.gpu,memory.used,clocks.current.sm,power.draw,temperature.gpu",
-                                              "--format=csv,noheader,nounits"], text=True)
+            output = subprocess.check_output(command, text=True)
             stamp = time.monotonic()
-            for gpu, util, memory, clock, power, temperature in csv.reader(output.splitlines(), skipinitialspace=True):
+            for gpu, util, memory, *hardware in csv.reader(output.splitlines(), skipinitialspace=True):
                 row = (stamp, int(gpu), int(util), int(memory))
-                writer.writerow((*row, clock, power, temperature))
+                writer.writerow((*row, *hardware))
                 samples.append(row)
             stream.flush()
             stop.wait(1)
@@ -47,7 +61,9 @@ def snapshot_metrics(folder, ports, scenario, phase, marker_time):
     keys = ("vllm:prefix_cache_", "vllm:num_preemptions", "vllm:num_requests_",
             "vllm:kv_cache_usage_perc", "vllm:spec_decode_", "vllm:generation_tokens",
             "vllm:prompt_tokens", "vllm:request_queue_time_seconds",
-            "vllm:request_prefill_time_seconds", "vllm:request_decode_time_seconds")
+            "vllm:request_prefill_time_seconds", "vllm:request_decode_time_seconds",
+            "vllm:iteration_tokens_total", "vllm:request_prefill_kv_computed_tokens",
+            "vllm:request_time_per_output_token_seconds")
     with (folder / "engine-metrics.jsonl").open("a") as log:
         for port in ports:
             record = dict(scenario=scenario, phase=phase, port=port, marker_time=marker_time,
