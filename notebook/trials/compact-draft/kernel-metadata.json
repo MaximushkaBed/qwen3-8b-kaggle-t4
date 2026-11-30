@@ -1,0 +1,17 @@
+{
+  "id": "wefffwe/qwen3-compact-draft-replay",
+  "title": "Qwen3 Compact Draft Replay",
+  "code_file": "trial.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "wefffwe/qwen3-inference-source",
+    "natmin322/qwen3-8b"
+  ],
+  "kernel_sources": [
+    "wefffwe/qwen3-eagle3-weight-cache"
+  ]
+}
