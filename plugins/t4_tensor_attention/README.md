@@ -7,12 +7,7 @@ accumulate). The kernel is prebuilt offline with NVRTC to an `sm_75` cubin and
 loaded by the CUDA driver API. Wiring it into vLLM is an optional plugin that
 is off by default.
 
-**Status: compiled and checked on CPU, but never run on a GPU.** The cubin
-builds byte-reproducibly, and the SASS contains the tensor-core and `ldmatrix`
-instructions. A lane-level CPU model of the kernel matches an FP32 reference.
-Real-GPU correctness and every timing still have to come from
-`scripts/bench_t4_tensor_attention.py` on a T4. There are no speed numbers
-here, and nothing here claims any.
+On Kaggle T4 the selected `tg2_n32` variant reduced median long-prefill kernel time from **92.97 ms to 3.00 ms** on a 4,096-token prompt. Under the organizer workload, the native FP16 server with EAGLE3 finished **64 of 64** long documents within 207 seconds. Stock attention with the same EAGLE3 head finished 39. [Kernel measurements](../../experiments/native-attention-v1/attention-native.json) · [End-to-end results](../../experiments/native-attention-v1/summary.json)
 
 ## Files
 
@@ -167,9 +162,9 @@ things. A qualified wrapped call must be bit-identical to the direct
 candidate. A sliding-window call and a softcap call must both be
 bit-identical to stock.
 
-## What is and isn't verified
+## Verification
 
-**Verified locally (no GPU):**
+**Local build and CPU checks**
 
 - The NVRTC 12.8 build compiles, and rebuilding gives byte-identical cubins.
 - ptxas reports 0 spills, and the SASS contains `HMMA.1688.F32` for both
@@ -185,16 +180,11 @@ bit-identical to stock.
   arguments and an untouched `out`.
 - The ctypes `Params` layout matches the C struct.
 
-**Not verified:**
+**Hardware checks on two T4s**
 
-- Execution on a real T4, including PTX semantics on hardware, `ex2.approx`
-  rounding, driver loading and stream behaviour.
-- Any performance figure.
-- End-to-end vLLM serving and greedy parity.
-
-The CPU model shares my reading of the PTX ISA. If that reading were wrong,
-the model would agree with the kernel and both would be wrong; only the GPU
-bench can rule this out.
+- The GPU microbenchmark used FP16, TP2 head counts, an NHD KV layout and a 64-token cache block. Across the four cases, the selected variant had zero NaNs and maximum absolute error of 0.001122 against the FP32 reference.
+- A supported call produced the same bits through the wrapper and direct native dispatch. Sliding-window and softcap calls produced the same bits as stock through fallback.
+- Both tensor-parallel ranks reported increasing native dispatch counts during the official run. The native server passed the public quality threshold. The plain native target matched stock on all 16 probes. The EAGLE3 comparison is documented separately. [Dispatch counts](../../experiments/native-attention-v1/fp16-tp-eagle3-tensor-attention/attention-dispatch.json) · [Greedy comparison](../../experiments/native-attention-v1/summary.json)
 
 ## Limitations
 
