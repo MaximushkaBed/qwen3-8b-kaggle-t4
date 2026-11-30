@@ -13,11 +13,11 @@ case "$profile" in
         cd "${KIT:?set KIT to the copied contest kit}"
         exec bash serve_baseline.sh
         ;;
-    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-eagle3|fp16-tp-eagle3-dynamic|pp2)
+    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-long-admission|fp16-tp-eagle3|fp16-tp-eagle3-dynamic|pp2)
         repo=Qwen/Qwen3-8B
         revision=b968826d9c46dd6066d109eabc6255188de91218
         ;;
-    awq-single|awq-tp|awq-tp-batch4096|awq-tp-seqs32|awq-replicas|awq-replicas-ngram|awq-replicas-eagle3|awq-replicas-locality|awq-replicas-seqs16|awq-replicas-kv8)
+    awq-single|awq-tp|awq-tp-batch4096|awq-tp-seqs32|awq-tp-long-admission|awq-replicas|awq-replicas-ngram|awq-replicas-eagle3|awq-replicas-locality|awq-replicas-seqs16|awq-replicas-kv8)
         repo=Qwen/Qwen3-8B-AWQ
         revision=4da05a8edb55c6046cce958586c33b61da07bb79
         ;;
@@ -60,6 +60,10 @@ if [[ "$profile" == awq-tp-seqs32 ]]; then max_seqs=32; fi
 if [[ "$profile" == awq-replicas-seqs16 ]]; then max_seqs=16; fi
 args+=(--max-model-len 16384 --enable-prefix-caching --enable-chunked-prefill
        --max-num-batched-tokens "$batch_tokens" --max-num-seqs "$max_seqs" --gpu-memory-utilization 0.92)
+if [[ "$profile" == *-long-admission ]]; then
+    export PYTHONPATH="$PWD/scripts${PYTHONPATH:+:$PYTHONPATH}"
+    args+=(--scheduler-cls long_prefill_scheduler.LongPrefillScheduler --async-scheduling)
+fi
 if [[ "$profile" == *eagle3* ]]; then
     draft=$(python scripts/weights.py RedHatAI/Qwen3-8B-speculator.eagle3 08610ffa01dd9f16731fe8f627b85905b6aa51c4)
     spec=$(python - "$draft" "$profile" <<'PYCONFIG'
