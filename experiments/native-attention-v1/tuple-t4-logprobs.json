@@ -1,0 +1,42 @@
+{
+  "probe": 2,
+  "first_diverging_position": 12,
+  "alternatives": [
+    508,
+    1565
+  ],
+  "shared_generated_prefix": [
+    2014,
+    9931,
+    264,
+    14405,
+    304,
+    13027,
+    11,
+    498,
+    646,
+    990,
+    84915,
+    448
+  ],
+  "endpoint": "completions",
+  "source": "Original two-T4 completion trace, matched to the uninstrumented generated IDs for each server.",
+  "results": {
+    "fp16-tp-tensor-attention": {
+      "selected": 508,
+      "logprobs": [
+        -1.3330146074295044,
+        -1.3330146074295044
+      ],
+      "gap": 0.0
+    },
+    "fp16-tp-eagle3-tensor-attention": {
+      "selected": 1565,
+      "logprobs": [
+        -1.341113567352295,
+        -1.325488567352295
+      ],
+      "gap": 0.015625
+    }
+  }
+}
