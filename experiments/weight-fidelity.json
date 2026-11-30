@@ -1,0 +1,25 @@
+{
+  "dtype": "BF16 weights and layer outputs, FP32 linear accumulation",
+  "device": "cpu",
+  "passages": 12,
+  "variants": {
+    "original": {
+      "positions": 329,
+      "top1_agreement": 1.0,
+      "mean_kl": 0.0,
+      "next_token_nll": 2.013105869293213
+    },
+    "mlp-awq": {
+      "positions": 329,
+      "top1_agreement": 0.8996960520744324,
+      "mean_kl": 0.06750781089067459,
+      "next_token_nll": 2.010178804397583
+    },
+    "awq": {
+      "positions": 329,
+      "top1_agreement": 0.8814589381217957,
+      "mean_kl": 0.0932227224111557,
+      "next_token_nll": 2.0145442485809326
+    }
+  }
+}

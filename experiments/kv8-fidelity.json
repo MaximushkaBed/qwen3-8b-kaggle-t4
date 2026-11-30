@@ -1,0 +1,81 @@
+{
+  "target": "b968826d9c46dd6066d109eabc6255188de91218",
+  "input_texts": [
+    "When the south gate closed for repair, the library began receiving books by the river entrance. Before sunrise the attendant checked each label against a handwritten list. By noon the return shelves were full, yet the reading room was quiet. The following week a second cart arrived with maps for the geography class.",
+    "Чтобы проверить показания термометра, инженер поместил два датчика в стакан с водой. Один датчик касался дна, а второй висел в середине. После перемешивания разница уменьшилась. Он записал оба показания, время опыта и температуру в комнате, прежде чем снова включить нагреватель.",
+    "A developer wants to merge sorted time series from three weather stations. Each reading has a timestamp, a station identifier and a measured value. If two stations publish at the same instant, both readings must be preserved. A missing value should remain missing when the output is written to a file.",
+    "La gare a publié un nouvel horaire pour les trains du soir. Un voyageur consulte la dernière correspondance avant de réserver son billet. Il note le quai, la durée de la marche et la marge entre les trains. Quand le premier train arrive, il vérifie une dernière fois le panneau des départs."
+  ],
+  "context_tokens": [
+    59,
+    97,
+    57,
+    72
+  ],
+  "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "duplicated_fp16": {
+    "positions": 281,
+    "matching_top1": 281,
+    "mean_kl": 0.0,
+    "nll_change": 0.0,
+    "per_passage_matching": [
+      58,
+      96,
+      56,
+      71
+    ]
+  },
+  "int8_per_token_head": {
+    "positions": 281,
+    "matching_top1": 271,
+    "mean_kl": 0.005956829525530338,
+    "nll_change": -0.005620477255433798,
+    "per_passage_matching": [
+      56,
+      91,
+      55,
+      69
+    ]
+  },
+  "torch": "2.11.0+cpu",
+  "transformers": "5.20.2",
+  "seconds": 316.711629981,
+  "method": "Same batch, three groups. FP16-rounded linear weights and KV. CPU FP32 accumulation and attention; per-token per-head INT8 simulated with individual K/V scales, round half away from zero. Teacher-forced next-token comparison on original prose."
+}

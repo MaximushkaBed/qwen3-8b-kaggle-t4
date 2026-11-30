@@ -60,6 +60,7 @@ if __name__ == "__main__":
         "fp16-tp-eagle3-feedback": "fp16-tp-matched",
         "fp16-tp-eagle3": "fp16-tp-matched",
         "fp16-tp-eagle3-cache-window": "fp16-tp-matched",
+        "fp16-tp-eagle3-kv8": "fp16-tp-kv8",
         "fp16-tp-eagle3-qk-rope": "fp16-tp-qk-rope",
         "fp16-tp-eagle3-sharded-sampling": "fp16-tp-sharded-sampling",
         "fp16-tp-eagle3-host-embeddings": "fp16-tp-host-embeddings",
