@@ -1,0 +1,75 @@
+{
+  "wheel": "vllm-0.34.0-cp38-abi3-manylinux_2_28_x86_64.whl",
+  "sha256": "79ca4b3cd74aec08c4bf476bdf0cb15735b605ae5368526a2faae1e30f044ca2",
+  "reference_case": [
+    "cold",
+    "blocked",
+    "short",
+    "partial",
+    "long",
+    "same",
+    "outside"
+  ],
+  "below_threshold": [
+    [
+      "cold",
+      "blocked",
+      "short",
+      "partial",
+      "long",
+      "same",
+      "outside"
+    ],
+    0
+  ],
+  "above_threshold": [
+    [
+      "long",
+      "blocked",
+      "short",
+      "partial",
+      "same",
+      "cold",
+      "outside"
+    ],
+    4
+  ],
+  "synthetic_queue_microseconds": {
+    "8": 10.34,
+    "32": 29.54,
+    "64": 54.88
+  },
+  "candidate_sm75_symbols": [
+    "_ZN12tensorrt_llm7kernels21fusedQKNormRopeKernelIN3c104HalfES3_Li128ELb0EEEvPviiifPKvS6_S6_PKlii",
+    "_ZN12tensorrt_llm7kernels21fusedQKNormRopeKernelIN3c104HalfES3_Li128ELb1EEEvPviiifPKvS6_S6_PKlii",
+    "_ZN12tensorrt_llm7kernels21fusedQKNormRopeKernelIN3c104HalfEfLi128ELb0EEEvPviiifPKvS6_S6_PKlii",
+    "_ZN12tensorrt_llm7kernels21fusedQKNormRopeKernelIN3c104HalfEfLi128ELb1EEEvPviiifPKvS6_S6_PKlii"
+  ],
+  "disassembly": [
+    {
+      "symbol": "_ZN12tensorrt_llm7kernels21fusedQKNormRopeKernelIN3c104HalfES3_Li128ELb0EEEvPviiifPKvS6_S6_PKlii",
+      "instructions": 344,
+      "has_global_load": true,
+      "has_global_store": true
+    },
+    {
+      "symbol": "_ZN12tensorrt_llm7kernels21fusedQKNormRopeKernelIN3c104HalfES3_Li128ELb1EEEvPviiifPKvS6_S6_PKlii",
+      "instructions": 176,
+      "has_global_load": true,
+      "has_global_store": true
+    },
+    {
+      "symbol": "_ZN12tensorrt_llm7kernels21fusedQKNormRopeKernelIN3c104HalfEfLi128ELb0EEEvPviiifPKvS6_S6_PKlii",
+      "instructions": 336,
+      "has_global_load": true,
+      "has_global_store": true
+    },
+    {
+      "symbol": "_ZN12tensorrt_llm7kernels21fusedQKNormRopeKernelIN3c104HalfEfLi128ELb1EEEvPviiifPKvS6_S6_PKlii",
+      "instructions": 168,
+      "has_global_load": true,
+      "has_global_store": true
+    }
+  ],
+  "flag_in_wheel": true
+}

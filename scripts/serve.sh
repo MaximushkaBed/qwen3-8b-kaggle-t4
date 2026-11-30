@@ -13,7 +13,7 @@ case "$profile" in
         cd "${KIT:?set KIT to the copied contest kit}"
         exec bash serve_baseline.sh
         ;;
-    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-nccl|fp16-tp-short-jobs|fp16-tp-batch1024|fp16-tp-long-admission|fp16-tp-dflash|fp16-tp-eagle3-feedback|fp16-tp-sharded-sampling|fp16-tp-eagle3-sharded-sampling|fp16-tp-host-embeddings|fp16-tp-eagle3-host-embeddings|fp16-tp-eagle3|fp16-tp-eagle3-local-argmax|fp16-tp-eagle3-k5|fp16-tp-eagle3-short-jobs|fp16-tp-eagle3-dynamic|fp16-tp-eagle3-batch1024|pp2)
+    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-nccl|fp16-tp-short-jobs|fp16-tp-batch1024|fp16-tp-long-admission|fp16-tp-dflash|fp16-tp-eagle3-feedback|fp16-tp-sharded-sampling|fp16-tp-eagle3-sharded-sampling|fp16-tp-qk-rope|fp16-tp-eagle3-qk-rope|fp16-tp-eagle3-cache-window|fp16-tp-host-embeddings|fp16-tp-eagle3-host-embeddings|fp16-tp-eagle3|fp16-tp-eagle3-local-argmax|fp16-tp-eagle3-k5|fp16-tp-eagle3-short-jobs|fp16-tp-eagle3-dynamic|fp16-tp-eagle3-batch1024|pp2)
         repo=Qwen/Qwen3-8B
         revision=b968826d9c46dd6066d109eabc6255188de91218
         ;;
@@ -29,7 +29,7 @@ case "$profile" in
         repo=ramblingpolymath/Qwen3-8B-W8A8
         revision=c950738a755f4698d0de6485edb508a9d3585de9
         ;;
-    mlp-awq-tp|mlp-awq-replicas|mlp-awq-replicas-eagle3)
+    mlp-awq-tp|mlp-awq-tp-eagle3|mlp-awq-replicas|mlp-awq-replicas-eagle3)
         repo=
         revision=
         ;;
@@ -120,6 +120,12 @@ PYCONFIG
     args+=(--speculative-config "$spec")
 fi
 if [[ "$profile" == fp16-tp-* ]]; then
+    if [[ "$profile" == *-qk-rope ]]; then
+        args+=(--compilation-config '{"pass_config":{"enable_qk_norm_rope_fusion":true}}')
+    fi
+    if [[ "$profile" == fp16-tp-eagle3-cache-window ]]; then
+        args+=(--cache-aware-admission-window "$max_seqs")
+    fi
     if [[ "$profile" == *-sharded-sampling ]]; then args+=(--enable-batch-sharded-sampling); fi
     if [[ "$profile" == fp16-tp-nccl ]]; then args+=(--disable-custom-all-reduce); fi
     exec vllm "${args[@]}" --tensor-parallel-size 2 --port 8000
@@ -132,7 +138,7 @@ if [[ "$profile" == gptq8-* || "$profile" == w8a8-* ]]; then
 else
     args+=(--quantization awq)
 fi
-if [[ "$profile" == awq-tp* || "$profile" == gptq8-tp || "$profile" == w8a8-tp || "$profile" == mlp-awq-tp ]]; then
+if [[ "$profile" == awq-tp* || "$profile" == gptq8-tp || "$profile" == w8a8-tp || "$profile" == mlp-awq-tp* ]]; then
     exec vllm "${args[@]}" --tensor-parallel-size 2 --port 8000
 fi
 if [[ "$profile" == awq-replicas-kv8 ]]; then
