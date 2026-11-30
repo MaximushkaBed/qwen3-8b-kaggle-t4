@@ -16,7 +16,7 @@ def run(script, *args):
     subprocess.run([sys.executable, HERE / script, *args], check=True)
 
 
-def evaluate(profile, baseline=None, capture_tokens=False, token_reference=None):
+def evaluate(profile, baseline=None, capture_tokens=False, token_reference=None, trace=False):
     start(profile, time.monotonic())
     try:
         folder = Path(json.loads(STATE.read_text())["folder"])
@@ -31,6 +31,8 @@ def evaluate(profile, baseline=None, capture_tokens=False, token_reference=None)
             run("measure.py", "--baseline", baseline)
         if capture_tokens:
             args = ["--out", folder / "greedy-tokens.json"]
+            if trace:
+                args.extend(["--completion-trace", folder / "completion-trace.json"])
             if token_reference:
                 args.extend(["--reference", token_reference])
             with (folder / "greedy-check.log").open("w") as log:
@@ -45,6 +47,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profiles", nargs="*", default=["tp-batch", "awq-single", "awq-replicas"],
                         help="Each full trial uses the same hardware and reference")
+    parser.add_argument("--trace-completions", action="store_true",
+                        help="Capture top token alternatives after each matched greedy check")
     args = parser.parse_args()
     controls = {
         "awq-replicas-eagle3": "awq-replicas",
@@ -85,7 +89,7 @@ if __name__ == "__main__":
             if control and control not in token_files:
                 raise RuntimeError(f"The matched {control} target did not save its greedy tokens")
             capture_tokens = profile in required_controls or control is not None
-            folder = evaluate(profile, reference, capture_tokens, token_files.get(control))
+            folder = evaluate(profile, reference, capture_tokens, token_files.get(control), args.trace_completions)
             if profile in required_controls:
                 token_files[profile] = folder / "greedy-tokens.json"
             if profile == "awq-single":

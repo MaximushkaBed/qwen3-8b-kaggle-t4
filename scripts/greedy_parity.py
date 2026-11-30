@@ -43,6 +43,24 @@ def capture():
     return samples
 
 
+def completion_trace(samples):
+    """Request the top two target alternatives at each greedy completion step."""
+    rows = []
+    for sample in samples:
+        if sample["endpoint"] != "completions":
+            continue
+        request = dict(sample["request"], logprobs=2, return_tokens_as_token_ids=True)
+        with probe("/v1/completions", request) as response:
+            choice = json.load(response)["choices"][0]
+        tokens = choice["token_ids"]
+        scores = choice["logprobs"]["top_logprobs"]
+        if not tokens or len(tokens) != len(scores):
+            raise ValueError("Incomplete token probabilities from the completions endpoint")
+        rows.append(dict(prompt=request["prompt"], token_ids=tokens, top_logprobs=scores,
+                         same_as_uninstrumented=tokens == sample["token_ids"]))
+    return rows
+
+
 def compare(reference, candidate):
     if not reference or len(reference) != len(candidate):
         raise ValueError("The two captures must contain the same nonempty probe set")
@@ -63,9 +81,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--reference", type=Path)
+    parser.add_argument("--completion-trace", type=Path, help="Capture top alternatives in a second pass")
     args = parser.parse_args()
     samples = capture()
     args.out.write_text(json.dumps(samples, ensure_ascii=False, indent=2) + "\n")
+    if args.completion_trace:
+        trace = completion_trace(samples)
+        args.completion_trace.write_text(json.dumps(trace, ensure_ascii=False, indent=2) + "\n")
     if args.reference:
         differences = compare(json.loads(args.reference.read_text()), samples)
         print(json.dumps(dict(probes=len(samples), mismatches=differences)))
