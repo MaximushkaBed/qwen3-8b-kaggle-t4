@@ -1,0 +1,129 @@
+{
+  "baseline": {
+    "correct": 226,
+    "score_published": 4.8,
+    "errors": 0,
+    "requests": 459,
+    "good_per_min": {
+      "S3": 2.8,
+      "S1": 54.25,
+      "S2": 3.3,
+      "S4": 55.0
+    },
+    "mean_gpu": {
+      "S3": [
+        99.9,
+        99.88
+      ],
+      "S1": [
+        99.63,
+        99.58
+      ],
+      "S2": [
+        99.63,
+        99.63
+      ],
+      "S4": [
+        99.11,
+        99.11
+      ]
+    },
+    "ready_seconds": 713.07
+  },
+  "awq-tp": {
+    "correct": 214,
+    "score_published": 0.0,
+    "errors": 0,
+    "requests": 547,
+    "good_per_min": {
+      "S3": 6.6,
+      "S1": 65.75,
+      "S2": 1.5,
+      "S4": 73.5
+    },
+    "mean_gpu": {
+      "S3": [
+        98.85,
+        98.78
+      ],
+      "S1": [
+        99.56,
+        99.57
+      ],
+      "S2": [
+        100,
+        100
+      ],
+      "S4": [
+        98.35,
+        98.22
+      ]
+    },
+    "ready_seconds": 192.36,
+    "score_same_session": 0.0
+  },
+  "awq-tp-batch4096": {
+    "correct": 217,
+    "score_published": 6.7,
+    "errors": 0,
+    "requests": 544,
+    "good_per_min": {
+      "S3": 6.6,
+      "S1": 65.0,
+      "S2": 1.1,
+      "S4": 73.5
+    },
+    "mean_gpu": {
+      "S3": [
+        98.83,
+        98.85
+      ],
+      "S1": [
+        100,
+        100
+      ],
+      "S2": [
+        99.62,
+        99.62
+      ],
+      "S4": [
+        99.1,
+        99.09
+      ]
+    },
+    "ready_seconds": 174.34,
+    "score_same_session": 1.8
+  },
+  "awq-tp-seqs32": {
+    "correct": 215,
+    "score_published": 0.0,
+    "errors": 0,
+    "requests": 550,
+    "good_per_min": {
+      "S3": 6.6,
+      "S1": 65.25,
+      "S2": 2.1,
+      "S4": 26.5
+    },
+    "mean_gpu": {
+      "S3": [
+        98.6,
+        98.61
+      ],
+      "S1": [
+        99.71,
+        99.56
+      ],
+      "S2": [
+        99.85,
+        99.69
+      ],
+      "S4": [
+        98.42,
+        98.75
+      ]
+    },
+    "ready_seconds": 162.1,
+    "score_same_session": 0.0
+  }
+}

@@ -49,6 +49,7 @@ if __name__ == "__main__":
     controls = {
         "awq-replicas-eagle3": "awq-replicas",
         "fp16-tp-eagle3": "fp16-tp-matched",
+        "fp16-tp-eagle3-local-argmax": "fp16-tp-matched",
         "fp16-tp-eagle3-k5": "fp16-tp-matched",
         "fp16-tp-eagle3-short-jobs": "fp16-tp-short-jobs",
         "fp16-tp-eagle3-dynamic": "fp16-tp-matched",

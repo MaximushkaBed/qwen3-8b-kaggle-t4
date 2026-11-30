@@ -1,0 +1,10 @@
+data: 22298 dialogs, 1038 S3 prompts, 6404 S4 prompts, 375 documents
+== S3: window 300 s
+   S3: 34 requests, {'ok': 34}, took 302 s
+== S1: window 240 s
+   S1: 293 requests, {'ok': 293}, took 253 s
+== S2: window 600 s
+   S2: 64 requests, {'ok': 64}, took 276 s
+== S4: window 120 s
+   S4: 159 requests, {'ok': 159}, took 130 s
+saved /kaggle/working/results/20261130-051420-awq-tp-seqs32/run.json; now: python score.py --run /kaggle/working/results/20261130-051420-awq-tp-seqs32/run.json

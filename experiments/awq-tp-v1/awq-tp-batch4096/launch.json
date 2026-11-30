@@ -1,0 +1,20 @@
+{
+  "profile": "awq-tp-batch4096",
+  "folder": "/kaggle/working/results/20261130-045310-awq-tp-batch4096",
+  "pid": 4964,
+  "startup_budget_s": 900,
+  "commit": "5a4f097a6615bfa4be71164518b919febdae7c55",
+  "session": "6b306032-a68f-4b09-a0d4-a754dad6450d",
+  "kit_sha256": {
+    "baseline_30b.json": "ecbb779c2a0c8e813ec68990940ed4b439d4458b3a2f92fadee630988f065115",
+    "contest.json": "de5004de756b4bf4eb312da127140616d1bc2455e3f9fc87c669c52725631ad0",
+    "serve_baseline.sh": "713bb6388c6e64110e330880834dbad8380338637e89b0d74d5a4a6fa9306b98",
+    "serve_baseline_30b.sh": "87c2a8b0871754d5a658e8dd292338fc366cb415a2ac3bbdc66570077a1a09c6",
+    "README.md": "3b0c4c0972e362bd1c9e9c7b512d87a7ba7f23f7b8956afaa305d4f47e77c8de",
+    "baseline.json": "f445812a279c87edd6f6a7fb799fd48f31ce30965890905a038c8a69a41d225c",
+    "loadgen.py": "7f4247d0bc338b48fcd73d35b0bc90d0bd7f68e3d4ccf9c03b0a95dc6ec9cff7",
+    "score.py": "f81a0c7c815ecf3ed9955e8c4bbe83d0306b4d0549b32341e1092eecc82a3162",
+    "quality.py": "981076a31a08d84144198fb5f289ddc7221a573d8e15253d677b272669c76508"
+  },
+  "ready_seconds": 174.33777575700014
+}

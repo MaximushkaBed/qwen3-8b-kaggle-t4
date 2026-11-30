@@ -13,7 +13,7 @@ case "$profile" in
         cd "${KIT:?set KIT to the copied contest kit}"
         exec bash serve_baseline.sh
         ;;
-    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-nccl|fp16-tp-short-jobs|fp16-tp-batch1024|fp16-tp-long-admission|fp16-tp-eagle3|fp16-tp-eagle3-k5|fp16-tp-eagle3-short-jobs|fp16-tp-eagle3-dynamic|fp16-tp-eagle3-batch1024|pp2)
+    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-nccl|fp16-tp-short-jobs|fp16-tp-batch1024|fp16-tp-long-admission|fp16-tp-eagle3|fp16-tp-eagle3-local-argmax|fp16-tp-eagle3-k5|fp16-tp-eagle3-short-jobs|fp16-tp-eagle3-dynamic|fp16-tp-eagle3-batch1024|pp2)
         repo=Qwen/Qwen3-8B
         revision=b968826d9c46dd6066d109eabc6255188de91218
         ;;
@@ -80,6 +80,11 @@ if [[ -n "$scheduler_class" ]]; then
     export PYTHONPATH="$PWD/scripts${PYTHONPATH:+:$PYTHONPATH}"
     args+=(--scheduler-cls "$scheduler_class" --async-scheduling)
 fi
+if [[ "$profile" == fp16-tp-eagle3-local-argmax ]]; then
+    plugin_dir=$(mktemp -d)
+    python -m pip install -q --no-build-isolation --no-deps --target "$plugin_dir" ./plugins/eagle_argmax
+    export PYTHONPATH="$plugin_dir${PYTHONPATH:+:$PYTHONPATH}"
+fi
 if [[ "$profile" == *eagle3* ]]; then
     draft=$(python scripts/weights.py RedHatAI/Qwen3-8B-speculator.eagle3 08610ffa01dd9f16731fe8f627b85905b6aa51c4)
     spec=$(python - "$draft" "$profile" <<'PYCONFIG'
@@ -89,6 +94,8 @@ import sys
 depth = 5 if sys.argv[2] == "fp16-tp-eagle3-k5" else 3
 config = dict(method="eagle3", model=sys.argv[1], num_speculative_tokens=depth,
               rejection_sample_method="standard")
+if sys.argv[2].endswith("-local-argmax"):
+    config["use_local_argmax_reduction"] = True
 if sys.argv[2].endswith("-dynamic"):
     config["num_speculative_tokens_per_batch_size"] = [[1, 4, 3], [5, 16, 1], [17, 64, 0]]
 print(json.dumps(config))
