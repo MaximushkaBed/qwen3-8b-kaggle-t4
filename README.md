@@ -9,6 +9,8 @@ The best measured server runs the original FP16 Qwen3-8B across two T4s. A nativ
 | Native attention, plain Qwen3 | 59.75 | 64/64 | 2.60 | 61.00 | +28.6 | +27.0 |
 | Native attention with EAGLE3 | 109.50 | 64/64 | 6.60 | 93.50 | +108.7 | +106.1 |
 
+On a fresh pair, the same configuration started in **595.2 seconds** and scored **+111.8** against the published baseline. S1 reached 114.25 good requests per minute, S2 finished 64/64 within 207 seconds, S3 reached 6.40 per minute and S4 reached 96.50 per minute. All 787 requests returned successfully. The quality check passed at 228/300. Mean utilization on each T4 was at least 99.0% in S1, S2 and S4. [Private executed repeat](https://www.kaggle.com/code/wefffwe/qwen3-t4-native-clean-check/versions/1)
+
 The plain native target reproduced all 16 stock greedy responses. With EAGLE3, 14 of 16 matched the plain native target. On the tuple probe, IDs 508 and 1565 tied at −1.333015 in the plain T4 trace. The EAGLE3 trace chose 1565 by 0.015625 under the same prefix. On the 444-token chat prompt, the two paths chose IDs 22464 and 3830 for the first token. The CPU ranked those alternatives first and second with a logit difference of 0.032074. A fresh private run repeats the benchmark and checks those alternatives directly on the plain T4 target. [Original T4 tie](experiments/native-attention-v1/tuple-t4-logprobs.json) · [CPU logits](experiments/native-attention-v1/native-margins.json) · [Private clean repeat](https://www.kaggle.com/code/wefffwe/qwen3-t4-native-clean-check)
 
 ## Start in a clean notebook
