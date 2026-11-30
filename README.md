@@ -1,5 +1,7 @@
 # Qwen3-8B on two Kaggle T4s
 
+The private version 7 notebook scored **+119.5** against the published baseline on a fresh T4 pair with public package and weight sources. It reached health in **832.6 seconds**, passed quality at **226/300**, and served all **825** load requests without errors. S1 reached 120.75 good requests/min, S2 finished 64/64 within 207 seconds, S3 reached 6.60/min and S4 reached 101.50/min. Mean utilization on each GPU stayed above 99% in the three required scenarios. Fifteen of 16 greedy probes matched the saved plain target from the earlier clean session. The tuple prompt first differed at output index 12, between IDs 1565 and 508. [Executed notebook](https://www.kaggle.com/code/wefffwe/qwen3-8b-inference-on-two-t4s/versions/7) · [Scorer output, traces and telemetry](experiments/release-v7)
+
 The best measured server runs the original FP16 Qwen3-8B across two T4s. A native SM75 tensor-core attention kernel handles long prefills. EAGLE3 proposes up to three tokens per step and Qwen3 verifies them with standard acceptance. The server scored **+108.7** against the published baseline and **+106.1** against the organizers’ baseline on the same GPU pair. It answered 226 of 300 quality questions correctly and returned all 761 load requests without an error. [Run and GPU telemetry](experiments/native-attention-v1/summary.json)
 
 | Configuration on the same GPU pair | S1 good/min | S2 documents within 207 s | S3 good/min | S4 good/min | Published score | Paired score |
