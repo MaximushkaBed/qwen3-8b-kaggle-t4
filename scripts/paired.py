@@ -53,6 +53,7 @@ if __name__ == "__main__":
         "mlp-awq-replicas-eagle3": "mlp-awq-replicas",
         "fp16-tp-dflash": "fp16-tp-matched",
         "fp16-tp-eagle3": "fp16-tp-matched",
+        "fp16-tp-eagle3-host-embeddings": "fp16-tp-host-embeddings",
         "fp16-tp-eagle3-local-argmax": "fp16-tp-matched",
         "fp16-tp-eagle3-k5": "fp16-tp-matched",
         "fp16-tp-eagle3-short-jobs": "fp16-tp-short-jobs",

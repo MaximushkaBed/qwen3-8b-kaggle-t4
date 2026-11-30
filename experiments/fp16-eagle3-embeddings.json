@@ -1,0 +1,13 @@
+{
+  "shape": [
+    151936,
+    4096
+  ],
+  "target_dtype": "BF16",
+  "head_dtype": "BF16",
+  "elements": 622329856,
+  "fp16_unequal": 622271839,
+  "fp16_max_abs": 0.1171875,
+  "fp16_storage_bytes": 1244659712,
+  "seconds": 22.143089712999995
+}

@@ -13,7 +13,7 @@ case "$profile" in
         cd "${KIT:?set KIT to the copied contest kit}"
         exec bash serve_baseline.sh
         ;;
-    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-nccl|fp16-tp-short-jobs|fp16-tp-batch1024|fp16-tp-long-admission|fp16-tp-dflash|fp16-tp-eagle3|fp16-tp-eagle3-local-argmax|fp16-tp-eagle3-k5|fp16-tp-eagle3-short-jobs|fp16-tp-eagle3-dynamic|fp16-tp-eagle3-batch1024|pp2)
+    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-nccl|fp16-tp-short-jobs|fp16-tp-batch1024|fp16-tp-long-admission|fp16-tp-dflash|fp16-tp-host-embeddings|fp16-tp-eagle3-host-embeddings|fp16-tp-eagle3|fp16-tp-eagle3-local-argmax|fp16-tp-eagle3-k5|fp16-tp-eagle3-short-jobs|fp16-tp-eagle3-dynamic|fp16-tp-eagle3-batch1024|pp2)
         repo=Qwen/Qwen3-8B
         revision=b968826d9c46dd6066d109eabc6255188de91218
         ;;
@@ -80,9 +80,14 @@ if [[ -n "$scheduler_class" ]]; then
     export PYTHONPATH="$PWD/scripts${PYTHONPATH:+:$PYTHONPATH}"
     args+=(--scheduler-cls "$scheduler_class" --async-scheduling)
 fi
-if [[ "$profile" == fp16-tp-eagle3-local-argmax ]]; then
+case "$profile" in
+    fp16-tp-eagle3-local-argmax) plugin=eagle_argmax ;;
+    fp16-tp-host-embeddings|fp16-tp-eagle3-host-embeddings) plugin=host_embeddings ;;
+    *) plugin= ;;
+esac
+if [[ -n "$plugin" ]]; then
     plugin_dir=$(mktemp -d)
-    python -m pip install -q --no-build-isolation --no-deps --target "$plugin_dir" ./plugins/eagle_argmax
+    python -m pip install -q --no-build-isolation --no-deps --target "$plugin_dir" "./plugins/$plugin"
     export PYTHONPATH="$plugin_dir${PYTHONPATH:+:$PYTHONPATH}"
 fi
 if [[ "$profile" == *eagle3* ]]; then
