@@ -1,0 +1,44 @@
+{
+  "nvrtc": "12.9",
+  "options": [
+    "--gpu-architecture=sm_75",
+    "--std=c++17",
+    "--ptxas-options=-v"
+  ],
+  "sass": {
+    "HMMA.1688.F32": 24,
+    "LDG.E.SYS": 72,
+    "LDG.E.U16.SYS": 4,
+    "STS.128": 2
+  },
+  "source_sha256": "c7d2fe8c90030b10f784ca453a71a29aabae0f541b97b38d121dd0b3d7bfffee",
+  "cubin_sha256": "327ec093b109295511bde405d8dfc54a8043ad828bce0956d27376b816c5c91e",
+  "resources": {
+    "dense4": {
+      "registers": 48,
+      "stack_frame": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "static_smem": 2048
+    },
+    "dense1": {
+      "registers": 46,
+      "stack_frame": 0,
+      "spill_stores": 0,
+      "spill_loads": 0
+    },
+    "packed4": {
+      "registers": 40,
+      "stack_frame": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "static_smem": 2048
+    },
+    "packed1": {
+      "registers": 39,
+      "stack_frame": 0,
+      "spill_stores": 0,
+      "spill_loads": 0
+    }
+  }
+}

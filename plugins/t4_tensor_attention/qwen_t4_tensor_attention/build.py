@@ -98,18 +98,23 @@ def variant_options(variant: str) -> list[str]:
 
 def compile_variant(variant: str, lib=None) -> tuple[bytes, str]:
     """Return (cubin, compile log) for one variant."""
+    return compile_source(SOURCE, variant_options(variant), lib)
+
+
+def compile_source(source: Path, options, lib=None) -> tuple[bytes, str]:
+    """Compile one header-free CUDA source to a cubin without a device."""
     lib = lib or load_nvrtc()[0]
-    src = SOURCE.read_bytes()
+    src = source.read_bytes()
     prog = ctypes.c_void_p()
 
     def check(status, what):
         if status != 0:
             raise RuntimeError(f"{what}: {lib.nvrtcGetErrorString(status).decode()}")
 
-    check(lib.nvrtcCreateProgram(ctypes.byref(prog), src, b"kernel.cu", 0, None, None),
+    check(lib.nvrtcCreateProgram(ctypes.byref(prog), src, source.name.encode(), 0, None, None),
           "nvrtcCreateProgram")
     try:
-        opts = [o.encode() for o in variant_options(variant)]
+        opts = [o.encode() for o in options]
         arr = (ctypes.c_char_p * len(opts))(*opts)
         status = lib.nvrtcCompileProgram(prog, len(opts), arr)
         size = ctypes.c_size_t()
