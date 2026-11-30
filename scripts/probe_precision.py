@@ -3,7 +3,7 @@ import argparse
 from contextlib import ExitStack
 import json
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from types import MethodType
 
 import torch
 from safetensors import safe_open
@@ -57,35 +57,48 @@ def replace_weights(model, awq, mlp):
                 param[:, rows].copy_(dense.T)
 
 
+def cpu_linear(module, x):
+    # On CPU hosts without native BF16 GEMM, convert just the active weight.
+    bias = module.bias.float() if module.bias is not None else None
+    return torch.nn.functional.linear(x.float(), module.weight.float(), bias).to(x.dtype)
+
+
+def valid_predictions(logits, batch):
+    # In an unpadded passage the old probe uses logits[7:-1] to predict ids[8:].
+    valid = batch.attention_mask[:, 8:].bool()
+    return logits[:, 7:-1][valid].float().log_softmax(-1), batch.input_ids[:, 8:][valid]
+
+
 @torch.inference_mode()
 def run():
     fp16, awq = (Path(resolve(m["repo"], m["revision"])) for m in (
         json.loads((Path(__file__).parent / name).read_text()) for name in ("fp16-files.json", "awq-files.json")))
-    tokenizer = AutoTokenizer.from_pretrained(fp16)
+    tokenizer = AutoTokenizer.from_pretrained(fp16, padding_side="right")
+    if tokenizer.pad_token_id is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    batch = tokenizer(PASSAGES, padding=True, return_tensors="pt")
     model = AutoModelForCausalLM.from_pretrained(fp16, torch_dtype=torch.bfloat16, attn_implementation="sdpa").eval()
-    report = {"dtype": "bfloat16", "device": "cpu", "passages": len(PASSAGES), "variants": {}}
-    with TemporaryDirectory() as temp:
-        for variant in ("original", "mlp-awq", "awq"):
-            if variant != "original":
-                replace_weights(model, awq, mlp=(variant == "mlp-awq"))
-            tokens = matches = 0
-            kl = nll = 0.0
-            for i, text in enumerate(PASSAGES):
-                ids = tokenizer(text, return_tensors="pt").input_ids
-                predictions = model(input_ids=ids, use_cache=False).logits[0, 7:-1].float().log_softmax(-1)
-                ref = Path(temp) / f"{i}.pt"
-                if variant == "original":
-                    torch.save(predictions, ref)
-                    target = predictions
-                else:
-                    target = torch.load(ref, weights_only=True)
-                kl += (target.exp() * (target - predictions)).sum().item()
-                matches += (target.argmax(-1) == predictions.argmax(-1)).sum().item()
-                nll -= predictions.gather(1, ids[0, 8:, None]).sum().item()
-                tokens += len(predictions)
-            report["variants"][variant] = dict(positions=tokens, top1_agreement=matches/tokens,
-                                                mean_kl=kl/tokens, next_token_nll=nll/tokens)
-            print(variant, report["variants"][variant], flush=True)
+    for module in model.modules():
+        if isinstance(module, torch.nn.Linear):
+            module.forward = MethodType(cpu_linear, module)
+    report = {"dtype": "BF16 weights and layer outputs, FP32 linear accumulation", "device": "cpu",
+              "passages": len(PASSAGES), "variants": {}}
+    target = None
+    for variant in ("original", "mlp-awq", "awq"):
+        if variant != "original":
+            replace_weights(model, awq, mlp=(variant == "mlp-awq"))
+        print(f"Starting batched forward for {variant}", flush=True)
+        logits = model(**batch, use_cache=False).logits
+        predictions, next_ids = valid_predictions(logits, batch)
+        del logits
+        if target is None:
+            target = predictions
+        nll = -predictions.gather(1, next_ids[:, None]).mean().item()
+        kl = (target.exp() * (target - predictions)).sum(-1).mean().item()
+        agreement = (target.argmax(-1) == predictions.argmax(-1)).float().mean().item()
+        report["variants"][variant] = dict(positions=len(next_ids), top1_agreement=agreement,
+                                           mean_kl=kl, next_token_nll=nll)
+        print(variant, report["variants"][variant], flush=True)
     return report
 
 
