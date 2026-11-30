@@ -1,0 +1,26 @@
+{
+  "probes": 12,
+  "mismatches": [
+    {
+      "probe": 2,
+      "endpoint": "completions",
+      "first_different_token": 12,
+      "generated_ids": [
+        508,
+        1565
+      ],
+      "cpu_replay": {
+        "prompt_ids": "reconstructed",
+        "top_ids": [
+          1565,
+          508
+        ],
+        "logits": [
+          29.051454544067383,
+          29.054256439208984
+        ],
+        "absolute_gap": 0.0028018951416015625
+      }
+    }
+  ]
+}

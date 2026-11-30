@@ -46,3 +46,22 @@ class GreedyTraceTest(unittest.TestCase):
         diff, = gp.compare([legacy], [dict(ref, finish="stop")])
         self.assertIsNone(diff["first_different_token"])
         self.assertEqual(diff["finish"], ["length", "stop"])
+
+
+class OfflineReplayTest(unittest.TestCase):
+    def test_cpu_replay_requires_the_same_prefix(self):
+        from inspect_greedy_capture import inspect
+
+        old = fixture()
+        trace = dict(probes=[dict(probe=0, endpoint=old["endpoint"], prompt_ids=[11, 12],
+                                 steps=[dict(token=t, top_ids=[t, 50], top_logits=[3., 2.9],
+                                             reference_logit=3.) for t in old["token_ids"]])])
+        obs = dict(old, token_ids=[30, 50])
+        row, = inspect([old], [obs], [old], trace)["mismatches"]
+        self.assertAlmostEqual(row["cpu_replay"]["absolute_gap"], 0.1)
+        ref = dict(old, token_ids=[37, 31])
+        obs = dict(old, token_ids=[37, 50])
+        row, = inspect([ref], [obs], [old], trace)["mismatches"]
+        self.assertNotIn("cpu_replay", row)
+        row, = inspect([old], [dict(old, token_ids=[30, 50], prompt_token_ids=[17, 18])], [old], trace)["mismatches"]
+        self.assertNotIn("cpu_replay", row)
