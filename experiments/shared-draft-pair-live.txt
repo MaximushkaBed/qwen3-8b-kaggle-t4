@@ -1,0 +1,57 @@
+fp16-tp-eagle3
+Ready in 366.7s. Results: /kaggle/working/results/20261130-210625-fp16-tp-eagle3
+{"quality_acc": 0.7566666666666667, "n": 300, "by_source": {"gsm8k": 0.94, "cruxeval": 0.77, "triviaqa": 0.56}}
+GPU: {"S3": {"0": {"mean_util": 99.56727272727272, "samples": 275}, "1": {"mean_util": 99.56727272727272, "samples": 275}}, "S1": {"0": {"mean_util": 100, "samples": 222}, "1": {"mean_util": 100, "samples": 222}}, "S2": {"0": {"mean_util": 99.62264150943396, "samples": 265}, "1": {"mean_util": 99.62264150943396, "samples": 265}}, "S4": {"0": {"mean_util": 99.09909909909909, "samples": 111}, "1": {"mean_util": 99.09909909909909, "samples": 111}}}
+     requests   good  good/min  errors   TTFT p50/p95, s   TPOT p50/p95, ms  E2E p50, s
+S1        397    365     91.25       0     0.83/1.78            79/105             20.1
+S2         64     37      3.70       0   143.72/266.88         707/939            186.2
+S3         34     33      6.60       0     0.23/0.31            18/20               9.4
+S4        181    175     87.50       0     0.77/1.36            88/131             24.7
+S1: 91.25 good/min vs 54.50 for the baseline -> x1.67
+S2: 3.70 good/min vs 3.30 for the baseline -> x1.12
+S3: 6.60 good/min vs 2.20 for the baseline -> x3.00
+S4: 87.50 good/min vs 55.00 for the baseline -> x1.59
+errors E = 0.0%; quality: 75.7% vs 75.3% for the baseline -> passes
+SCORE: +68.5 (pass threshold +20)
+baseline in the same session:
+     requests   good  good/min  errors   TTFT p50/p95, s   TPOT p50/p95, ms  E2E p50, s
+S1        253    221     55.25       0     0.54/3.12           127/136             33.4
+S2         64     33      3.30       0   143.94/257.35        1116/1412           204.7
+S3         17     16      3.20       0     0.20/0.28            36/37              18.4
+S4        132    111     55.50       0     0.45/0.88           147/165             39.5
+S1: 91.25 good/min vs 55.25 for the baseline -> x1.65
+S2: 3.70 good/min vs 3.30 for the baseline -> x1.12
+S3: 6.60 good/min vs 3.20 for the baseline -> x2.06
+S4: 87.50 good/min vs 55.50 for the baseline -> x1.58
+errors E = 0.0%; quality: 75.7% vs 76.0% for the baseline -> passes
+SCORE: +55.3 (pass threshold +20)
+fp16-tp-eagle3 greedy check: {"probes": 12, "mismatches": [{"probe": 2, "endpoint": "completions", "first_different_token": 12, "generated_ids": [1565, 508], "plain_prefill_logprobs": [-1.3369675874710083, -1.3369675874710083]}]}
+
+fp16-tp-eagle3-embedshared
+Ready in 166.6s. Results: /kaggle/working/results/20261130-213108-fp16-tp-eagle3-embedshared
+{"quality_acc": 0.7566666666666667, "n": 300, "by_source": {"gsm8k": 0.94, "cruxeval": 0.77, "triviaqa": 0.56}}
+GPU: {"S3": {"0": {"mean_util": 99.64363636363636, "samples": 275}, "1": {"mean_util": 99.58545454545454, "samples": 275}}, "S1": {"0": {"mean_util": 100, "samples": 222}, "1": {"mean_util": 100, "samples": 222}}, "S2": {"0": {"mean_util": 100, "samples": 252}, "1": {"mean_util": 100, "samples": 252}}, "S4": {"0": {"mean_util": 99.0909090909091, "samples": 110}, "1": {"mean_util": 99.0909090909091, "samples": 110}}}
+     requests   good  good/min  errors   TTFT p50/p95, s   TPOT p50/p95, ms  E2E p50, s
+S1        401    369     92.25       0     0.81/1.78            78/105             20.0
+S2         64     40      4.00       0   133.01/252.57         785/1105           183.4
+S3         34     33      6.60       0     0.23/0.31            18/20               9.4
+S4        181    176     88.00       0     0.78/1.34            87/130             24.7
+S1: 92.25 good/min vs 54.50 for the baseline -> x1.69
+S2: 4.00 good/min vs 3.30 for the baseline -> x1.21
+S3: 6.60 good/min vs 2.20 for the baseline -> x3.00
+S4: 88.00 good/min vs 55.00 for the baseline -> x1.60
+errors E = 0.0%; quality: 75.7% vs 75.3% for the baseline -> passes
+SCORE: +72.6 (pass threshold +20)
+baseline in the same session:
+     requests   good  good/min  errors   TTFT p50/p95, s   TPOT p50/p95, ms  E2E p50, s
+S1        253    221     55.25       0     0.54/3.12           127/136             33.4
+S2         64     33      3.30       0   143.94/257.35        1116/1412           204.7
+S3         17     16      3.20       0     0.20/0.28            36/37              18.4
+S4        132    111     55.50       0     0.45/0.88           147/165             39.5
+S1: 92.25 good/min vs 55.25 for the baseline -> x1.67
+S2: 4.00 good/min vs 3.30 for the baseline -> x1.21
+S3: 6.60 good/min vs 3.20 for the baseline -> x2.06
+S4: 88.00 good/min vs 55.50 for the baseline -> x1.59
+errors E = 0.0%; quality: 75.7% vs 76.0% for the baseline -> passes
+SCORE: +59.1 (pass threshold +20)
+fp16-tp-eagle3-embedshared greedy check: {"probes": 12, "mismatches": [{"probe": 2, "endpoint": "completions", "first_different_token": 12, "generated_ids": [1565, 508], "plain_prefill_logprobs": [-1.3369675874710083, -1.3369675874710083]}]}

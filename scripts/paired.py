@@ -39,8 +39,8 @@ def evaluate(profile, baseline=None, capture_tokens=False, token_reference=None,
             "prefill-tile": "SM75 prefill tile: first tuned 2D launch",
         }
         for suffix, marker in launch_marker.items():
-            if profile.endswith(suffix) and marker not in (folder / "server.log").read_text(errors="replace"):
-                raise RuntimeError(f"{profile}: no evidence of experimental attention dispatch in server.log")
+            if ("-" + suffix + "-") in ("-" + profile + "-") and marker not in (folder / "server.log").read_text(errors="replace"):
+                raise RuntimeError(f"{profile}: missing activation marker {marker!r} in server.log")
         if profile.endswith("tensor-attention"):
             snapshots = {}
             with (folder / "server.log").open("rb") as log:
@@ -111,6 +111,8 @@ if __name__ == "__main__":
         "fp16-tp-eagle3-sharded-sampling": "fp16-tp-sharded-sampling",
         "fp16-tp-eagle3-host-embeddings": "fp16-tp-host-embeddings",
         "fp16-tp-eagle3-local-argmax": "fp16-tp-matched",
+        "fp16-tp-eagle3-embedshared-tensor-attention": "fp16-tp-tensor-attention",
+        "fp16-tp-eagle3-embedexact-tensor-attention": "fp16-tp-tensor-attention",
         "fp16-tp-eagle3-embedshared": "fp16-tp-matched",
         "fp16-tp-eagle3-embedexact": "fp16-tp-matched",
         "fp16-tp-eagle3-embed4": "fp16-tp-matched",
