@@ -116,6 +116,20 @@ The CPU-only Kaggle preparation verified all 14 GPTQ INT8 files (9,619,912,417 b
 
 A second CPU run verified all 12 W8A8 files (9,454,520,623 bytes) in 75.67 seconds against their pinned SHA-256 hashes. The timer covers download and verification. Engine initialization is measured separately on each GPU run. [Verified file sizes and hashes](experiments/w8a8-provisioning.json)
 
+### Original attention with 4-bit feed-forward layers
+
+The fixed `mlp-awq-replicas` model keeps the attention projections, attention input norms, embeddings and output head from the official Qwen release. Each MLP and its preceding norm come from the official AWQ release. Both workers use the same six shards for every request. The original attention tensors are stored in their source dtype and the engine runs them in FP16. The CPU build verified both source revisions, packed 615 tensors (8,333,912,064 bytes of parameters) and hashed every output file in 143.55 s. `mlp-awq-tp` splits the same weights across both cards. The accuracy and goodput of each layout require a complete GPU trial. [Build report](experiments/attention-awq-build.json) · [Packing script](scripts/build_attention_awq.py) · [AWQ paper](https://proceedings.mlsys.org/paper_files/paper/2024/hash/42a452cbafa9dd64e9ba4aa95cc1ef21-Abstract-Conference.html)
+
+To rebuild the weights, install PyTorch, safetensors and huggingface_hub, then run `python scripts/build_attention_awq.py --out attention-awq --report build-report.json`. The script accepts the verified mirrors mounted in Kaggle or downloads the pinned official files. Model files carry the original Apache-2.0 license. [Private preparation run](https://www.kaggle.com/code/wefffwe/qwen3-mlp-awq-checkpoint) · [Prepared Dataset](https://www.kaggle.com/datasets/wefffwe/qwen3-mlp-awq)
+
+The optional CPU diagnostic compares next-token distributions across original Qwen, MLP-only AWQ and full AWQ on the same 12 independently written passages. It reports top-1 agreement, KL divergence and next-token negative log likelihood using a shared dense BF16 forward path. Competition eligibility is measured separately by the official GPU evaluator. [Diagnostic code and passages](scripts/probe_precision.py)
+
+### Request ordering and TP communication
+
+`fp16-tp-short-jobs` changes admission order among new waiting requests. Its key adds an estimated service time (prompt tokens / 1024 plus requested output tokens / 32, capped at eight seconds) to arrival time. An arrival more than eight seconds later cannot overtake an already queued request on this estimate. It preserves existing vLLM handling of active decodes, retries and KV-holding requests. The coefficients are experimental. [Queue implementation](scripts/short_job_scheduler.py)
+
+`fp16-tp-nccl` uses the same FP16 model and scheduling settings as `fp16-tp-matched`, with NCCL handling the TP reductions. After all measured workloads have stopped, `python scripts/bench_collectives.py` records PCIe topology and compares the two CUDA-graph all-reduce implementations at Qwen's 4,096-element hidden width. Results are in milliseconds per collective. The benchmark derives from vLLM's Apache-2.0 implementation. [Pinned source](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/benchmarks/kernels/benchmark_device_communicators.py)
+
 ### CPU tokenizer check
 
 Using the pinned FP16 tokenizer and its official chat template, the kit’s public system prompt contains 402 tokens. Two different test questions after that prompt shared 410 leading tokens including the chat framing. At a 16-token cache block size that covers 25 complete blocks. The template with `enable_thinking=false` inserts an empty closed thinking segment before generation. These observations validate the template and establish the maximum common prefix for those two probes. In S1 on the clean run, the two workers together recorded 170,048 prefix hit tokens out of 245,784 queried (69.2%). [Per-worker counters](experiments/awq-replicas-kaggle-v5/engine-metrics.jsonl)

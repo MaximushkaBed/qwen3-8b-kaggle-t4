@@ -13,7 +13,7 @@ case "$profile" in
         cd "${KIT:?set KIT to the copied contest kit}"
         exec bash serve_baseline.sh
         ;;
-    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-batch1024|fp16-tp-long-admission|fp16-tp-eagle3|fp16-tp-eagle3-dynamic|fp16-tp-eagle3-batch1024|pp2)
+    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-nccl|fp16-tp-short-jobs|fp16-tp-batch1024|fp16-tp-long-admission|fp16-tp-eagle3|fp16-tp-eagle3-dynamic|fp16-tp-eagle3-batch1024|pp2)
         repo=Qwen/Qwen3-8B
         revision=b968826d9c46dd6066d109eabc6255188de91218
         ;;
@@ -29,6 +29,8 @@ case "$profile" in
         repo=ramblingpolymath/Qwen3-8B-W8A8
         revision=c950738a755f4698d0de6485edb508a9d3585de9
         ;;
+    mlp-awq-tp|mlp-awq-replicas)
+        ;;
     *) echo "Unknown profile: $profile" >&2; exit 2 ;;
 esac
 wheel_manifest=$(find /kaggle/input -path '*qwen3-t4-wheel-cache*/wheels/manifest.json' -print -quit)
@@ -40,7 +42,11 @@ if [[ -n "$wheel_manifest" ]] && echo "ca996c61bc78b78d38dd2d7c773ae9f4fdad77042
 else
     python -m pip install -q 'vllm==0.34.0'
 fi
-model=$(python scripts/weights.py "$repo" "$revision")
+if [[ "$profile" == mlp-awq-* ]]; then
+    model=$(python scripts/weights.py --attention-awq)
+else
+    model=$(python scripts/weights.py "$repo" "$revision")
+fi
 args=(serve "$model" --host 127.0.0.1 --served-model-name qwen3-8b --dtype half)
 if [[ "$profile" == pp2 ]]; then
     exec vllm "${args[@]}" --pipeline-parallel-size 2 --port 8000
@@ -65,9 +71,14 @@ if [[ "$profile" == awq-tp-seqs32 ]]; then max_seqs=32; fi
 if [[ "$profile" == awq-replicas-seqs16 ]]; then max_seqs=16; fi
 args+=(--max-model-len 16384 --enable-prefix-caching --enable-chunked-prefill
        --max-num-batched-tokens "$batch_tokens" --max-num-seqs "$max_seqs" --gpu-memory-utilization 0.92)
-if [[ "$profile" == *-long-admission ]]; then
+case "$profile" in
+    *-long-admission) scheduler_class=long_prefill_scheduler.LongPrefillScheduler ;;
+    fp16-tp-short-jobs) scheduler_class=short_job_scheduler.ShortJobScheduler ;;
+    *) scheduler_class= ;;
+esac
+if [[ -n "$scheduler_class" ]]; then
     export PYTHONPATH="$PWD/scripts${PYTHONPATH:+:$PYTHONPATH}"
-    args+=(--scheduler-cls long_prefill_scheduler.LongPrefillScheduler --async-scheduling)
+    args+=(--scheduler-cls "$scheduler_class" --async-scheduling)
 fi
 if [[ "$profile" == *eagle3* ]]; then
     draft=$(python scripts/weights.py RedHatAI/Qwen3-8B-speculator.eagle3 08610ffa01dd9f16731fe8f627b85905b6aa51c4)
@@ -85,6 +96,7 @@ PYCONFIG
     args+=(--speculative-config "$spec")
 fi
 if [[ "$profile" == fp16-tp-* ]]; then
+    if [[ "$profile" == fp16-tp-nccl ]]; then args+=(--disable-custom-all-reduce); fi
     exec vllm "${args[@]}" --tensor-parallel-size 2 --port 8000
 fi
 if [[ "$profile" == gptq8-* || "$profile" == w8a8-* ]]; then
@@ -95,7 +107,7 @@ if [[ "$profile" == gptq8-* || "$profile" == w8a8-* ]]; then
 else
     args+=(--quantization awq)
 fi
-if [[ "$profile" == awq-tp* || "$profile" == gptq8-tp || "$profile" == w8a8-tp ]]; then
+if [[ "$profile" == awq-tp* || "$profile" == gptq8-tp || "$profile" == w8a8-tp || "$profile" == mlp-awq-tp ]]; then
     exec vllm "${args[@]}" --tensor-parallel-size 2 --port 8000
 fi
 if [[ "$profile" == awq-replicas-kv8 ]]; then

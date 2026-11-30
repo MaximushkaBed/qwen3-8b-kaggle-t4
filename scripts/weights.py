@@ -44,5 +44,43 @@ def resolve(repo, revision):
     return snapshot_download(repo, revision=revision, local_dir=local, allow_patterns=patterns)
 
 
+def resolve_attention_awq():
+    from contextlib import redirect_stdout
+    from tempfile import mkdtemp
+
+    manifest = json.loads(Path(__file__).with_name("attention-awq-files.json").read_text())
+    root = Path("/kaggle/input")
+    for folder in (root / "datasets/wefffwe/qwen3-mlp-awq/attention-awq",
+                   root / "qwen3-mlp-awq/attention-awq",
+                   root / "notebooks/wefffwe/qwen3-mlp-awq-checkpoint/attention-awq",
+                   root / "qwen3-mlp-awq-checkpoint/attention-awq"):
+        if folder.is_dir() and matches(folder, manifest["files"]):
+            print("Using verified Qwen3 checkpoint with original attention and AWQ MLPs", file=sys.stderr)
+            return str(folder)
+
+    if root.is_dir():
+        try:
+            import kagglehub
+            with redirect_stdout(sys.stderr):
+                downloaded = Path(kagglehub.dataset_download("wefffwe/qwen3-mlp-awq/versions/2"))
+            folder = downloaded / "attention-awq"
+            if matches(folder, manifest["files"]):
+                return str(folder)
+        except Exception as exc:
+            print(f"Prepared Kaggle weights unavailable ({type(exc).__name__}), rebuilding", file=sys.stderr)
+
+    from build_attention_awq import build
+    folder = Path(mkdtemp(prefix="qwen-mlp-awq-")) / "attention-awq"
+    with redirect_stdout(sys.stderr):
+        report = build(folder)
+    if (report["sources"], report["tensors"], report["tensor_bytes"]) != (
+            manifest["sources"], manifest["tensors"], manifest["tensor_bytes"]):
+        raise ValueError("Rebuilt checkpoint differs from the pinned source and layout")
+    return str(folder)
+
+
 if __name__ == "__main__":
-    print(resolve(sys.argv[1], sys.argv[2]))
+    if sys.argv[1:] == ["--attention-awq"]:
+        print(resolve_attention_awq())
+    else:
+        print(resolve(sys.argv[1], sys.argv[2]))
