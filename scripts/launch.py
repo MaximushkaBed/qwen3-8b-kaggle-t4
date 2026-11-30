@@ -100,7 +100,7 @@ def start(profile, origin):
                                 stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
     # The clean-start contest limit applies to the submission. Allow the
     # unchanged reference script extra time for its larger FP16 download.
-    deadline = 1800 if profile == "baseline" else DEADLINE_S
+    deadline = 1800 if profile in ("baseline", "bonus-baseline") else DEADLINE_S
     state = {"profile": profile, "folder": str(folder), "pid": proc.pid, "startup_budget_s": deadline,
              "commit": commit, "session": session, "kit_sha256": kit_sha256}
     def record():

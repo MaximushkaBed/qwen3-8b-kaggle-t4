@@ -1,0 +1,38 @@
+{
+  "repo": "Qwen/Qwen3-30B-A3B-GPTQ-Int4",
+  "revision": "9b534e4318b7ebc3c961a839f13eb18b1833f441",
+  "files": {
+    "config.json": {
+      "bytes": 1284,
+      "sha256": "ed18d5379b0ee75113173cb684a0cad85559768b82c9dd1d5e5f6acb82ba741c"
+    },
+    "generation_config.json": {
+      "bytes": 239,
+      "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+    },
+    "merges.txt": {
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    },
+    "model.safetensors": {
+      "bytes": 16933256392,
+      "sha256": "1ad50ff713f7be134a479990e9d70472f5c8ab12e0745d824e25d22f389c8495"
+    },
+    "quantize_config.json": {
+      "bytes": 268,
+      "sha256": "4fedb690e8386a507da62b7019ba1ba968744a50286a2af3a86741fc323749be"
+    },
+    "tokenizer.json": {
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    "tokenizer_config.json": {
+      "bytes": 9732,
+      "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    },
+    "vocab.json": {
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  }
+}

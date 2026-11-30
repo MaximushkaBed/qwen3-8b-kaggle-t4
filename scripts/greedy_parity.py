@@ -29,11 +29,11 @@ def long_prompts():
     )
 
 
-def capture(include_long=False):
+def capture(include_long=False, model="qwen3-8b"):
     samples = []
     for index, prompt in enumerate(PROMPTS + (long_prompts() if include_long else ())):
         for endpoint in ("completions", "chat/completions"):
-            body = dict(model="qwen3-8b", temperature=0, max_tokens=64,
+            body = dict(model=model, temperature=0, max_tokens=64,
                         stream=False, return_token_ids=True, ignore_eos=index % 2 == 0)
             if endpoint == "completions":
                 body["prompt"] = prompt
@@ -167,6 +167,7 @@ def compare(reference, candidate, traces=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", default="qwen3-8b")
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--reference", type=Path)
     parser.add_argument("--completion-trace", type=Path, help="Capture top alternatives in a second pass")
@@ -177,7 +178,7 @@ if __name__ == "__main__":
     parser.add_argument("--report-only", action="store_true", help="Record cross-kernel differences without failing on them")
     parser.add_argument("--long-prompts", action="store_true", help="Add original documents to both API probes")
     args = parser.parse_args()
-    samples = capture(args.long_prompts)
+    samples = capture(args.long_prompts, args.model)
     args.out.write_text(json.dumps(samples, ensure_ascii=False, indent=2) + "\n")
     differences = []
     if args.reference:

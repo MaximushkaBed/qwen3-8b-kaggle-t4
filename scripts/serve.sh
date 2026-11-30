@@ -9,6 +9,14 @@ if [[ $(grep -ci 'T4' <<<"$cards") != 2 ]]; then
     exit 1
 fi
 case "$profile" in
+    bonus-baseline)
+        cd "${KIT:?set KIT to the copied contest kit}"
+        exec bash serve_baseline_30b.sh
+        ;;
+    bonus-native)
+        repo=Qwen/Qwen3-30B-A3B-GPTQ-Int4
+        revision=9b534e4318b7ebc3c961a839f13eb18b1833f441
+        ;;
     baseline)
         cd "${KIT:?set KIT to the copied contest kit}"
         exec bash serve_baseline.sh
@@ -44,7 +52,22 @@ esac
 checkpoints=$(python scripts/prepare.py "$wheel_manifest" "$repo" "$revision" "$draft_kind")
 mapfile -t paths <<<"$checkpoints"
 model=${paths[0]}
-args=(serve "$model" --host 127.0.0.1 --served-model-name qwen3-8b --dtype half)
+served=qwen3-8b
+if [[ "$profile" == bonus-native ]]; then served=qwen3-30b-a3b; fi
+args=(serve "$model" --host 127.0.0.1 --served-model-name "$served" --dtype half)
+
+install_plugin() {
+    local plugin_dir
+    plugin_dir=$(mktemp -d)
+    python -m pip install -q --no-build-isolation --no-deps --target "$plugin_dir" "./plugins/$1"
+    export PYTHONPATH="$plugin_dir${PYTHONPATH:+:$PYTHONPATH}"
+}
+
+if [[ "$profile" == bonus-native ]]; then
+    install_plugin t4_tensor_attention
+    export QWEN_T4_TENSOR_ATTN=1
+    exec vllm "${args[@]}" --tensor-parallel-size 2 --max-model-len 8192 --gpu-memory-utilization 0.92 --port 8000
+fi
 if [[ "$profile" == pp2 ]]; then
     exec vllm "${args[@]}" --pipeline-parallel-size 2 --port 8000
 fi
@@ -90,9 +113,7 @@ case "$profile" in
     *) plugin= ;;
 esac
 if [[ -n "$plugin" ]]; then
-    plugin_dir=$(mktemp -d)
-    python -m pip install -q --no-build-isolation --no-deps --target "$plugin_dir" "./plugins/$plugin"
-    export PYTHONPATH="$plugin_dir${PYTHONPATH:+:$PYTHONPATH}"
+    install_plugin "$plugin"
 fi
 if [[ "$profile" == *eagle3* ]]; then
     spec=$(python - "${paths[1]}" "$profile" <<'PYCONFIG'

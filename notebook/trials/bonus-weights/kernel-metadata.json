@@ -1,0 +1,12 @@
+{
+  "id": "wefffwe/qwen3-bonus-weight-check",
+  "title": "Qwen3 Bonus Weight Check",
+  "kernel_type": "notebook",
+  "language": "python",
+  "code_file": "trial.ipynb",
+  "enable_internet": true,
+  "enable_gpu": false,
+  "is_private": true,
+  "dataset_sources": [],
+  "kernel_sources": []
+}

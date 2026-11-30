@@ -188,7 +188,7 @@ bit-identical to stock.
 
 ## Limitations
 
-- Supports only head dim 128, GQA ratio 4 and FP16. BF16, FP8/INT8 KV,
+- Supports head dimension 128 and FP16. One native launch handles four query heads per KV head. The experimental 30B path handles eight by passing two zero-stride views backed by the same cache to the four-head kernel. BF16, FP8/INT8 KV,
   sliding window, softcap, ALiBi, sinks, non-causal attention and prefix-LM
   all fall back to stock.
 - The cubin targets `sm_75` only and will not load on any other architecture.

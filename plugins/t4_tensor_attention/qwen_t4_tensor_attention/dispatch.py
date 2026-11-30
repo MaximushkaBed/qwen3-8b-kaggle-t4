@@ -114,7 +114,7 @@ def tensor_reason(q, k, v, out, cu_seqlens_q, seqused_k, block_table) -> str | N
         return "rank_or_shape"
     if q.shape[2] != HEAD_SIZE or k.shape[3] != HEAD_SIZE or v.shape != k.shape:
         return "head_size"
-    if k.shape[2] == 0 or q.shape[1] != QUERIES_PER_KV * k.shape[2]:
+    if k.shape[2] == 0 or q.shape[1] not in (4 * k.shape[2], 8 * k.shape[2]):
         return "gqa_ratio"
     if q.shape[0] == 0:
         return "empty"
@@ -194,7 +194,20 @@ def run_kernel(q, k, v, out, cu_seqlens_q, seqused_k, block_table, softmax_scale
     index = q.device.index if q.device.index is not None else torch.cuda.current_device()
     kern = runtime.get_kernel(index, variant_name or variant())
     stream = torch.cuda.current_stream(q.device).cuda_stream
-    kern.launch(q, k, v, out, cu_seqlens_q, seqused_k, block_table, softmax_scale, stream)
+    if q.shape[1] == QUERIES_PER_KV * k.shape[2]:
+        kern.launch(q, k, v, out, cu_seqlens_q, seqused_k, block_table, softmax_scale, stream)
+        return
+    for qs, ks, vs, dest in gqa8_views(q, k, v, out):
+        kern.launch(qs, ks, vs, dest, cu_seqlens_q, seqused_k, block_table, softmax_scale, stream)
+
+
+def gqa8_views(q, k, v, out):
+    """Expose each physical KV head twice to the four-query-per-KV SM75 binary."""
+    for head in range(k.shape[2]):
+        query_heads = slice(head * 8, (head + 1) * 8)
+        ks = k[:, :, head:head+1].expand(-1, -1, 2, -1)
+        vs = v[:, :, head:head+1].expand(-1, -1, 2, -1)
+        yield q[:, query_heads], ks, vs, out[:, query_heads]
 
 
 def paged_prefill(q, k, v, out, cu_seqlens_q, seqused_k, block_table, softmax_scale,

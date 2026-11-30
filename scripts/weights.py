@@ -19,6 +19,7 @@ def matches(folder, files):
 def find_mirror(repo, revision):
     root = Path("/kaggle/input")
     mirrors = {
+        "moe30b-files.json": (),
         "fp16-files.json": (root / "datasets/natmin322/qwen3-8b", root / "qwen3-8b"),
         "awq-files.json": (root / "datasets/raufrahim/qwen3-8b-awq/Qwen3-8B-AWQ",
                            root / "qwen3-8b-awq/Qwen3-8B-AWQ"),
@@ -46,7 +47,8 @@ def find_mirror(repo, revision):
 
 def download(repo, revision, patterns):
     from huggingface_hub import snapshot_download
-    local = "/tmp/models/Qwen3-8B" if repo == "Qwen/Qwen3-8B" else None
+    local = {"Qwen/Qwen3-8B": "/tmp/models/Qwen3-8B",
+             "Qwen/Qwen3-30B-A3B-GPTQ-Int4": "/tmp/models/Qwen3-30B-A3B-GPTQ-Int4"}.get(repo)
     return snapshot_download(repo, revision=revision, local_dir=local, allow_patterns=patterns)
 
 

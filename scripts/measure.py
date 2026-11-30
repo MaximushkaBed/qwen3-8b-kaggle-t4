@@ -86,15 +86,17 @@ def measure(smoke, baseline, quality_only=False):
         folder.mkdir(exist_ok=False)
     if (folder / "run.json").exists():
         raise RuntimeError("This experiment already has load data")
+    bonus = state["profile"] in ("bonus-baseline", "bonus-native")
+    model_args = ["--model", "qwen3-30b-a3b"] if bonus else []
     if baseline:
         previous = json.loads((baseline / "launch.json").read_text())
-        if (previous["profile"] != "baseline" or previous["session"] != state["session"]
+        if (previous["profile"] != ("bonus-baseline" if bonus else "baseline") or previous["session"] != state["session"]
                 or previous["kit_sha256"] != state["kit_sha256"]):
             raise RuntimeError("Baseline must use this session and contest kit")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pyarrow", "aiohttp", "transformers", "huggingface_hub"], check=True)
     (folder / "packages.txt").write_text(subprocess.check_output([sys.executable, "-m", "pip", "list", "--format=freeze"], text=True))
     if not smoke:
-        run([sys.executable, "quality.py", "--out", folder / "quality.json"], folder / "quality.log")
+        run([sys.executable, "quality.py", *model_args, "--out", folder / "quality.json"], folder / "quality.log")
         if quality_only:
             return
 
@@ -118,7 +120,7 @@ def measure(smoke, baseline, quality_only=False):
     pool = ThreadPoolExecutor(max_workers=1)
     monitor = pool.submit(sample, done, samples, folder / "gpu.csv")
     try:
-        cmd = [sys.executable, "-u", "loadgen.py", "--out", folder / "run.json"]
+        cmd = [sys.executable, "-u", "loadgen.py", *model_args, "--out", folder / "run.json"]
         if smoke:
             cmd += ["--scale-time", "0.05", "--scale-clients", "0.25"]
         run(cmd, folder / "loadgen.log", marker)
@@ -140,7 +142,7 @@ def measure(smoke, baseline, quality_only=False):
     (folder / "scenario-spans.json").write_text(json.dumps(spans, indent=2))
     if not smoke:
         cmd = [sys.executable, "score.py", "--run", folder / "run.json", "--quality", folder / "quality.json"]
-        run(cmd, folder / "score-published.txt")
+        run(cmd + (["--baseline", "baseline_30b.json"] if bonus else []), folder / "score-published.txt")
         if baseline:
             run(cmd + ["--baseline", baseline / "run.json", "--baseline-quality", baseline / "quality.json"],
                 folder / "score-same-session.txt")

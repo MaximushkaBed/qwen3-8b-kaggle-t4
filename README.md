@@ -71,6 +71,14 @@ The two workers use FP16 activations, 4-bit weights, the same checkpoint and the
 
 The [Russian engineering review](docs/research-ru.md) derives KV capacity and score limits, compares serving architectures, and links the relevant papers and vLLM implementation.
 
+### Optional Qwen3-30B-A3B bonus
+
+The published bonus baseline finishes 27/64 long documents in time. If its other three goodputs hold, 56/64 yields the required +20 and qualifies for the separate 15-point bonus. The 30B model uses eight query heads per KV head. On each TP2 worker the native path passes four-head groups to the existing SM75 kernel using two zero-stride KV views per physical head. This reuses the same KV storage and original FP16 attention kernel. A CPU check compared all 349 rows across 16 query heads, different prompt lengths, permuted pages and cached prefixes.
+
+A clean Kaggle CPU session downloaded the 16.95 GB public snapshot anonymously in 66.3 seconds. Download plus SHA-256 verification took 147.4 seconds. The separate GPU trial measures time to server readiness. [Preparation result](experiments/bonus-public-preparation.json)
+
+The trial keeps the organizer’s official GPTQ-Int4 checkpoint, 8,192-token context, TP2 and 0.92 memory fraction. It first measures a cold native server, then runs the unchanged organizer launcher on the same cards. Both runs include the four API routes, quality, the full load and 16 greedy prompts. The published 30B baseline has null quality, so the trial also scores against the measured same-session baseline quality. [Official checkpoint](https://huggingface.co/Qwen/Qwen3-30B-A3B-GPTQ-Int4/tree/9b534e4318b7ebc3c961a839f13eb18b1833f441) · [Trial runner](scripts/bonus_trial.py) · [Head grouping check](scripts/check_bonus_attention.py)
+
 ### Compact EAGLE3 proposals
 
 The full head predicted the target’s first choice at **477/667** historical and **63/215** independent positions. Keeping 75% of the MLP channels gave **449/667** and **53/215**. With the full MLP and a 24,576-token vocabulary selected in tokenizer order, the counts were **458/667** and **63/215**. All 667 historical predictions from the unmodified head reproduced the earlier CPU replay. Eleven smaller configurations were tested. Each dropped by more than one percentage point on at least one set, so the submission keeps the released head. [Measured predictions for all 12 configurations](experiments/compact-draft-v1.json)

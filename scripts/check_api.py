@@ -1,4 +1,5 @@
 """Probe the four API routes over loopback, including incremental SSE and final usage."""
+import argparse
 import json
 import time
 from urllib.request import Request, urlopen
@@ -15,18 +16,18 @@ def check_usage(usage, expected):
     assert usage["prompt_tokens"] > 0 and usage["total_tokens"] == usage["prompt_tokens"] + expected, usage
 
 
-def check():
+def check(model="qwen3-8b"):
     with probe("/health") as r:
         assert r.status == 200
     with probe("/v1/models") as r:
-        assert "qwen3-8b" in [m["id"] for m in json.load(r)["data"]]
+        assert model in [m["id"] for m in json.load(r)["data"]]
     results = []
     prompt = "List the first twenty positive integers in order, separated by commas."
     for chat in (False, True):
         path = "/v1/chat/completions" if chat else "/v1/completions"
         base = {"messages": [{"role": "user", "content": prompt}],
                 "chat_template_kwargs": {"enable_thinking": False}} if chat else {"prompt": prompt}
-        base.update(model="qwen3-8b", max_tokens=32, temperature=0, ignore_eos=True)
+        base.update(model=model, max_tokens=32, temperature=0, ignore_eos=True)
         with probe(path, dict(base, stream=False)) as r:
             response = json.load(r)
         check_usage(response["usage"], 32)
@@ -64,4 +65,6 @@ def check():
 
 
 if __name__ == "__main__":
-    print(json.dumps(check(), indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", default="qwen3-8b")
+    print(json.dumps(check(parser.parse_args().model), indent=2))
