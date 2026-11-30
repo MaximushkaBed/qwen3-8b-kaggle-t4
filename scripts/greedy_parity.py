@@ -16,9 +16,21 @@ PROMPTS = (
 )
 
 
-def capture():
+def long_prompts():
+    # Distinct prefixes exercise the real prefill path after the measured workload.
+    return (
+        "The workshop register lists " + " ".join(
+            f"drawer {i} holding {2 * i + 3} brass rings;" for i in range(1, 40))
+        + " How many brass rings are in drawer 17?",
+        "During a wildlife survey, " + " ".join(
+            f"site {i} recorded {3 * i + 1} herons on Friday." for i in range(1, 90))
+        + " How many herons were recorded at site 23?",
+    )
+
+
+def capture(include_long=False):
     samples = []
-    for index, prompt in enumerate(PROMPTS):
+    for index, prompt in enumerate(PROMPTS + (long_prompts() if include_long else ())):
         for endpoint in ("completions", "chat/completions"):
             body = dict(model="qwen3-8b", temperature=0, max_tokens=64,
                         stream=False, return_token_ids=True, ignore_eos=index % 2 == 0)
@@ -38,6 +50,8 @@ def capture():
                 raise ValueError(f"Truncated fixed-length response for {endpoint}")
             usage = {key: reply["usage"][key] for key in ("prompt_tokens", "completion_tokens", "total_tokens")}
             check_usage(usage, len(tokens))
+            if index >= len(PROMPTS) and usage["prompt_tokens"] < 65:
+                raise ValueError("Long attention probe did not reach the 65-token threshold")
             samples.append(dict(endpoint=endpoint, request=body, usage=usage,
                                 token_ids=tokens, finish=choice["finish_reason"]))
     return samples
@@ -82,8 +96,10 @@ if __name__ == "__main__":
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--reference", type=Path)
     parser.add_argument("--completion-trace", type=Path, help="Capture top alternatives in a second pass")
+    parser.add_argument("--report-only", action="store_true", help="Record cross-kernel differences without failing on them")
+    parser.add_argument("--long-prompts", action="store_true", help="Add original documents to both API probes")
     args = parser.parse_args()
-    samples = capture()
+    samples = capture(args.long_prompts)
     args.out.write_text(json.dumps(samples, ensure_ascii=False, indent=2) + "\n")
     if args.completion_trace:
         trace = completion_trace(samples)
@@ -91,4 +107,4 @@ if __name__ == "__main__":
     if args.reference:
         differences = compare(json.loads(args.reference.read_text()), samples)
         print(json.dumps(dict(probes=len(samples), mismatches=differences)))
-        raise SystemExit(bool(differences))
+        raise SystemExit(bool(differences) and not args.report_only)

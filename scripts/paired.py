@@ -16,10 +16,11 @@ def run(script, *args):
     subprocess.run([sys.executable, HERE / script, *args], check=True)
 
 
-def evaluate(profile, baseline=None, capture_tokens=False, token_reference=None, trace=False):
+def evaluate(profile, baseline=None, capture_tokens=False, token_reference=None, trace=False, long_probes=False):
     start(profile, time.monotonic())
     try:
         folder = Path(json.loads(STATE.read_text())["folder"])
+        log_start = (folder / "server.log").stat().st_size
         if profile == "awq-single":
             # Preflight for AWQ before paying for a full dual-replica run.
             with (folder / "api.json").open("w") as f:
@@ -36,8 +37,25 @@ def evaluate(profile, baseline=None, capture_tokens=False, token_reference=None,
         for suffix, marker in launch_marker.items():
             if profile.endswith(suffix) and marker not in (folder / "server.log").read_text(errors="replace"):
                 raise RuntimeError(f"{profile}: no evidence of experimental attention dispatch in server.log")
+        if profile.endswith("tensor-attention"):
+            snapshots = {}
+            with (folder / "server.log").open("rb") as log:
+                log.seek(log_start)
+                for line in log:
+                    if b"t4_long_dispatch {" in line:
+                        row = json.JSONDecoder().raw_decode("{" + line.split(b"t4_long_dispatch {", 1)[1].decode())[0]
+                        snapshots.setdefault(row["pid"], []).append(row)
+            (folder / "attention-dispatch.json").write_text(json.dumps(snapshots, indent=2))
+            if not any(len(rows) > 1 and rows[-1]["outcomes"].get("candidate", 0)
+                       > rows[0]["outcomes"].get("candidate", 0) for rows in snapshots.values()):
+                raise RuntimeError("No increase in native long-prefill calls observed during quality and load")
         if capture_tokens:
             args = ["--out", folder / "greedy-tokens.json"]
+            if profile in ("fp16-tp-tensor-attention", "fp16-tp-prefill-tile"):
+                # Cross-kernel rounding is measured separately from draft verification.
+                args.append("--report-only")
+            if long_probes:
+                args.append("--long-prompts")
             if trace:
                 args.extend(["--completion-trace", folder / "completion-trace.json"])
             if token_reference:
@@ -68,6 +86,8 @@ if __name__ == "__main__":
         "fp16-tp-eagle3": "fp16-tp-matched",
         "fp16-tp-eagle3-cache-window": "fp16-tp-matched",
         "fp16-tp-eagle3-kv8": "fp16-tp-kv8",
+        "fp16-tp-tensor-attention": "fp16-tp-matched",
+        "fp16-tp-prefill-tile": "fp16-tp-matched",
         "fp16-tp-eagle3-tensor-attention": "fp16-tp-tensor-attention",
         "fp16-tp-eagle3-prefill-graphs": "fp16-tp-prefill-graphs",
         "fp16-tp-eagle3-prefill-tile": "fp16-tp-prefill-tile",
@@ -80,6 +100,7 @@ if __name__ == "__main__":
         "fp16-tp-eagle3-dynamic": "fp16-tp-matched",
         "fp16-tp-eagle3-batch1024": "fp16-tp-batch1024",
     }
+    long_probes = any(p.endswith(("tensor-attention", "prefill-tile")) for p in args.profiles)
     required_controls = {controls[p] for p in args.profiles if p in controls}
     for index, profile in enumerate(args.profiles):
         if profile in controls and controls[profile] not in args.profiles[:index]:
@@ -103,7 +124,7 @@ if __name__ == "__main__":
             if control and control not in token_files:
                 raise RuntimeError(f"The matched {control} target did not save its greedy tokens")
             capture_tokens = profile in required_controls or control is not None
-            folder = evaluate(profile, reference, capture_tokens, token_files.get(control), args.trace_completions)
+            folder = evaluate(profile, reference, capture_tokens, token_files.get(control), args.trace_completions, long_probes)
             if profile in required_controls:
                 token_files[profile] = folder / "greedy-tokens.json"
             if profile == "awq-single":

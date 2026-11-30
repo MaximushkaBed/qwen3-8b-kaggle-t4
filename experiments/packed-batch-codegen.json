@@ -1,0 +1,848 @@
+{
+  "triton": "3.8.0",
+  "target": "cuda:75",
+  "warp_size": 32,
+  "specializations": [
+    {
+      "M": 1,
+      "config": [
+        8,
+        512,
+        4
+      ],
+      "packed": true,
+      "meta": {
+        "PACKED": true,
+        "ALIGNED": true,
+        "EVEN_K": true,
+        "BLOCK_M": 1,
+        "BLOCK_N": 8,
+        "BLOCK_K": 512
+      },
+      "compile_s": 2.3879809430000023,
+      "triton_shared": 8192,
+      "cubin_bytes": 66080,
+      "cubin_sha256": "1275c556872eebf67e52cfb738af83b00f546283695d82f0609572ed520ddff5",
+      "ptx_fma": 16,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 124,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 1,
+      "config": [
+        8,
+        512,
+        4
+      ],
+      "packed": false,
+      "meta": {
+        "PACKED": false,
+        "ALIGNED": false,
+        "EVEN_K": true,
+        "BLOCK_M": 1,
+        "BLOCK_N": 8,
+        "BLOCK_K": 512
+      },
+      "compile_s": 0.22974952599997778,
+      "triton_shared": 4096,
+      "cubin_bytes": 28448,
+      "cubin_sha256": "f8dc62c4cd25597fa6e41b8584af94d383c5b90b2460b887b70dd0593afe57c9",
+      "ptx_fma": 16,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 62,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 1,
+      "config": [
+        16,
+        256,
+        4
+      ],
+      "packed": true,
+      "meta": {
+        "PACKED": true,
+        "ALIGNED": true,
+        "EVEN_K": true,
+        "BLOCK_M": 1,
+        "BLOCK_N": 16,
+        "BLOCK_K": 256
+      },
+      "compile_s": 0.6609258860000295,
+      "triton_shared": 8192,
+      "cubin_bytes": 76448,
+      "cubin_sha256": "95bcaef211a52ecb75fd295212a1bef1223a199c5db7868b26338e3acc5c377d",
+      "ptx_fma": 16,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 125,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 1,
+      "config": [
+        16,
+        256,
+        4
+      ],
+      "packed": false,
+      "meta": {
+        "PACKED": false,
+        "ALIGNED": false,
+        "EVEN_K": true,
+        "BLOCK_M": 1,
+        "BLOCK_N": 16,
+        "BLOCK_K": 256
+      },
+      "compile_s": 0.27321925100000044,
+      "triton_shared": 4096,
+      "cubin_bytes": 37280,
+      "cubin_sha256": "06987b9d0784ed4d0a5d0884b37db00918fcaa72e367154427702b0682cced32",
+      "ptx_fma": 16,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 64,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 1,
+      "config": [
+        16,
+        256,
+        8
+      ],
+      "packed": true,
+      "meta": {
+        "PACKED": true,
+        "ALIGNED": true,
+        "EVEN_K": true,
+        "BLOCK_M": 1,
+        "BLOCK_N": 16,
+        "BLOCK_K": 256
+      },
+      "compile_s": 0.5056578130000275,
+      "triton_shared": 8192,
+      "cubin_bytes": 53920,
+      "cubin_sha256": "77f98ca8185e739b79aab5422329455a24ecebfa99060c8f7f77a5f0a2231f9a",
+      "ptx_fma": 16,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 64,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 1,
+      "config": [
+        16,
+        256,
+        8
+      ],
+      "packed": false,
+      "meta": {
+        "PACKED": false,
+        "ALIGNED": false,
+        "EVEN_K": true,
+        "BLOCK_M": 1,
+        "BLOCK_N": 16,
+        "BLOCK_K": 256
+      },
+      "compile_s": 0.2894460510000272,
+      "triton_shared": 8192,
+      "cubin_bytes": 35872,
+      "cubin_sha256": "3c74bb1161a37d6f77b343fe855966ac3b1c3142ce017de81f470ee758de4c13",
+      "ptx_fma": 16,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 56,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 2,
+      "config": [
+        8,
+        512,
+        4
+      ],
+      "packed": true,
+      "meta": {
+        "PACKED": true,
+        "ALIGNED": true,
+        "EVEN_K": true,
+        "BLOCK_M": 2,
+        "BLOCK_N": 8,
+        "BLOCK_K": 512
+      },
+      "compile_s": 0.7864311760000078,
+      "triton_shared": 8192,
+      "cubin_bytes": 81696,
+      "cubin_sha256": "b78157fa3a36e710040a70490fa31c23342dcae084bb116e2e9ccd3117f1599e",
+      "ptx_fma": 32,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 128,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 2,
+      "config": [
+        8,
+        512,
+        4
+      ],
+      "packed": false,
+      "meta": {
+        "PACKED": false,
+        "ALIGNED": false,
+        "EVEN_K": true,
+        "BLOCK_M": 2,
+        "BLOCK_N": 8,
+        "BLOCK_K": 512
+      },
+      "compile_s": 0.35798890299997765,
+      "triton_shared": 4096,
+      "cubin_bytes": 43424,
+      "cubin_sha256": "3d51f3d3ae2c72c2d0b9b3d7424144f7758f1190b4bbdae7f52a797aabc490c4",
+      "ptx_fma": 32,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 66,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 2,
+      "config": [
+        16,
+        256,
+        4
+      ],
+      "packed": true,
+      "meta": {
+        "PACKED": true,
+        "ALIGNED": true,
+        "EVEN_K": true,
+        "BLOCK_M": 2,
+        "BLOCK_N": 16,
+        "BLOCK_K": 256
+      },
+      "compile_s": 0.9207781549999936,
+      "triton_shared": 8192,
+      "cubin_bytes": 100640,
+      "cubin_sha256": "b31f0971123bdd09846ce7cc27fcb63dc6f6b72dbff3e70ab685a9bdd6967879",
+      "ptx_fma": 32,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 124,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 2,
+      "config": [
+        16,
+        256,
+        4
+      ],
+      "packed": false,
+      "meta": {
+        "PACKED": false,
+        "ALIGNED": false,
+        "EVEN_K": true,
+        "BLOCK_M": 2,
+        "BLOCK_N": 16,
+        "BLOCK_K": 256
+      },
+      "compile_s": 0.48869646800000055,
+      "triton_shared": 4096,
+      "cubin_bytes": 62368,
+      "cubin_sha256": "6a69a10bd9c98b11ce7cd35e3ad650e1976bcab641ab27676ddd3f8f05b72016",
+      "ptx_fma": 32,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 72,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 2,
+      "config": [
+        16,
+        256,
+        8
+      ],
+      "packed": true,
+      "meta": {
+        "PACKED": true,
+        "ALIGNED": true,
+        "EVEN_K": true,
+        "BLOCK_M": 2,
+        "BLOCK_N": 16,
+        "BLOCK_K": 256
+      },
+      "compile_s": 0.7744166390000373,
+      "triton_shared": 8192,
+      "cubin_bytes": 80928,
+      "cubin_sha256": "ba40c7b1b877a05de430e84655ebf89f497f94b8b3aed54af16f0a5e45ad0a6e",
+      "ptx_fma": 32,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 106,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 2,
+      "config": [
+        16,
+        256,
+        8
+      ],
+      "packed": false,
+      "meta": {
+        "PACKED": false,
+        "ALIGNED": false,
+        "EVEN_K": true,
+        "BLOCK_M": 2,
+        "BLOCK_N": 16,
+        "BLOCK_K": 256
+      },
+      "compile_s": 0.512444769999945,
+      "triton_shared": 8192,
+      "cubin_bytes": 61984,
+      "cubin_sha256": "e0c10467819a8a64f575ee654d2263512eb4d9ec9366be4ad72c66bc5eca5571",
+      "ptx_fma": 32,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 79,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 4,
+      "config": [
+        8,
+        256,
+        8
+      ],
+      "packed": true,
+      "meta": {
+        "PACKED": true,
+        "ALIGNED": true,
+        "EVEN_K": true,
+        "BLOCK_M": 4,
+        "BLOCK_N": 8,
+        "BLOCK_K": 256
+      },
+      "compile_s": 0.7375250249999681,
+      "triton_shared": 4096,
+      "cubin_bytes": 71712,
+      "cubin_sha256": "aeaca55b6b58139141ea1d5ac13eebd89487f68bfcb58a33106e969c409ffb9c",
+      "ptx_fma": 32,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 80,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 4,
+      "config": [
+        8,
+        256,
+        8
+      ],
+      "packed": false,
+      "meta": {
+        "PACKED": false,
+        "ALIGNED": false,
+        "EVEN_K": true,
+        "BLOCK_M": 4,
+        "BLOCK_N": 8,
+        "BLOCK_K": 256
+      },
+      "compile_s": 0.49734507799996663,
+      "triton_shared": 4096,
+      "cubin_bytes": 62880,
+      "cubin_sha256": "7b32f7122c848ffa61c2e376a52501fa7f44c3f34d2df70041d1c1ad3c7fbad4",
+      "ptx_fma": 32,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 79,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 4,
+      "config": [
+        16,
+        128,
+        8
+      ],
+      "packed": true,
+      "meta": {
+        "PACKED": true,
+        "ALIGNED": true,
+        "EVEN_K": true,
+        "BLOCK_M": 4,
+        "BLOCK_N": 16,
+        "BLOCK_K": 128
+      },
+      "compile_s": 0.6337643960000037,
+      "triton_shared": 4096,
+      "cubin_bytes": 65952,
+      "cubin_sha256": "652b37664ef40e95cd0f06136e421291831b3eaa9e07172812d846a134ef43e3",
+      "ptx_fma": 32,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 64,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 4,
+      "config": [
+        16,
+        128,
+        8
+      ],
+      "packed": false,
+      "meta": {
+        "PACKED": false,
+        "ALIGNED": false,
+        "EVEN_K": true,
+        "BLOCK_M": 4,
+        "BLOCK_N": 16,
+        "BLOCK_K": 128
+      },
+      "compile_s": 0.43015859799999134,
+      "triton_shared": 4096,
+      "cubin_bytes": 56992,
+      "cubin_sha256": "f61dcada96220da44c1ad1ed03b0d4b2c347446f3d798bf1444c4fad2a341301",
+      "ptx_fma": 32,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 64,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 4,
+      "config": [
+        4,
+        512,
+        4
+      ],
+      "packed": true,
+      "meta": {
+        "PACKED": true,
+        "ALIGNED": true,
+        "EVEN_K": true,
+        "BLOCK_M": 4,
+        "BLOCK_N": 4,
+        "BLOCK_K": 512
+      },
+      "compile_s": 0.6284545849999859,
+      "triton_shared": 4096,
+      "cubin_bytes": 58784,
+      "cubin_sha256": "5d8c34ce25ddec2f1622a605ae9eaf413adcd15137bbf32056f66cd48f120017",
+      "ptx_fma": 32,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 78,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 4,
+      "config": [
+        4,
+        512,
+        4
+      ],
+      "packed": false,
+      "meta": {
+        "PACKED": false,
+        "ALIGNED": false,
+        "EVEN_K": true,
+        "BLOCK_M": 4,
+        "BLOCK_N": 4,
+        "BLOCK_K": 512
+      },
+      "compile_s": 0.3704560209999954,
+      "triton_shared": 4096,
+      "cubin_bytes": 39328,
+      "cubin_sha256": "a7a8c5a25e8a3abe54b9c4204b5c719bf2d0f652d754dd183cc7b2a029e523d9",
+      "ptx_fma": 32,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 64,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 8,
+      "config": [
+        4,
+        256,
+        8
+      ],
+      "packed": true,
+      "meta": {
+        "PACKED": true,
+        "ALIGNED": true,
+        "EVEN_K": true,
+        "BLOCK_M": 8,
+        "BLOCK_N": 4,
+        "BLOCK_K": 256
+      },
+      "compile_s": 0.7376205560000244,
+      "triton_shared": 4096,
+      "cubin_bytes": 68000,
+      "cubin_sha256": "d012dc451e704a1aee503189835cd08ea0afbd3f207564f0803cff206ef6c232",
+      "ptx_fma": 32,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 80,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 8,
+      "config": [
+        4,
+        256,
+        8
+      ],
+      "packed": false,
+      "meta": {
+        "PACKED": false,
+        "ALIGNED": false,
+        "EVEN_K": true,
+        "BLOCK_M": 8,
+        "BLOCK_N": 4,
+        "BLOCK_K": 256
+      },
+      "compile_s": 0.5088212509999721,
+      "triton_shared": 4096,
+      "cubin_bytes": 62624,
+      "cubin_sha256": "df7fd321cac98b79db8b592449a841a0c0e82165754b9e3c622cf79dbcee5c0d",
+      "ptx_fma": 32,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 79,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 8,
+      "config": [
+        8,
+        128,
+        8
+      ],
+      "packed": true,
+      "meta": {
+        "PACKED": true,
+        "ALIGNED": true,
+        "EVEN_K": true,
+        "BLOCK_M": 8,
+        "BLOCK_N": 8,
+        "BLOCK_K": 128
+      },
+      "compile_s": 0.6370912470000007,
+      "triton_shared": 4096,
+      "cubin_bytes": 60832,
+      "cubin_sha256": "37a525197541fef09ea12ff82eca1fbaf1002ff6a90f01b012e9be6dbfdd0daa",
+      "ptx_fma": 32,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 80,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 8,
+      "config": [
+        8,
+        128,
+        8
+      ],
+      "packed": false,
+      "meta": {
+        "PACKED": false,
+        "ALIGNED": false,
+        "EVEN_K": true,
+        "BLOCK_M": 8,
+        "BLOCK_N": 8,
+        "BLOCK_K": 128
+      },
+      "compile_s": 0.42898197200003096,
+      "triton_shared": 4096,
+      "cubin_bytes": 55712,
+      "cubin_sha256": "f1ca075e94373c134fa19e04a9a89cbbbd55c286526be67d2053bdcc67af632e",
+      "ptx_fma": 32,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 69,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 8,
+      "config": [
+        16,
+        128,
+        8
+      ],
+      "packed": true,
+      "meta": {
+        "PACKED": true,
+        "ALIGNED": true,
+        "EVEN_K": true,
+        "BLOCK_M": 8,
+        "BLOCK_N": 16,
+        "BLOCK_K": 128
+      },
+      "compile_s": 1.2911434009999994,
+      "triton_shared": 4096,
+      "cubin_bytes": 110880,
+      "cubin_sha256": "a2cf7a8252bb88a242ff8feac3887cf7221200d67659b6c526771989263fbb13",
+      "ptx_fma": 64,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 125,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 8,
+      "config": [
+        16,
+        128,
+        8
+      ],
+      "packed": false,
+      "meta": {
+        "PACKED": false,
+        "ALIGNED": false,
+        "EVEN_K": true,
+        "BLOCK_M": 8,
+        "BLOCK_N": 16,
+        "BLOCK_K": 128
+      },
+      "compile_s": 0.997996349999994,
+      "triton_shared": 4096,
+      "cubin_bytes": 101792,
+      "cubin_sha256": "b6cfe3a48d9a586516d496c7b11629731ef121276db0b2792e15f4649c5030a9",
+      "ptx_fma": 64,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 101,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 16,
+      "config": [
+        4,
+        128,
+        4
+      ],
+      "packed": true,
+      "meta": {
+        "PACKED": true,
+        "ALIGNED": true,
+        "EVEN_K": true,
+        "BLOCK_M": 16,
+        "BLOCK_N": 4,
+        "BLOCK_K": 128
+      },
+      "compile_s": 1.2362996509999675,
+      "triton_shared": 4096,
+      "cubin_bytes": 107808,
+      "cubin_sha256": "b98668fcbfce1182f0270476cc0a67bbc5d797414d8a8ddd51275f0b2c39b43b",
+      "ptx_fma": 64,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 96,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 16,
+      "config": [
+        4,
+        128,
+        4
+      ],
+      "packed": false,
+      "meta": {
+        "PACKED": false,
+        "ALIGNED": false,
+        "EVEN_K": true,
+        "BLOCK_M": 16,
+        "BLOCK_N": 4,
+        "BLOCK_K": 128
+      },
+      "compile_s": 1.010164218,
+      "triton_shared": 4096,
+      "cubin_bytes": 102432,
+      "cubin_sha256": "df6c9a26b5d364cd2c5346b6f3c5b987545296375fb482f71bbf1feff3bc3f8a",
+      "ptx_fma": 64,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 96,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 16,
+      "config": [
+        8,
+        128,
+        8
+      ],
+      "packed": true,
+      "meta": {
+        "PACKED": true,
+        "ALIGNED": true,
+        "EVEN_K": true,
+        "BLOCK_M": 16,
+        "BLOCK_N": 8,
+        "BLOCK_K": 128
+      },
+      "compile_s": 1.1976612159999718,
+      "triton_shared": 8192,
+      "cubin_bytes": 106272,
+      "cubin_sha256": "3bc535af86922cd6624a05c7cc31e26c13093e1dbd68b0644ab0150d11c1a344",
+      "ptx_fma": 64,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 128,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 16,
+      "config": [
+        8,
+        128,
+        8
+      ],
+      "packed": false,
+      "meta": {
+        "PACKED": false,
+        "ALIGNED": false,
+        "EVEN_K": true,
+        "BLOCK_M": 16,
+        "BLOCK_N": 8,
+        "BLOCK_K": 128
+      },
+      "compile_s": 1.0055793789999825,
+      "triton_shared": 8192,
+      "cubin_bytes": 101920,
+      "cubin_sha256": "d8feeb5e6047e653208fc3e177b9a7043c4abda5f57f38b7c97b1bc204e38d73",
+      "ptx_fma": 64,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 125,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 16,
+      "config": [
+        4,
+        256,
+        8
+      ],
+      "packed": true,
+      "meta": {
+        "PACKED": true,
+        "ALIGNED": true,
+        "EVEN_K": true,
+        "BLOCK_M": 16,
+        "BLOCK_N": 4,
+        "BLOCK_K": 256
+      },
+      "compile_s": 1.4504446600000165,
+      "triton_shared": 8192,
+      "cubin_bytes": 119712,
+      "cubin_sha256": "7b60a9458f438ea5a2c0ddc8fce1ba1340bc77ac312db5f74cf8a3f3e6f8d67a",
+      "ptx_fma": 64,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 125,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "M": 16,
+      "config": [
+        4,
+        256,
+        8
+      ],
+      "packed": false,
+      "meta": {
+        "PACKED": false,
+        "ALIGNED": false,
+        "EVEN_K": true,
+        "BLOCK_M": 16,
+        "BLOCK_N": 4,
+        "BLOCK_K": 256
+      },
+      "compile_s": 1.1698035299999674,
+      "triton_shared": 8192,
+      "cubin_bytes": 114592,
+      "cubin_sha256": "8889442371c501a433d52de51172dc922bb9677b6c6301d7aa383dbe1396e496",
+      "ptx_fma": 64,
+      "ptx_mma": 0,
+      "ptx_local": 0,
+      "reg": 120,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    }
+  ],
+  "spill_free": true
+}

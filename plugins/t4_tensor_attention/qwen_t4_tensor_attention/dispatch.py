@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import collections
 import importlib
+import json
 import logging
 import os
 import threading
@@ -210,6 +211,22 @@ def paged_prefill(q, k, v, out, cu_seqlens_q, seqused_k, block_table, softmax_sc
 def make_wrapper(fallback, resolve_fallback=None):
     """Wrap ``fallback``; ``resolve_fallback()`` may return a newer target."""
 
+    long_counts = collections.Counter()
+    observed = 0
+    threshold = min_query_len()
+
+    def record(kwargs, decision):
+        nonlocal observed
+        COUNTS[decision] += 1
+        length = kwargs.get("max_seqlen_q")
+        if not isinstance(length, int) or length < threshold:
+            return
+        observed += 1
+        long_counts[decision] += 1
+        if observed == 1 or observed % 256 == 0:
+            logger.info("t4_long_dispatch %s", json.dumps({"pid": os.getpid(), "calls": observed,
+                        "outcomes": dict(long_counts)}))
+
     def unified_attention(*args, **kwargs):
         target = fallback
         if resolve_fallback is not None:
@@ -226,7 +243,7 @@ def make_wrapper(fallback, resolve_fallback=None):
             if index in _disabled:
                 reason = "disabled_after_error"
         if reason is not None:
-            COUNTS["stock:" + reason] += 1
+            record(kwargs, "stock:" + reason)
             return target(*args, **kwargs)
         try:
             run_kernel(kwargs["q"], kwargs["k"], kwargs["v"], kwargs["out"],
@@ -235,9 +252,9 @@ def make_wrapper(fallback, resolve_fallback=None):
         except Exception as exc:  # load/launch failure: nothing was written
             _disabled[index] = repr(exc)
             logger.warning("t4_tensor_attention disabled on cuda:%d: %r", index, exc)
-            COUNTS["stock:launch_error"] += 1
+            record(kwargs, "stock:launch_error")
             return target(*args, **kwargs)
-        COUNTS["candidate"] += 1
+        record(kwargs, "candidate")
         if COUNTS["candidate"] == 1:
             logger.info("t4_tensor_attention: first candidate launch (variant=%s, "
                         "max_seqlen_q=%d)", variant(), kwargs["max_seqlen_q"])

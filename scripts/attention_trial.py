@@ -68,6 +68,8 @@ def main():
     native = benchmark("bench_t4_tensor_attention.py", "attention-native.json", "--tp", "2",
                        "--block-size", "64", "--layouts", "nhd", "--iters", "12", "--check-dispatch", "--out")
     tile = benchmark("bench_t4_prefill.py", "attention-tile.json", "--iters", "12", "--json")
+    benchmark("bench_packed_batch.py", "packed-tp2-batches.json", "bench", "--warmup", "5",
+              "--repeats", "12", "--inner", "5", "--out")
     speeds = native_speed(native)
     profiles = ["fp16-tp-matched", "fp16-tp-eagle3"]
     if speeds:
