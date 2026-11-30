@@ -1,0 +1,48 @@
+import io
+import json
+import sys
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import greedy_parity as gp
+
+
+def fixture():
+    return dict(endpoint="chat/completions", request={"model": "qwen3-8b"},
+                prompt_token_ids=[11, 12], token_ids=[30, 31], finish="length",
+                usage={"prompt_tokens": 2, "completion_tokens": 2, "total_tokens": 4})
+
+
+class GreedyTraceTest(unittest.TestCase):
+    def test_fixed_chat_path_and_first_divergence(self):
+        ref = fixture()
+        def mock_probe(path, body):
+            self.assertEqual(path, "/v1/completions")
+            self.assertEqual(body["prompt"], [11, 12, 30, 31])
+            self.assertFalse(body["add_special_tokens"])
+            rows = [None, {}, {"30": {"logprob": -.2}},
+                    {"31": {"logprob": -.71}, "50": {"logprob": -.72}}]
+            return io.StringIO(json.dumps({"choices": [dict(prompt_token_ids=body["prompt"], prompt_logprobs=rows)]}))
+        with patch.object(gp, "probe", side_effect=mock_probe):
+            traces = gp.target_prefix_trace([ref])
+        diff, = gp.compare([ref], [dict(ref, token_ids=[30, 50])], traces)
+        self.assertEqual(diff["first_different_token"], 1)
+        self.assertEqual(diff["generated_ids"], [31, 50])
+        self.assertEqual(diff["plain_prefill_logprobs"], [-.71, -.72])
+        new = dict(ref, token_ids=[30, 50], prompt_token_ids=[13, 12])
+        diff, = gp.compare([ref], [new], traces)
+        self.assertEqual(diff["first_different_input"], 0)
+        self.assertNotIn("plain_prefill_logprobs", diff)
+
+    def test_legacy_and_length_only_and_metadata(self):
+        ref = fixture()
+        legacy = ref.copy()
+        del legacy["prompt_token_ids"]
+        self.assertEqual(gp.compare([legacy], [ref]), [])
+        diff, = gp.compare([legacy], [dict(ref, token_ids=[30])])
+        self.assertEqual(diff["generated_ids"], [31, None])
+        diff, = gp.compare([legacy], [dict(ref, finish="stop")])
+        self.assertIsNone(diff["first_different_token"])
+        self.assertEqual(diff["finish"], ["length", "stop"])

@@ -58,11 +58,19 @@ def evaluate(profile, baseline=None, capture_tokens=False, token_reference=None,
                 args.append("--long-prompts")
             if trace:
                 args.extend(["--completion-trace", folder / "completion-trace.json"])
+                if token_reference is None:
+                    args.extend(["--save-prefix-trace", folder / "target-prefix-logprobs.json"])
             if token_reference:
+                prefix_trace = token_reference.with_name("target-prefix-logprobs.json")
+                if prefix_trace.is_file():
+                    args.extend(["--reference-prefix-trace", prefix_trace])
                 args.extend(["--reference", token_reference])
-            with (folder / "greedy-check.log").open("w") as log:
-                subprocess.run([sys.executable, HERE / "greedy_parity.py", *args],
-                               stdout=log, stderr=subprocess.STDOUT, check=True)
+            check = subprocess.run([sys.executable, HERE / "greedy_parity.py", *args],
+                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            (folder / "greedy-check.log").write_text(check.stdout)
+            if check.stdout:
+                print(f"{profile} greedy check: {check.stdout.rstrip()}", flush=True)
+            check.check_returncode()
         return folder
     finally:
         stop()
