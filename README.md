@@ -39,6 +39,21 @@ The clean version 5 run reached health in 390.7 s. Per-card mean utilization was
 
 The public reference comes from `baseline.json` in version 1 of the kit. The lowest passing public accuracy against that reference is 217/300. The benchmark also requires at least +20 score, and each T4 must average at least 50% utilization in S1, S2 and S4. A same-session baseline and candidate run are needed to establish the participant's speedup.
 
+### Paired Kaggle measurements
+
+| Session | Profile | Correct | Published score | Same-session score |
+|---|---|---:|---:|---:|
+| paired-v2 | [baseline](experiments/paired-v2/baseline/score-published.txt) | 227/300 | +0.0 | +0.0 |
+| paired-v2 | [tp-batch](experiments/paired-v2/tp-batch/score-published.txt) | 228/300 | +0.0 | +0.9 |
+| paired-v2 | [awq-replicas](experiments/paired-v2/awq-replicas/score-published.txt) | 216/300 | +0.0 | +0.0 |
+| paired-v2 | [awq-tp](experiments/paired-v2/awq-tp/score-published.txt) | 218/300 | +19.5 | +24.5 |
+| paired-v2 | [awq-replicas-seqs16](experiments/paired-v2/awq-replicas-seqs16/score-published.txt) | 216/300 | +0.0 | +0.0 |
+| fp16-v1 | [baseline](experiments/fp16-v1/baseline/score-published.txt) | 225/300 | +5.4 | +0.0 |
+| fp16-v1 | [tp-memory](experiments/fp16-v1/tp-memory/score-published.txt) | 226/300 | +6.2 | +0.7 |
+| fp16-v1 | [pp2](experiments/fp16-v1/pp2/score-published.txt) | 227/300 | +0.0 | +0.0 |
+
+In the repeat AWQ replica run, three CRUXEval verdicts changed compared with clean version 5. Two changed from correct to incorrect and one improved. The other 200 verdicts matched. For TP2 AWQ, 17 of 64 documents met the 207-second limit. Fifteen missed it before the first token arrived. Another 32 received a first token within the limit and still finished late. Both prompt processing and ongoing decode matter under this load.
+
 | Hypothesis | Expected effect | Test | Observation and conclusion |
 |---|---|---|---|
 | A 4,096-token iteration budget admits longer prefills | Better S2 goodput, possible S1/S4 TTFT regression | `tp-batch` versus stock TP2 | Pending GPU measurement |
