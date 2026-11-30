@@ -123,7 +123,7 @@ def compile_source(source: Path, options, lib=None) -> tuple[bytes, str]:
         lib.nvrtcGetProgramLog(prog, buf)
         log = buf.value.decode(errors="replace")
         if status != 0:
-            raise RuntimeError(f"NVRTC compile of {variant} failed:\n{log}")
+            raise RuntimeError(f"NVRTC compile of {source.name} failed:\n{log}")
         lib.nvrtcGetCUBINSize(prog, ctypes.byref(size))
         cubin = ctypes.create_string_buffer(size.value)
         check(lib.nvrtcGetCUBIN(prog, cubin), "nvrtcGetCUBIN")
