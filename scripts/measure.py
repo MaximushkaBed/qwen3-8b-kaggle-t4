@@ -83,7 +83,7 @@ def measure(smoke, baseline, quality_only=False):
             return
 
     spans = {}
-    ports = (8100, 8101) if state["profile"].startswith(("awq-replicas", "gptq8-replicas")) else (8000,)
+    ports = (8100, 8101) if state["profile"].startswith(("awq-replicas", "gptq8-replicas", "w8a8-replicas")) else (8000,)
     metrics = ThreadPoolExecutor(max_workers=1)
     snapshots = []
     def marker(line, stamp):

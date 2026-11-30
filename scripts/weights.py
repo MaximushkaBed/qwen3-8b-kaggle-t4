@@ -25,6 +25,8 @@ def resolve(repo, revision):
                               root / "qwen3-eagle3-weight-cache/eagle3"),
         "gptq8-files.json": (root / "notebooks/wefffwe/qwen3-gptq8-weight-cache/gptq8",
                              root / "qwen3-gptq8-weight-cache/gptq8"),
+        "w8a8-files.json": (root / "notebooks/wefffwe/qwen3-w8a8-weight-cache/w8a8",
+                            root / "qwen3-w8a8-weight-cache/w8a8"),
     }
     patterns = ["*.json", "*.safetensors", "*.txt", "*.model", "tokenizer*"]
     for name, folders in mirrors.items():

@@ -98,13 +98,15 @@ python scripts/measure.py --baseline "$baseline"
 
 To collect the organizer baseline, a TP batch-budget trial, the single-card AWQ API/quality preflight and the dual-replica trial consecutively, run `python scripts/paired.py` in a fresh two-T4 session. Each full candidate is scored against both references. Individual profiles can be passed as positional arguments.
 
-### Full-precision speculation and 8-bit weights
+### Scheduling, speculation and 8-bit weights
 
 The `fp16-tp-long-admission` and `awq-tp-long-admission` trials test whether the first wave of long documents can finish earlier. When the first waiting prompt exceeds the 2,048-token iteration budget, the scheduler allows admissions up to eight active long requests. It preserves FIFO order and uses the normal vLLM policy when a shorter prompt heads the queue. On the measured AWQ TP2 run, the first late document finished at 214.20 s. Holding all other measurements fixed, increasing S2 from 17 to 18 on-time documents would move the published-reference score from +19.5 to +21.3. This calculation motivates the trial. The new scheduler still needs a full GPU run. [Scheduler implementation](scripts/long_prefill_scheduler.py)
 
 The FP16 TP2 experiment compares `fp16-tp-matched`, `fp16-tp-eagle3` and `fp16-tp-eagle3-dynamic` on one T4 pair. The static profile proposes up to three tokens. The dynamic profile proposes three at batch sizes 1–4, one at 5–16, and zero at 17–64. Both use standard target verification and compare greedy output tokens with the matched FP16 control. The thresholds are experimental. [vLLM dynamic speculative decoding](https://github.com/vllm-project/vllm/blob/v0.34.0/docs/features/speculative_decoding/dynamic_speculative_decoding.md)
 
 The 8-bit trial compares `gptq8-tp` with `gptq8-replicas` as a potential way to recover quality. Both profiles use the same public GPTQ INT8 Qwen3-8B weights, symmetric groups of 128 and FP16 activations. They load the original Qwen tokenizer at its pinned revision. The checkpoint is third-party and licensed Apache-2.0. [Checkpoint](https://huggingface.co/JunHowie/Qwen3-8B-GPTQ-Int8/tree/e131f54dea2ba1f99bbee218f75548ed00646cb9) · [Pinned file hashes](scripts/gptq8-files.json)
+
+The `w8a8-tp` and `w8a8-replicas` experiments target document prefill using INT8 matrix multiply on T4. The Apache-2.0 checkpoint uses SmoothQuant followed by GPTQ, static per-channel INT8 weights and dynamic per-token INT8 activations. The publisher identifies the calibration data as the first 512 examples of UltraChat-200k `train_sft`. Both profiles use the pinned official Qwen tokenizer. Throughput and accuracy on this workload still need measurement. [Checkpoint and calibration recipe](https://huggingface.co/ramblingpolymath/Qwen3-8B-W8A8/tree/c950738a755f4698d0de6485edb508a9d3585de9) · [SmoothQuant paper](https://proceedings.mlr.press/v202/xiao23c.html)
 
 ### CPU tokenizer check
 

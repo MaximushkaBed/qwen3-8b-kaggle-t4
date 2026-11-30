@@ -1,0 +1,54 @@
+{
+  "repo": "ramblingpolymath/Qwen3-8B-W8A8",
+  "revision": "c950738a755f4698d0de6485edb508a9d3585de9",
+  "files": {
+    "added_tokens.json": {
+      "bytes": 707,
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+    },
+    "chat_template.jinja": {
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    },
+    "config.json": {
+      "bytes": 2598,
+      "sha256": "abcc5186f1b1273c679d87e31747ec7f2d7be5f19794da5f9cd2f45ed29ea505"
+    },
+    "generation_config.json": {
+      "bytes": 214,
+      "sha256": "475b038504e6cd813ed0a80c3b01200a5fdbd2e3679c2354c01371e83c50a7cc"
+    },
+    "merges.txt": {
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    },
+    "model-00001-of-00002.safetensors": {
+      "bytes": 4954286136,
+      "sha256": "dd437c15c5c290fecdefea2034bd79185774d193a32b7eced447aa5b5e50c6f4"
+    },
+    "model-00002-of-00002.safetensors": {
+      "bytes": 4484294568,
+      "sha256": "745bb033e98e530ae4a4baed57b795b51435cf13985fb17095374743b6d94359"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 54875,
+      "sha256": "a2f075483325cf38af47b916625fe47e407647113d416d4d19860b3aa42d3ece"
+    },
+    "special_tokens_map.json": {
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+    },
+    "tokenizer.json": {
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    "tokenizer_config.json": {
+      "bytes": 5404,
+      "sha256": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0"
+    },
+    "vocab.json": {
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  }
+}
