@@ -46,10 +46,15 @@ if __name__ == "__main__":
     parser.add_argument("profiles", nargs="*", default=["tp-batch", "awq-single", "awq-replicas"],
                         help="Each full trial uses the same hardware and reference")
     args = parser.parse_args()
-    spec = "awq-replicas-eagle3"
-    target = "awq-replicas"
-    if spec in args.profiles and target not in args.profiles[:args.profiles.index(spec)]:
-        parser.error("Place awq-replicas before awq-replicas-eagle3 for a matched greedy check")
+    controls = {
+        "awq-replicas-eagle3": "awq-replicas",
+        "fp16-tp-eagle3": "fp16-tp-matched",
+        "fp16-tp-eagle3-dynamic": "fp16-tp-matched",
+    }
+    required_controls = {controls[p] for p in args.profiles if p in controls}
+    for index, profile in enumerate(args.profiles):
+        if profile in controls and controls[profile] not in args.profiles[:index]:
+            parser.error(f"Place {controls[profile]} before {profile} for a matched greedy check")
     failures = []
     try:
         reference = evaluate("baseline")
@@ -58,19 +63,20 @@ if __name__ == "__main__":
         failures.append("baseline")
         print(f"Baseline failed: {exc}. Continuing with the published reference.", flush=True)
     single_failed = False
-    token_reference = None
+    token_files = {}
     for profile in args.profiles:
         if profile.startswith("awq-") and profile != "awq-single" and single_failed:
             print("Skipping replicas because the single-worker preflight failed", flush=True)
             continue
         try:
             print(f"Starting {profile} against {reference.name if reference else 'published baseline'}", flush=True)
-            if profile == spec and token_reference is None:
-                raise RuntimeError("The matched AWQ target failed before saving its greedy tokens")
-            capture_tokens = spec in args.profiles and profile in (target, spec)
-            folder = evaluate(profile, reference, capture_tokens, token_reference if profile == spec else None)
-            if profile == target and capture_tokens:
-                token_reference = folder / "greedy-tokens.json"
+            control = controls.get(profile)
+            if control and control not in token_files:
+                raise RuntimeError(f"The matched {control} target did not save its greedy tokens")
+            capture_tokens = profile in required_controls or control is not None
+            folder = evaluate(profile, reference, capture_tokens, token_files.get(control))
+            if profile in required_controls:
+                token_files[profile] = folder / "greedy-tokens.json"
             if profile == "awq-single":
                 margin = json.loads((KIT / "contest.json").read_text())["quality_margin"]
                 if reference:

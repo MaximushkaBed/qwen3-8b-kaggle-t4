@@ -13,7 +13,7 @@ case "$profile" in
         cd "${KIT:?set KIT to the copied contest kit}"
         exec bash serve_baseline.sh
         ;;
-    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|pp2)
+    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-eagle3|fp16-tp-eagle3-dynamic|pp2)
         repo=Qwen/Qwen3-8B
         revision=b968826d9c46dd6066d109eabc6255188de91218
         ;;
@@ -56,7 +56,22 @@ if [[ "$profile" == awq-tp-seqs32 ]]; then max_seqs=32; fi
 if [[ "$profile" == awq-replicas-seqs16 ]]; then max_seqs=16; fi
 args+=(--max-model-len 16384 --enable-prefix-caching --enable-chunked-prefill
        --max-num-batched-tokens "$batch_tokens" --max-num-seqs "$max_seqs" --gpu-memory-utilization 0.92)
-if [[ "$profile" == fp16-tp-matched ]]; then
+if [[ "$profile" == *eagle3* ]]; then
+    draft=$(python scripts/weights.py RedHatAI/Qwen3-8B-speculator.eagle3 08610ffa01dd9f16731fe8f627b85905b6aa51c4)
+    spec=$(python - "$draft" "$profile" <<'PYCONFIG'
+import json
+import sys
+
+config = dict(method="eagle3", model=sys.argv[1], num_speculative_tokens=3,
+              rejection_sample_method="standard")
+if sys.argv[2].endswith("-dynamic"):
+    config["num_speculative_tokens_per_batch_size"] = [[1, 4, 3], [5, 16, 1], [17, 64, 0]]
+print(json.dumps(config))
+PYCONFIG
+    )
+    args+=(--speculative-config "$spec")
+fi
+if [[ "$profile" == fp16-tp-* ]]; then
     exec vllm "${args[@]}" --tensor-parallel-size 2 --port 8000
 fi
 args+=(--quantization awq)
@@ -68,11 +83,6 @@ if [[ "$profile" == awq-replicas-kv8 ]]; then
 fi
 if [[ "$profile" == awq-replicas-ngram ]]; then
     args+=(--speculative-config '{"method":"ngram","num_speculative_tokens":3,"prompt_lookup_max":4}')
-fi
-if [[ "$profile" == awq-replicas-eagle3 ]]; then
-    draft=$(python scripts/weights.py RedHatAI/Qwen3-8B-speculator.eagle3 08610ffa01dd9f16731fe8f627b85905b6aa51c4)
-    spec=$(python -c 'import json, sys; print(json.dumps(dict(method="eagle3", model=sys.argv[1], num_speculative_tokens=3, rejection_sample_method="standard")))' "$draft")
-    args+=(--speculative-config "$spec")
 fi
 if [[ "$profile" == awq-single ]]; then
     export CUDA_VISIBLE_DEVICES=0
