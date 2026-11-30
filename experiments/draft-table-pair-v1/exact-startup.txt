@@ -1,0 +1,6 @@
+Verified exact draft input embedding: original_bytes=622329856 stored_bytes=102773376
+Verified exact draft input embedding: original_bytes=622329856 stored_bytes=100855552
+(Worker_TP0 pid=9712) INFO 11-30 21:54:56 [decorators.py:326] [eagle_head] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/01f0c8d2394d6f0b806221a3eef73e97ceabaaea635986e49173889ebe6b2d9e/rank_0_0/model
+(Worker_TP1 pid=9711) INFO 11-30 21:54:56 [decorators.py:326] [eagle_head] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/01f0c8d2394d6f0b806221a3eef73e97ceabaaea635986e49173889ebe6b2d9e/rank_1_0/model
+(Worker_TP0 pid=9712) ERROR 11-30 21:54:56 [multiproc_executor.py:1223] KeyError: 'weight'
+(Worker_TP1 pid=9711) ERROR 11-30 21:54:56 [multiproc_executor.py:1223] KeyError: 'weight'

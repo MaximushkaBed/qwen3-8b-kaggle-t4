@@ -106,6 +106,11 @@ case "${profile%-tensor-attention}" in
     fp16-tp-eagle3-embedexact|fp16-tp-eagle3-embed4|fp16-tp-eagle3-embed8|fp16-tp-eagle3-embedshared)
         table_profile=${profile%-tensor-attention}
         export QWEN_DRAFT_EMBED_FORMAT="${table_profile##*embed}"
+        # vLLM keys EAGLE3 AOT artifacts on forward(), which these table implementations share.
+        # The serialized dense graph still looks up embed_tokens.weight after packed formats remove it.
+        table_digest=$(sha256sum plugins/draft_embeddings/qwen_draft_embeddings/*.py | sha256sum)
+        cache_root=${VLLM_CACHE_ROOT:-${XDG_CACHE_HOME:-$HOME/.cache}/vllm}
+        export VLLM_CACHE_ROOT="$cache_root/draft-tables/$QWEN_DRAFT_EMBED_FORMAT-${table_digest%% *}"
         install_plugin draft_embeddings
         ;;
 esac
