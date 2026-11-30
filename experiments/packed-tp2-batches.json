@@ -1,0 +1,4472 @@
+{
+  "kind": "small-batch GEMM diagnostic of exact packed BF16 weights vs dense FP16; not a serving measurement",
+  "scope": [
+    "one TP=2 rank-0 projection of one layer at a time; no engine, no communication, no attention",
+    "latency per launch includes launch overhead averaged over back-to-back launches",
+    "GPU clocks are not pinned; see nvidia_smi samples around each timed region",
+    "every kernel uses the same FP16 rounding of the BF16 weights"
+  ],
+  "environment": {
+    "gpu": "Tesla T4",
+    "capability": [
+      7,
+      5
+    ],
+    "sm_count": 40,
+    "total_memory": 15636037632,
+    "torch": "2.14.0+cu130",
+    "cuda": "13.0",
+    "cublas_fp16_reduced_precision_reduction": true,
+    "triton": "3.8.0",
+    "numpy": "2.1.3",
+    "python": "3.13.16",
+    "nvidia_smi": {
+      "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+      "rows": [
+        "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 14.26 W, 46",
+        "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 11.70 W, 42"
+      ],
+      "returncode": 0
+    }
+  },
+  "source": {
+    "mirror": "/kaggle/input/qwen3-8b",
+    "files": [
+      "model.safetensors.index.json",
+      "model-00003-of-00005.safetensors"
+    ],
+    "verified_sha256": true,
+    "repo": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+  },
+  "settings": {
+    "layer": 18,
+    "tp": 2,
+    "rank": 0,
+    "shapes": [
+      "gate_up_proj",
+      "qkv_proj",
+      "down_proj"
+    ],
+    "batches": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "seed": 0,
+    "warmup": 5,
+    "inner": 5,
+    "repeats": 12,
+    "configs": {
+      "1": [
+        [
+          8,
+          512,
+          4
+        ],
+        [
+          16,
+          256,
+          4
+        ],
+        [
+          16,
+          256,
+          8
+        ]
+      ],
+      "2": [
+        [
+          8,
+          512,
+          4
+        ],
+        [
+          16,
+          256,
+          4
+        ],
+        [
+          16,
+          256,
+          8
+        ]
+      ],
+      "4": [
+        [
+          8,
+          256,
+          8
+        ],
+        [
+          16,
+          128,
+          8
+        ],
+        [
+          4,
+          512,
+          4
+        ]
+      ],
+      "8": [
+        [
+          4,
+          256,
+          8
+        ],
+        [
+          8,
+          128,
+          8
+        ],
+        [
+          16,
+          128,
+          8
+        ]
+      ],
+      "16": [
+        [
+          4,
+          128,
+          4
+        ],
+        [
+          8,
+          128,
+          8
+        ],
+        [
+          4,
+          256,
+          8
+        ]
+      ]
+    },
+    "inputs": "row i: N(0,1) if i even else U(0,1), FP16; batch M uses rows 0..M-1",
+    "conversion": "BF16 bits << 16 bitcast to FP32, round-to-nearest-even to FP16",
+    "kernel": "one decoded BLOCK_N x BLOCK_K weight tile per K step, reused for all M rows; FP32 accumulation, FP16 output",
+    "reference": "FP64 sum of exact FP16 products (cuBLAS DGEMM)",
+    "timing": "CUDA events, round-robin across variants per shape and batch, warm"
+  },
+  "shapes": [
+    {
+      "name": "gate_up_proj",
+      "shape": [
+        12288,
+        4096
+      ],
+      "slices": [
+        {
+          "tensor": "model.layers.18.mlp.gate_proj.weight",
+          "dim": 0,
+          "start": 0,
+          "stop": 6144
+        },
+        {
+          "tensor": "model.layers.18.mlp.up_proj.weight",
+          "dim": 0,
+          "start": 0,
+          "stop": 6144
+        }
+      ],
+      "cpu_encode_s": 1.103508789999978,
+      "format": {
+        "blocks": 393216,
+        "overflow_blocks": 5645,
+        "tail_words": 0
+      },
+      "bytes": {
+        "fp16_dense": 100663296,
+        "packed_actual": 77431616,
+        "packed_to_fp16": 0.7692139943440756
+      },
+      "exactness": {
+        "triton_decode": [
+          {
+            "block_n": 4,
+            "block_k": 128,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          },
+          {
+            "block_n": 4,
+            "block_k": 256,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          },
+          {
+            "block_n": 4,
+            "block_k": 512,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          },
+          {
+            "block_n": 8,
+            "block_k": 128,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          },
+          {
+            "block_n": 8,
+            "block_k": 256,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          },
+          {
+            "block_n": 8,
+            "block_k": 512,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          },
+          {
+            "block_n": 16,
+            "block_k": 128,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          },
+          {
+            "block_n": 16,
+            "block_k": 256,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          }
+        ],
+        "words_checked": 50331648,
+        "torch_cuda_conversion_equal_to_cpu": true
+      },
+      "batches": [
+        {
+          "rows": 1,
+          "configs": [
+            [
+              8,
+              512,
+              4
+            ],
+            [
+              16,
+              256,
+              4
+            ],
+            [
+              16,
+              256,
+              8
+            ]
+          ],
+          "checks": {
+            "torch_fp16_dense_linear": {
+              "rows": 12288,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0019524854997143848,
+              "mean_abs_err": 0.00023430063726732203,
+              "max_err_over_bound": 0.11078675554859474,
+              "max_rel_err_to_abs_sum": 3.113729814380402e-05,
+              "equal_to_fp16_of_reference": 0.9983724355697632,
+              "max_fp16_ulp_from_reference": 3,
+              "within_fp32_accumulation_bound": true,
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_dense[8x512x4]": {
+              "rows": 12288,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0019524854997143848,
+              "mean_abs_err": 0.00023430025957833084,
+              "max_err_over_bound": 0.11078675554859474,
+              "max_rel_err_to_abs_sum": 3.113729814380402e-05,
+              "equal_to_fp16_of_reference": 0.9993489980697632,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.001953125,
+                "bitwise_equal_fraction": 0.9982096552848816,
+                "max_fp16_ulp": 5,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[8x512x4]": {
+              "rows": 12288,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0019524854997143848,
+              "mean_abs_err": 0.00023430025957833084,
+              "max_err_over_bound": 0.11078675554859474,
+              "max_rel_err_to_abs_sum": 3.113729814380402e-05,
+              "equal_to_fp16_of_reference": 0.9993489980697632,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.001953125,
+                "bitwise_equal_fraction": 0.9982096552848816,
+                "max_fp16_ulp": 5,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[16x256x4]": {
+              "rows": 12288,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0019524854997143848,
+              "mean_abs_err": 0.00023430034659494697,
+              "max_err_over_bound": 0.11078675554859474,
+              "max_rel_err_to_abs_sum": 3.113729814380402e-05,
+              "equal_to_fp16_of_reference": 0.9991048574447632,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.001953125,
+                "bitwise_equal_fraction": 0.9986165761947632,
+                "max_fp16_ulp": 4,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[16x256x4]": {
+              "rows": 12288,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0019524854997143848,
+              "mean_abs_err": 0.00023430034659494697,
+              "max_err_over_bound": 0.11078675554859474,
+              "max_rel_err_to_abs_sum": 3.113729814380402e-05,
+              "equal_to_fp16_of_reference": 0.9991048574447632,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.001953125,
+                "bitwise_equal_fraction": 0.9986165761947632,
+                "max_fp16_ulp": 4,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[16x256x8]": {
+              "rows": 12288,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0019524854997143848,
+              "mean_abs_err": 0.00023430034834998753,
+              "max_err_over_bound": 0.11078675554859474,
+              "max_rel_err_to_abs_sum": 3.113729814380402e-05,
+              "equal_to_fp16_of_reference": 0.999267578125,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.001953125,
+                "bitwise_equal_fraction": 0.9986165761947632,
+                "max_fp16_ulp": 3,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[16x256x8]": {
+              "rows": 12288,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0019524854997143848,
+              "mean_abs_err": 0.00023430034834998753,
+              "max_err_over_bound": 0.11078675554859474,
+              "max_rel_err_to_abs_sum": 3.113729814380402e-05,
+              "equal_to_fp16_of_reference": 0.999267578125,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.001953125,
+                "bitwise_equal_fraction": 0.9986165761947632,
+                "max_fp16_ulp": 3,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            }
+          },
+          "timing": {
+            "torch_fp16_dense_linear": {
+              "median_us": 406.0544013977051,
+              "p10_us": 400.3417634963989,
+              "p90_us": 421.5007972717285,
+              "min_us": 399.5584011077881,
+              "max_us": 425.1391887664795,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 100663296,
+              "weight_gb_per_s_at_median": 247.90593490305886
+            },
+            "triton_dense[8x512x4]": {
+              "median_us": 385.94239950180054,
+              "p10_us": 383.35423707962036,
+              "p90_us": 651.2697744369507,
+              "min_us": 383.26399326324463,
+              "max_us": 651.8400192260742,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 100663296,
+              "weight_gb_per_s_at_median": 260.82466225515185
+            },
+            "triton_packed[8x512x4]": {
+              "median_us": 675.4271984100342,
+              "p10_us": 660.7456159591675,
+              "p90_us": 1286.8767833709717,
+              "min_us": 660.7168197631836,
+              "max_us": 1287.3663902282715,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 77431616,
+              "weight_gb_per_s_at_median": 114.64095047145747
+            },
+            "triton_dense[16x256x4]": {
+              "median_us": 526.5631914138794,
+              "p10_us": 511.4675235748291,
+              "p90_us": 1006.4230060577393,
+              "min_us": 509.13281440734863,
+              "max_us": 1006.8991661071777,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 100663296,
+              "weight_gb_per_s_at_median": 191.17040013698661
+            },
+            "triton_packed[16x256x4]": {
+              "median_us": 876.5920162200928,
+              "p10_us": 843.6377906799316,
+              "p90_us": 1672.8153991699219,
+              "min_us": 839.0144348144531,
+              "max_us": 1674.0480422973633,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 77431616,
+              "weight_gb_per_s_at_median": 88.33255900947955
+            },
+            "triton_dense[16x256x8]": {
+              "median_us": 959.9520206451416,
+              "p10_us": 921.6409587860107,
+              "p90_us": 1851.2608528137207,
+              "min_us": 913.4079933166504,
+              "max_us": 1853.2672882080078,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 100663296,
+              "weight_gb_per_s_at_median": 104.86284088693164
+            },
+            "triton_packed[16x256x8]": {
+              "median_us": 1026.2943744659424,
+              "p10_us": 989.9923133850098,
+              "p90_us": 1976.1183547973633,
+              "min_us": 984.0191841125488,
+              "max_us": 1977.529525756836,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 77431616,
+              "weight_gb_per_s_at_median": 75.44776423459737
+            }
+          },
+          "best": {
+            "torch_fp16_dense_linear": "torch_fp16_dense_linear",
+            "triton_dense": "triton_dense[8x512x4]",
+            "triton_packed": "triton_packed[8x512x4]"
+          },
+          "stock_over_packed_best": 0.6011815964082632,
+          "triton_dense_best_over_packed_best": 0.5714048833246792,
+          "packed_best_us_per_row": 675.4271984100342,
+          "nvidia_smi_before": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 585 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 28.28 W, 48",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 9.92 W, 42"
+            ],
+            "returncode": 0
+          },
+          "nvidia_smi_after": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1440 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 65.31 W, 50",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 10.51 W, 42"
+            ],
+            "returncode": 0
+          }
+        },
+        {
+          "rows": 2,
+          "configs": [
+            [
+              8,
+              512,
+              4
+            ],
+            [
+              16,
+              256,
+              4
+            ],
+            [
+              16,
+              256,
+              8
+            ]
+          ],
+          "checks": {
+            "torch_fp16_dense_linear": {
+              "rows": 24576,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001974534574401332,
+              "mean_abs_err": 0.00018543465091066993,
+              "max_err_over_bound": 0.11078675554859474,
+              "max_rel_err_to_abs_sum": 3.113729814380402e-05,
+              "equal_to_fp16_of_reference": 0.9788004755973816,
+              "max_fp16_ulp_from_reference": 50,
+              "within_fp32_accumulation_bound": true,
+              "row0_bitwise_equal_to_batch1": false
+            },
+            "triton_dense[8x512x4]": {
+              "rows": 24576,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0019524854997143848,
+              "mean_abs_err": 0.0001852958909356016,
+              "max_err_over_bound": 0.11078675554859474,
+              "max_rel_err_to_abs_sum": 3.113729814380402e-05,
+              "equal_to_fp16_of_reference": 0.9994303584098816,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9786784052848816,
+                "max_fp16_ulp": 52,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[8x512x4]": {
+              "rows": 24576,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0019524854997143848,
+              "mean_abs_err": 0.0001852958909356016,
+              "max_err_over_bound": 0.11078675554859474,
+              "max_rel_err_to_abs_sum": 3.113729814380402e-05,
+              "equal_to_fp16_of_reference": 0.9994303584098816,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9786784052848816,
+                "max_fp16_ulp": 52,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[16x256x4]": {
+              "rows": 24576,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0019524854997143848,
+              "mean_abs_err": 0.00018529593700417646,
+              "max_err_over_bound": 0.11078675554859474,
+              "max_rel_err_to_abs_sum": 3.113729814380402e-05,
+              "equal_to_fp16_of_reference": 0.9991862177848816,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9787191152572632,
+                "max_fp16_ulp": 49,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[16x256x4]": {
+              "rows": 24576,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0019524854997143848,
+              "mean_abs_err": 0.00018529593700417646,
+              "max_err_over_bound": 0.11078675554859474,
+              "max_rel_err_to_abs_sum": 3.113729814380402e-05,
+              "equal_to_fp16_of_reference": 0.9991862177848816,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9787191152572632,
+                "max_fp16_ulp": 49,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[16x256x8]": {
+              "rows": 24576,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0019524854997143848,
+              "mean_abs_err": 0.00018529594431247856,
+              "max_err_over_bound": 0.11078675554859474,
+              "max_rel_err_to_abs_sum": 3.113729814380402e-05,
+              "equal_to_fp16_of_reference": 0.9992269277572632,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9786784052848816,
+                "max_fp16_ulp": 50,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[16x256x8]": {
+              "rows": 24576,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0019524854997143848,
+              "mean_abs_err": 0.00018529594431247856,
+              "max_err_over_bound": 0.11078675554859474,
+              "max_rel_err_to_abs_sum": 3.113729814380402e-05,
+              "equal_to_fp16_of_reference": 0.9992269277572632,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9786784052848816,
+                "max_fp16_ulp": 50,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            }
+          },
+          "timing": {
+            "torch_fp16_dense_linear": {
+              "median_us": 437.39519119262695,
+              "p10_us": 426.53119564056396,
+              "p90_us": 496.06593132019043,
+              "min_us": 426.310396194458,
+              "max_us": 497.13921546936035,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 100663296,
+              "weight_gb_per_s_at_median": 230.14266737941415
+            },
+            "triton_dense[8x512x4]": {
+              "median_us": 477.40800380706787,
+              "p10_us": 462.26816177368164,
+              "p90_us": 1042.3744010925293,
+              "min_us": 462.19520568847656,
+              "max_us": 1045.9839820861816,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 100663296,
+              "weight_gb_per_s_at_median": 210.85380889567256
+            },
+            "triton_packed[8x512x4]": {
+              "median_us": 767.3919916152954,
+              "p10_us": 743.6396646499634,
+              "p90_us": 1681.1923599243164,
+              "min_us": 743.5455799102783,
+              "max_us": 1683.9168548583984,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 77431616,
+              "weight_gb_per_s_at_median": 100.90229875479021
+            },
+            "triton_dense[16x256x4]": {
+              "median_us": 786.0896110534668,
+              "p10_us": 768.4480047225952,
+              "p90_us": 1741.5884971618652,
+              "min_us": 768.1024074554443,
+              "max_us": 1744.211196899414,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 100663296,
+              "weight_gb_per_s_at_median": 128.05575164019473
+            },
+            "triton_packed[16x256x4]": {
+              "median_us": 1094.5024013519287,
+              "p10_us": 1066.6956520080566,
+              "p90_us": 2417.6268768310547,
+              "min_us": 1065.7471656799316,
+              "max_us": 2417.8688049316406,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 77431616,
+              "weight_gb_per_s_at_median": 70.74595350759989
+            },
+            "triton_dense[16x256x8]": {
+              "median_us": 1555.1583766937256,
+              "p10_us": 1517.6735877990723,
+              "p90_us": 3457.9079055786133,
+              "min_us": 1516.703987121582,
+              "max_us": 3458.2401275634766,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 100663296,
+              "weight_gb_per_s_at_median": 64.72864597495894
+            },
+            "triton_packed[16x256x8]": {
+              "median_us": 1656.3872337341309,
+              "p10_us": 1615.1942443847656,
+              "p90_us": 3225.712146759033,
+              "min_us": 1613.3184432983398,
+              "max_us": 3682.60498046875,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 77431616,
+              "weight_gb_per_s_at_median": 46.747290985477775
+            }
+          },
+          "best": {
+            "torch_fp16_dense_linear": "torch_fp16_dense_linear",
+            "triton_dense": "triton_dense[8x512x4]",
+            "triton_packed": "triton_packed[8x512x4]"
+          },
+          "stock_over_packed_best": 0.5699762259336939,
+          "triton_dense_best_over_packed_best": 0.6221175214536241,
+          "packed_best_us_per_row": 383.6959958076477,
+          "nvidia_smi_before": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 585 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 27.89 W, 49",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 10.02 W, 42"
+            ],
+            "returncode": 0
+          },
+          "nvidia_smi_after": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1455 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 35.79 W, 51",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 9.43 W, 42"
+            ],
+            "returncode": 0
+          }
+        },
+        {
+          "rows": 4,
+          "configs": [
+            [
+              8,
+              256,
+              8
+            ],
+            [
+              16,
+              128,
+              8
+            ],
+            [
+              4,
+              512,
+              4
+            ]
+          ],
+          "checks": {
+            "torch_fp16_dense_linear": {
+              "rows": 49152,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001974534574401332,
+              "mean_abs_err": 0.0001873610173658624,
+              "max_err_over_bound": 0.11444586764984488,
+              "max_rel_err_to_abs_sum": 3.266088670582404e-05,
+              "equal_to_fp16_of_reference": 0.9788411855697632,
+              "max_fp16_ulp_from_reference": 110,
+              "within_fp32_accumulation_bound": true,
+              "row0_bitwise_equal_to_batch1": false
+            },
+            "triton_dense[8x256x8]": {
+              "rows": 49152,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0019524854997143848,
+              "mean_abs_err": 0.000187220137590877,
+              "max_err_over_bound": 0.11444586764984488,
+              "max_rel_err_to_abs_sum": 3.266088670582404e-05,
+              "equal_to_fp16_of_reference": 0.9991658926010132,
+              "max_fp16_ulp_from_reference": 5,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.978759765625,
+                "max_fp16_ulp": 115,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[8x256x8]": {
+              "rows": 49152,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0019524854997143848,
+              "mean_abs_err": 0.000187220137590877,
+              "max_err_over_bound": 0.11444586764984488,
+              "max_rel_err_to_abs_sum": 3.266088670582404e-05,
+              "equal_to_fp16_of_reference": 0.9991658926010132,
+              "max_fp16_ulp_from_reference": 5,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.978759765625,
+                "max_fp16_ulp": 115,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[16x128x8]": {
+              "rows": 49152,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001953764500285615,
+              "mean_abs_err": 0.00018722020536695804,
+              "max_err_over_bound": 0.11444586764984488,
+              "max_rel_err_to_abs_sum": 3.266088670582404e-05,
+              "equal_to_fp16_of_reference": 0.9989217519760132,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9787191152572632,
+                "max_fp16_ulp": 110,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[16x128x8]": {
+              "rows": 49152,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001953764500285615,
+              "mean_abs_err": 0.00018722020536695804,
+              "max_err_over_bound": 0.11444586764984488,
+              "max_rel_err_to_abs_sum": 3.266088670582404e-05,
+              "equal_to_fp16_of_reference": 0.9989217519760132,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9787191152572632,
+                "max_fp16_ulp": 110,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[4x512x4]": {
+              "rows": 49152,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0019524854997143848,
+              "mean_abs_err": 0.00018722010653587584,
+              "max_err_over_bound": 0.11444586764984488,
+              "max_rel_err_to_abs_sum": 3.266088670582404e-05,
+              "equal_to_fp16_of_reference": 0.9992269277572632,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9787394404411316,
+                "max_fp16_ulp": 111,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[4x512x4]": {
+              "rows": 49152,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0019524854997143848,
+              "mean_abs_err": 0.00018722010653587584,
+              "max_err_over_bound": 0.11444586764984488,
+              "max_rel_err_to_abs_sum": 3.266088670582404e-05,
+              "equal_to_fp16_of_reference": 0.9992269277572632,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9787394404411316,
+                "max_fp16_ulp": 111,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            }
+          },
+          "timing": {
+            "torch_fp16_dense_linear": {
+              "median_us": 441.1072015762329,
+              "p10_us": 432.4275302886963,
+              "p90_us": 489.38817024230957,
+              "min_us": 432.2624206542969,
+              "max_us": 507.257604598999,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 100663296,
+              "weight_gb_per_s_at_median": 228.205968164415
+            },
+            "triton_dense[8x256x8]": {
+              "median_us": 2916.6272163391113,
+              "p10_us": 2825.075263977051,
+              "p90_us": 5549.311943054199,
+              "min_us": 2815.9936904907227,
+              "max_us": 6659.686279296875,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 100663296,
+              "weight_gb_per_s_at_median": 34.5135968820693
+            },
+            "triton_packed[8x256x8]": {
+              "median_us": 2954.729652404785,
+              "p10_us": 2872.232246398926,
+              "p90_us": 4088.6879348754883,
+              "min_us": 2871.8271255493164,
+              "max_us": 4541.587066650391,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 77431616,
+              "weight_gb_per_s_at_median": 26.205990093537064
+            },
+            "triton_dense[16x128x8]": {
+              "median_us": 2689.4368171691895,
+              "p10_us": 2639.331874847412,
+              "p90_us": 2742.517719268799,
+              "min_us": 2638.0992889404297,
+              "max_us": 2749.318313598633,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 100663296,
+              "weight_gb_per_s_at_median": 37.429135853786214
+            },
+            "triton_packed[16x128x8]": {
+              "median_us": 2719.7343826293945,
+              "p10_us": 2692.616901397705,
+              "p90_us": 2770.4088973999023,
+              "min_us": 2691.6223526000977,
+              "max_us": 2780.8191299438477,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 77431616,
+              "weight_gb_per_s_at_median": 28.47028610387327
+            },
+            "triton_dense[4x512x4]": {
+              "median_us": 809.337568283081,
+              "p10_us": 800.4716920852661,
+              "p90_us": 825.7529735565186,
+              "min_us": 799.4944095611572,
+              "max_us": 826.5727996826172,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 100663296,
+              "weight_gb_per_s_at_median": 124.37739201152604
+            },
+            "triton_packed[4x512x4]": {
+              "median_us": 911.683177947998,
+              "p10_us": 897.9392242431641,
+              "p90_us": 930.0857353210449,
+              "min_us": 895.3856468200684,
+              "max_us": 931.7695617675781,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 77431616,
+              "weight_gb_per_s_at_median": 84.93259267356655
+            }
+          },
+          "best": {
+            "torch_fp16_dense_linear": "torch_fp16_dense_linear",
+            "triton_dense": "triton_dense[4x512x4]",
+            "triton_packed": "triton_packed[4x512x4]"
+          },
+          "stock_over_packed_best": 0.48383825899812033,
+          "triton_dense_best_over_packed_best": 0.8877399384561697,
+          "packed_best_us_per_row": 227.9207944869995,
+          "nvidia_smi_before": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 585 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 28.28 W, 49",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 9.43 W, 42"
+            ],
+            "returncode": 0
+          },
+          "nvidia_smi_after": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1470 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 66.83 W, 52",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 9.43 W, 41"
+            ],
+            "returncode": 0
+          }
+        },
+        {
+          "rows": 8,
+          "configs": [
+            [
+              4,
+              256,
+              8
+            ],
+            [
+              8,
+              128,
+              8
+            ],
+            [
+              16,
+              128,
+              8
+            ]
+          ],
+          "checks": {
+            "torch_fp16_dense_linear": {
+              "rows": 98304,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001974534574401332,
+              "mean_abs_err": 0.00018723938540243435,
+              "max_err_over_bound": 0.12897392510362016,
+              "max_rel_err_to_abs_sum": 3.695921490886912e-05,
+              "equal_to_fp16_of_reference": 0.978302001953125,
+              "max_fp16_ulp_from_reference": 110,
+              "within_fp32_accumulation_bound": true,
+              "row0_bitwise_equal_to_batch1": false
+            },
+            "triton_dense[4x256x8]": {
+              "rows": 98304,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0019524854997143848,
+              "mean_abs_err": 0.00018710240174722912,
+              "max_err_over_bound": 0.12897392510362016,
+              "max_rel_err_to_abs_sum": 3.695921490886912e-05,
+              "equal_to_fp16_of_reference": 0.999267578125,
+              "max_fp16_ulp_from_reference": 5,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9781901240348816,
+                "max_fp16_ulp": 115,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[4x256x8]": {
+              "rows": 98304,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0019524854997143848,
+              "mean_abs_err": 0.00018710240174722912,
+              "max_err_over_bound": 0.12897392510362016,
+              "max_rel_err_to_abs_sum": 3.695921490886912e-05,
+              "equal_to_fp16_of_reference": 0.999267578125,
+              "max_fp16_ulp_from_reference": 5,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9781901240348816,
+                "max_fp16_ulp": 115,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[8x128x8]": {
+              "rows": 98304,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001953764500285615,
+              "mean_abs_err": 0.0001871024308030008,
+              "max_err_over_bound": 0.12897392510362016,
+              "max_rel_err_to_abs_sum": 3.695921490886912e-05,
+              "equal_to_fp16_of_reference": 0.999176025390625,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.978179931640625,
+                "max_fp16_ulp": 110,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[8x128x8]": {
+              "rows": 98304,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001953764500285615,
+              "mean_abs_err": 0.0001871024308030008,
+              "max_err_over_bound": 0.12897392510362016,
+              "max_rel_err_to_abs_sum": 3.695921490886912e-05,
+              "equal_to_fp16_of_reference": 0.999176025390625,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.978179931640625,
+                "max_fp16_ulp": 110,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[16x128x8]": {
+              "rows": 98304,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001953764500285615,
+              "mean_abs_err": 0.0001871024308030008,
+              "max_err_over_bound": 0.12897392510362016,
+              "max_rel_err_to_abs_sum": 3.695921490886912e-05,
+              "equal_to_fp16_of_reference": 0.999176025390625,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.978179931640625,
+                "max_fp16_ulp": 110,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[16x128x8]": {
+              "rows": 98304,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001953764500285615,
+              "mean_abs_err": 0.0001871024308030008,
+              "max_err_over_bound": 0.12897392510362016,
+              "max_rel_err_to_abs_sum": 3.695921490886912e-05,
+              "equal_to_fp16_of_reference": 0.999176025390625,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.978179931640625,
+                "max_fp16_ulp": 110,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            }
+          },
+          "timing": {
+            "torch_fp16_dense_linear": {
+              "median_us": 447.93598651885986,
+              "p10_us": 443.76769065856934,
+              "p90_us": 462.4115037918091,
+              "min_us": 443.11680793762207,
+              "max_us": 464.8575782775879,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 100663296,
+              "weight_gb_per_s_at_median": 224.72696775783984
+            },
+            "triton_dense[4x256x8]": {
+              "median_us": 5437.619209289551,
+              "p10_us": 5381.469535827637,
+              "p90_us": 7144.622039794922,
+              "min_us": 5378.547286987305,
+              "max_us": 7874.079895019531,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 100663296,
+              "weight_gb_per_s_at_median": 18.512384211830845
+            },
+            "triton_packed[4x256x8]": {
+              "median_us": 5508.726501464844,
+              "p10_us": 5477.6044845581055,
+              "p90_us": 5946.093292236328,
+              "min_us": 5471.846389770508,
+              "max_us": 6122.566223144531,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 77431616,
+              "weight_gb_per_s_at_median": 14.056173596458256
+            },
+            "triton_dense[8x128x8]": {
+              "median_us": 5063.311958312988,
+              "p10_us": 4996.042366027832,
+              "p90_us": 5107.083511352539,
+              "min_us": 4973.612976074219,
+              "max_us": 5108.531188964844,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 100663296,
+              "weight_gb_per_s_at_median": 19.88091921429612
+            },
+            "triton_packed[8x128x8]": {
+              "median_us": 5122.915077209473,
+              "p10_us": 5065.208358764648,
+              "p90_us": 5160.208053588867,
+              "min_us": 5055.769729614258,
+              "max_us": 5173.657608032227,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 77431616,
+              "weight_gb_per_s_at_median": 15.114756897781358
+            },
+            "triton_dense[16x128x8]": {
+              "median_us": 5010.592079162598,
+              "p10_us": 4988.503036499023,
+              "p90_us": 5061.072120666504,
+              "min_us": 4984.832000732422,
+              "max_us": 5065.536117553711,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 100663296,
+              "weight_gb_per_s_at_median": 20.09010001405333
+            },
+            "triton_packed[16x128x8]": {
+              "median_us": 5021.795272827148,
+              "p10_us": 4985.737571716309,
+              "p90_us": 5038.4843826293945,
+              "min_us": 4977.702331542969,
+              "max_us": 5039.667129516602,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 77431616,
+              "weight_gb_per_s_at_median": 15.419110456171163
+            }
+          },
+          "best": {
+            "torch_fp16_dense_linear": "torch_fp16_dense_linear",
+            "triton_dense": "triton_dense[16x128x8]",
+            "triton_packed": "triton_packed[16x128x8]"
+          },
+          "stock_over_packed_best": 0.08919837671253428,
+          "triton_dense_best_over_packed_best": 0.9977690859431942,
+          "packed_best_us_per_row": 627.7244091033936,
+          "nvidia_smi_before": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 585 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 34.14 W, 51",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 9.72 W, 41"
+            ],
+            "returncode": 0
+          },
+          "nvidia_smi_after": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1530 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 40.47 W, 54",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 9.43 W, 41"
+            ],
+            "returncode": 0
+          }
+        },
+        {
+          "rows": 16,
+          "configs": [
+            [
+              4,
+              128,
+              4
+            ],
+            [
+              8,
+              128,
+              8
+            ],
+            [
+              4,
+              256,
+              8
+            ]
+          ],
+          "checks": {
+            "torch_fp16_dense_linear": {
+              "rows": 196608,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.003404560404305812,
+              "mean_abs_err": 0.0002394541512260981,
+              "max_err_over_bound": 0.17922935280480637,
+              "max_rel_err_to_abs_sum": 5.232215655007268e-05,
+              "equal_to_fp16_of_reference": 0.7298177480697632,
+              "max_fp16_ulp_from_reference": 2252,
+              "within_fp32_accumulation_bound": true,
+              "row0_bitwise_equal_to_batch1": false
+            },
+            "triton_dense[4x128x4]": {
+              "rows": 196608,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001953764500285615,
+              "mean_abs_err": 0.0001873579182202111,
+              "max_err_over_bound": 0.12897392510362016,
+              "max_rel_err_to_abs_sum": 3.695921490886912e-05,
+              "equal_to_fp16_of_reference": 0.9992218017578125,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.7298177480697632,
+                "max_fp16_ulp": 2250,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[4x128x4]": {
+              "rows": 196608,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001953764500285615,
+              "mean_abs_err": 0.0001873579182202111,
+              "max_err_over_bound": 0.12897392510362016,
+              "max_rel_err_to_abs_sum": 3.695921490886912e-05,
+              "equal_to_fp16_of_reference": 0.9992218017578125,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.7298177480697632,
+                "max_fp16_ulp": 2250,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[8x128x8]": {
+              "rows": 196608,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001953764500285615,
+              "mean_abs_err": 0.0001873579182202111,
+              "max_err_over_bound": 0.12897392510362016,
+              "max_rel_err_to_abs_sum": 3.695921490886912e-05,
+              "equal_to_fp16_of_reference": 0.9992218017578125,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.7298177480697632,
+                "max_fp16_ulp": 2250,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[8x128x8]": {
+              "rows": 196608,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001953764500285615,
+              "mean_abs_err": 0.0001873579182202111,
+              "max_err_over_bound": 0.12897392510362016,
+              "max_rel_err_to_abs_sum": 3.695921490886912e-05,
+              "equal_to_fp16_of_reference": 0.9992218017578125,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.7298177480697632,
+                "max_fp16_ulp": 2250,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[4x256x8]": {
+              "rows": 196608,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0019524854997143848,
+              "mean_abs_err": 0.0001873578924508129,
+              "max_err_over_bound": 0.12897392510362016,
+              "max_rel_err_to_abs_sum": 3.695921490886912e-05,
+              "equal_to_fp16_of_reference": 0.9993082880973816,
+              "max_fp16_ulp_from_reference": 5,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.7298075556755066,
+                "max_fp16_ulp": 2251,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[4x256x8]": {
+              "rows": 196608,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0019524854997143848,
+              "mean_abs_err": 0.0001873578924508129,
+              "max_err_over_bound": 0.12897392510362016,
+              "max_rel_err_to_abs_sum": 3.695921490886912e-05,
+              "equal_to_fp16_of_reference": 0.9993082880973816,
+              "max_fp16_ulp_from_reference": 5,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.7298075556755066,
+                "max_fp16_ulp": 2251,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            }
+          },
+          "timing": {
+            "torch_fp16_dense_linear": {
+              "median_us": 466.2879943847656,
+              "p10_us": 464.8620891571045,
+              "p90_us": 474.0217685699463,
+              "min_us": 464.8064136505127,
+              "max_us": 475.5328178405762,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 100663296,
+              "weight_gb_per_s_at_median": 215.88223847113665
+            },
+            "triton_dense[4x128x4]": {
+              "median_us": 9712.23030090332,
+              "p10_us": 9698.960876464844,
+              "p90_us": 9797.769622802734,
+              "min_us": 9697.555541992188,
+              "max_us": 9800.774383544922,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 100663296,
+              "weight_gb_per_s_at_median": 10.364591126987326
+            },
+            "triton_packed[4x128x4]": {
+              "median_us": 9781.843185424805,
+              "p10_us": 9762.348327636719,
+              "p90_us": 9821.067581176758,
+              "min_us": 9760.768127441406,
+              "max_us": 9823.436737060547,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 77431616,
+              "weight_gb_per_s_at_median": 7.915851290212368
+            },
+            "triton_dense[8x128x8]": {
+              "median_us": 9914.425659179688,
+              "p10_us": 9859.434585571289,
+              "p90_us": 10035.575942993164,
+              "min_us": 9855.903625488281,
+              "max_us": 10041.529846191406,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 100663296,
+              "weight_gb_per_s_at_median": 10.153215068670837
+            },
+            "triton_packed[8x128x8]": {
+              "median_us": 9841.61262512207,
+              "p10_us": 9769.691925048828,
+              "p90_us": 9874.760284423828,
+              "min_us": 9761.996459960938,
+              "max_us": 9877.29263305664,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 77431616,
+              "weight_gb_per_s_at_median": 7.867777258611576
+            },
+            "triton_dense[4x256x8]": {
+              "median_us": 10530.025482177734,
+              "p10_us": 10417.259140014648,
+              "p90_us": 10537.246627807617,
+              "min_us": 10415.821075439453,
+              "max_us": 10537.369537353516,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 100663296,
+              "weight_gb_per_s_at_median": 9.559644102511863
+            },
+            "triton_packed[4x256x8]": {
+              "median_us": 10570.470428466797,
+              "p10_us": 10520.642471313477,
+              "p90_us": 10614.797286987305,
+              "min_us": 10515.251159667969,
+              "max_us": 10617.2607421875,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 77431616,
+              "weight_gb_per_s_at_median": 7.325276251799812
+            }
+          },
+          "best": {
+            "torch_fp16_dense_linear": "torch_fp16_dense_linear",
+            "triton_dense": "triton_dense[4x128x4]",
+            "triton_packed": "triton_packed[4x128x4]"
+          },
+          "stock_over_packed_best": 0.04766872516209896,
+          "triton_dense_best_over_packed_best": 0.9928834593642628,
+          "packed_best_us_per_row": 611.3651990890503,
+          "nvidia_smi_before": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 585 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 29.46 W, 52",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 9.53 W, 41"
+            ],
+            "returncode": 0
+          },
+          "nvidia_smi_after": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1500 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 38.42 W, 56",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 11.40 W, 41"
+            ],
+            "returncode": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "qkv_proj",
+      "shape": [
+        3072,
+        4096
+      ],
+      "slices": [
+        {
+          "tensor": "model.layers.18.self_attn.q_proj.weight",
+          "dim": 0,
+          "start": 0,
+          "stop": 2048
+        },
+        {
+          "tensor": "model.layers.18.self_attn.k_proj.weight",
+          "dim": 0,
+          "start": 0,
+          "stop": 512
+        },
+        {
+          "tensor": "model.layers.18.self_attn.v_proj.weight",
+          "dim": 0,
+          "start": 0,
+          "stop": 512
+        }
+      ],
+      "cpu_encode_s": 0.22704200999999102,
+      "format": {
+        "blocks": 98304,
+        "overflow_blocks": 1344,
+        "tail_words": 0
+      },
+      "bytes": {
+        "fp16_dense": 25165824,
+        "packed_actual": 19353600,
+        "packed_to_fp16": 0.76904296875
+      },
+      "exactness": {
+        "triton_decode": [
+          {
+            "block_n": 4,
+            "block_k": 128,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          },
+          {
+            "block_n": 4,
+            "block_k": 256,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          },
+          {
+            "block_n": 4,
+            "block_k": 512,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          },
+          {
+            "block_n": 8,
+            "block_k": 128,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          },
+          {
+            "block_n": 8,
+            "block_k": 256,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          },
+          {
+            "block_n": 8,
+            "block_k": 512,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          },
+          {
+            "block_n": 16,
+            "block_k": 128,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          },
+          {
+            "block_n": 16,
+            "block_k": 256,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          }
+        ],
+        "words_checked": 12582912,
+        "torch_cuda_conversion_equal_to_cpu": true
+      },
+      "batches": [
+        {
+          "rows": 1,
+          "configs": [
+            [
+              8,
+              512,
+              4
+            ],
+            [
+              16,
+              256,
+              4
+            ],
+            [
+              16,
+              256,
+              8
+            ]
+          ],
+          "checks": {
+            "torch_fp16_dense_linear": {
+              "rows": 3072,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00023261352071680488,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9986979365348816,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_dense[8x512x4]": {
+              "rows": 3072,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00023261324251401075,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.998046875,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.0009765625,
+                "bitwise_equal_fraction": 0.998046875,
+                "max_fp16_ulp": 1,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[8x512x4]": {
+              "rows": 3072,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00023261324251401075,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.998046875,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.0009765625,
+                "bitwise_equal_fraction": 0.998046875,
+                "max_fp16_ulp": 1,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[16x256x4]": {
+              "rows": 3072,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00023261304266365226,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9990234375,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.0009765625,
+                "bitwise_equal_fraction": 0.9977213740348816,
+                "max_fp16_ulp": 1,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[16x256x4]": {
+              "rows": 3072,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00023261304266365226,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9990234375,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.0009765625,
+                "bitwise_equal_fraction": 0.9977213740348816,
+                "max_fp16_ulp": 1,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[16x256x8]": {
+              "rows": 3072,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.0002326132058291334,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9986979365348816,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 6.103515625e-05,
+                "bitwise_equal_fraction": 0.9986979365348816,
+                "max_fp16_ulp": 1,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[16x256x8]": {
+              "rows": 3072,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.0002326132058291334,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9986979365348816,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 6.103515625e-05,
+                "bitwise_equal_fraction": 0.9986979365348816,
+                "max_fp16_ulp": 1,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            }
+          },
+          "timing": {
+            "torch_fp16_dense_linear": {
+              "median_us": 111.48799657821655,
+              "p10_us": 109.23135638237,
+              "p90_us": 118.52224349975586,
+              "min_us": 109.15839672088623,
+              "max_us": 121.04320526123047,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 25165824,
+              "weight_gb_per_s_at_median": 225.72675778907222
+            },
+            "triton_dense[8x512x4]": {
+              "median_us": 118.16959977149963,
+              "p10_us": 115.13023495674133,
+              "p90_us": 122.32063889503479,
+              "min_us": 115.09759426116943,
+              "max_us": 123.0463981628418,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 25165824,
+              "weight_gb_per_s_at_median": 212.96360526448652
+            },
+            "triton_packed[8x512x4]": {
+              "median_us": 155.85280060768127,
+              "p10_us": 138.7059223651886,
+              "p90_us": 185.90976238250732,
+              "min_us": 138.04160356521606,
+              "max_us": 189.44640159606934,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 19353600,
+              "weight_gb_per_s_at_median": 124.17871173658042
+            },
+            "triton_dense[16x256x4]": {
+              "median_us": 124.02880191802979,
+              "p10_us": 113.47328066825867,
+              "p90_us": 142.45247721672058,
+              "min_us": 113.33119869232178,
+              "max_us": 143.11679601669312,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 25165824,
+              "weight_gb_per_s_at_median": 202.90306453683243
+            },
+            "triton_packed[16x256x4]": {
+              "median_us": 198.17920327186584,
+              "p10_us": 176.48320078849792,
+              "p90_us": 227.20767736434937,
+              "min_us": 176.30079984664917,
+              "max_us": 227.21920013427734,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 19353600,
+              "weight_gb_per_s_at_median": 97.65706835267866
+            },
+            "triton_dense[16x256x8]": {
+              "median_us": 212.63680458068848,
+              "p10_us": 188.49728226661682,
+              "p90_us": 260.9926438331604,
+              "min_us": 187.2320055961609,
+              "max_us": 269.1200017929077,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 25165824,
+              "weight_gb_per_s_at_median": 118.3512141730404
+            },
+            "triton_packed[16x256x8]": {
+              "median_us": 238.63999843597412,
+              "p10_us": 209.95199918746948,
+              "p90_us": 271.7990446090698,
+              "min_us": 209.70239639282227,
+              "max_us": 272.6016044616699,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 19353600,
+              "weight_gb_per_s_at_median": 81.09956472863652
+            }
+          },
+          "best": {
+            "torch_fp16_dense_linear": "torch_fp16_dense_linear",
+            "triton_dense": "triton_dense[8x512x4]",
+            "triton_packed": "triton_packed[8x512x4]"
+          },
+          "stock_over_packed_best": 0.7153416309717685,
+          "triton_dense_best_over_packed_best": 0.7582128733699226,
+          "packed_best_us_per_row": 155.85280060768127,
+          "nvidia_smi_before": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1590 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 38.22 W, 56",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 10.71 W, 41"
+            ],
+            "returncode": 0
+          },
+          "nvidia_smi_after": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1395 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 72.39 W, 56",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 9.43 W, 41"
+            ],
+            "returncode": 0
+          }
+        },
+        {
+          "rows": 2,
+          "configs": [
+            [
+              8,
+              512,
+              4
+            ],
+            [
+              16,
+              256,
+              4
+            ],
+            [
+              16,
+              256,
+              8
+            ]
+          ],
+          "checks": {
+            "torch_fp16_dense_linear": {
+              "rows": 6144,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00018070192615144733,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9786784052848816,
+              "max_fp16_ulp_from_reference": 29,
+              "within_fp32_accumulation_bound": true,
+              "row0_bitwise_equal_to_batch1": false
+            },
+            "triton_dense[8x512x4]": {
+              "rows": 6144,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00018057353668290917,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9988607168197632,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9786784052848816,
+                "max_fp16_ulp": 30,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[8x512x4]": {
+              "rows": 6144,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00018057353668290917,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9988607168197632,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9786784052848816,
+                "max_fp16_ulp": 30,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[16x256x4]": {
+              "rows": 6144,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00018057345612238797,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9990234375,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9788411855697632,
+                "max_fp16_ulp": 28,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[16x256x4]": {
+              "rows": 6144,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00018057345612238797,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9990234375,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9788411855697632,
+                "max_fp16_ulp": 28,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[16x256x8]": {
+              "rows": 6144,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00018057351438274745,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9990234375,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9791666865348816,
+                "max_fp16_ulp": 28,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[16x256x8]": {
+              "rows": 6144,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00018057351438274745,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9990234375,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9791666865348816,
+                "max_fp16_ulp": 28,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            }
+          },
+          "timing": {
+            "torch_fp16_dense_linear": {
+              "median_us": 118.26879978179932,
+              "p10_us": 116.84735655784607,
+              "p90_us": 121.41824007034302,
+              "min_us": 116.73599481582642,
+              "max_us": 122.00959920883179,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 25165824,
+              "weight_gb_per_s_at_median": 212.78497834111639
+            },
+            "triton_dense[8x512x4]": {
+              "median_us": 133.59360098838806,
+              "p10_us": 120.4524838924408,
+              "p90_us": 137.5104033946991,
+              "min_us": 120.39680480957031,
+              "max_us": 137.64480352401733,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 25165824,
+              "weight_gb_per_s_at_median": 188.3759687126587
+            },
+            "triton_packed[8x512x4]": {
+              "median_us": 204.47680950164795,
+              "p10_us": 182.05055952072144,
+              "p90_us": 210.938241481781,
+              "min_us": 181.90079927444458,
+              "max_us": 211.46240234375,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 19353600,
+              "weight_gb_per_s_at_median": 94.64936413654294
+            },
+            "triton_dense[16x256x4]": {
+              "median_us": 207.1071982383728,
+              "p10_us": 181.64096236228943,
+              "p90_us": 211.561598777771,
+              "min_us": 181.12640380859375,
+              "max_us": 211.99359893798828,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 25165824,
+              "weight_gb_per_s_at_median": 121.51110253075346
+            },
+            "triton_packed[16x256x4]": {
+              "median_us": 290.5120015144348,
+              "p10_us": 256.11008167266846,
+              "p90_us": 295.88735342025757,
+              "min_us": 255.46879768371582,
+              "max_us": 296.14078998565674,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 19353600,
+              "weight_gb_per_s_at_median": 66.61893449878136
+            },
+            "triton_dense[16x256x8]": {
+              "median_us": 395.05279064178467,
+              "p10_us": 347.750403881073,
+              "p90_us": 406.8556785583496,
+              "min_us": 347.53921031951904,
+              "max_us": 407.9616069793701,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 25165824,
+              "weight_gb_per_s_at_median": 63.70243318397209
+            },
+            "triton_packed[16x256x8]": {
+              "median_us": 422.9503870010376,
+              "p10_us": 370.72895765304565,
+              "p90_us": 431.6870403289795,
+              "min_us": 370.0608015060425,
+              "max_us": 431.86559677124023,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 19353600,
+              "weight_gb_per_s_at_median": 45.75855843809057
+            }
+          },
+          "best": {
+            "torch_fp16_dense_linear": "torch_fp16_dense_linear",
+            "triton_dense": "triton_dense[8x512x4]",
+            "triton_packed": "triton_packed[8x512x4]"
+          },
+          "stock_over_packed_best": 0.5783971300708609,
+          "triton_dense_best_over_packed_best": 0.6533435322762672,
+          "packed_best_us_per_row": 102.23840475082397,
+          "nvidia_smi_before": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1575 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 38.90 W, 56",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 9.82 W, 41"
+            ],
+            "returncode": 0
+          },
+          "nvidia_smi_after": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1470 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 38.81 W, 56",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 10.12 W, 41"
+            ],
+            "returncode": 0
+          }
+        },
+        {
+          "rows": 4,
+          "configs": [
+            [
+              8,
+              256,
+              8
+            ],
+            [
+              16,
+              128,
+              8
+            ],
+            [
+              4,
+              512,
+              4
+            ]
+          ],
+          "checks": {
+            "torch_fp16_dense_linear": {
+              "rows": 12288,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.0001783799955643638,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9806315302848816,
+              "max_fp16_ulp_from_reference": 29,
+              "within_fp32_accumulation_bound": true,
+              "row0_bitwise_equal_to_batch1": false
+            },
+            "triton_dense[8x256x8]": {
+              "rows": 12288,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00017826293703486455,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.999267578125,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.98095703125,
+                "max_fp16_ulp": 28,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[8x256x8]": {
+              "rows": 12288,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00017826293703486455,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.999267578125,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.98095703125,
+                "max_fp16_ulp": 28,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[16x128x8]": {
+              "rows": 12288,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.0001782628291903812,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9993489980697632,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9808756709098816,
+                "max_fp16_ulp": 30,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[16x128x8]": {
+              "rows": 12288,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.0001782628291903812,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9993489980697632,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9808756709098816,
+                "max_fp16_ulp": 30,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[4x512x4]": {
+              "rows": 12288,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00017826287997986493,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9993489980697632,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.980712890625,
+                "max_fp16_ulp": 30,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[4x512x4]": {
+              "rows": 12288,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00017826287997986493,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9993489980697632,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.980712890625,
+                "max_fp16_ulp": 30,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            }
+          },
+          "timing": {
+            "torch_fp16_dense_linear": {
+              "median_us": 124.20160174369812,
+              "p10_us": 119.59872364997864,
+              "p90_us": 137.61664271354675,
+              "min_us": 119.59680318832397,
+              "max_us": 140.0704026222229,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 25165824,
+              "weight_gb_per_s_at_median": 202.62076854638386
+            },
+            "triton_dense[8x256x8]": {
+              "median_us": 749.0463972091675,
+              "p10_us": 672.3116874694824,
+              "p90_us": 759.2211198806763,
+              "min_us": 659.929609298706,
+              "max_us": 760.2943897247314,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 25165824,
+              "weight_gb_per_s_at_median": 33.59714978106032
+            },
+            "triton_packed[8x256x8]": {
+              "median_us": 758.8032007217407,
+              "p10_us": 677.8880071640015,
+              "p90_us": 768.2809495925903,
+              "min_us": 665.6000137329102,
+              "max_us": 768.6399936676025,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 19353600,
+              "weight_gb_per_s_at_median": 25.50542746998391
+            },
+            "triton_dense[16x128x8]": {
+              "median_us": 685.1104021072388,
+              "p10_us": 610.144624710083,
+              "p90_us": 696.211838722229,
+              "min_us": 599.2447853088379,
+              "max_us": 697.7344036102295,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 25165824,
+              "weight_gb_per_s_at_median": 36.73250898336361
+            },
+            "triton_packed[16x128x8]": {
+              "median_us": 703.1615972518921,
+              "p10_us": 654.7168159484863,
+              "p90_us": 717.2883319854736,
+              "min_us": 654.1312217712402,
+              "max_us": 719.2448139190674,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 19353600,
+              "weight_gb_per_s_at_median": 27.52368740789893
+            },
+            "triton_dense[4x512x4]": {
+              "median_us": 219.98400688171387,
+              "p10_us": 209.06240463256836,
+              "p90_us": 226.26304626464844,
+              "min_us": 208.06400775909424,
+              "max_us": 226.50880813598633,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 25165824,
+              "weight_gb_per_s_at_median": 114.39842539795062
+            },
+            "triton_packed[4x512x4]": {
+              "median_us": 248.08640480041504,
+              "p10_us": 237.37215995788574,
+              "p90_us": 254.61952447891235,
+              "min_us": 233.86240005493164,
+              "max_us": 254.77120876312256,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 19353600,
+              "weight_gb_per_s_at_median": 78.0115299569516
+            }
+          },
+          "best": {
+            "torch_fp16_dense_linear": "torch_fp16_dense_linear",
+            "triton_dense": "triton_dense[4x512x4]",
+            "triton_packed": "triton_packed[4x512x4]"
+          },
+          "stock_over_packed_best": 0.5006384845780567,
+          "triton_dense_best_over_packed_best": 0.8867233456774486,
+          "packed_best_us_per_row": 62.02160120010376,
+          "nvidia_smi_before": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1575 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 37.36 W, 56",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 10.12 W, 41"
+            ],
+            "returncode": 0
+          },
+          "nvidia_smi_after": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1485 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 67.71 W, 56",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 9.62 W, 41"
+            ],
+            "returncode": 0
+          }
+        },
+        {
+          "rows": 8,
+          "configs": [
+            [
+              4,
+              256,
+              8
+            ],
+            [
+              8,
+              128,
+              8
+            ],
+            [
+              16,
+              128,
+              8
+            ]
+          ],
+          "checks": {
+            "torch_fp16_dense_linear": {
+              "rows": 24576,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.0001775481401776126,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9791259765625,
+              "max_fp16_ulp_from_reference": 29,
+              "within_fp32_accumulation_bound": true,
+              "row0_bitwise_equal_to_batch1": false
+            },
+            "triton_dense[4x256x8]": {
+              "rows": 24576,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00017742792893678293,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9993489980697632,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9794921875,
+                "max_fp16_ulp": 28,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[4x256x8]": {
+              "rows": 24576,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00017742792893678293,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9993489980697632,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9794921875,
+                "max_fp16_ulp": 28,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[8x128x8]": {
+              "rows": 24576,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00017742788124200425,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9994710683822632,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9792073965072632,
+                "max_fp16_ulp": 30,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[8x128x8]": {
+              "rows": 24576,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00017742788124200425,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9994710683822632,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9792073965072632,
+                "max_fp16_ulp": 30,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[16x128x8]": {
+              "rows": 24576,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00017742788124200425,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9994710683822632,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9792073965072632,
+                "max_fp16_ulp": 30,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[16x128x8]": {
+              "rows": 24576,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.002245247538667172,
+              "mean_abs_err": 0.00017742788124200425,
+              "max_err_over_bound": 0.11775536637028,
+              "max_rel_err_to_abs_sum": 3.403825978733404e-05,
+              "equal_to_fp16_of_reference": 0.9994710683822632,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9792073965072632,
+                "max_fp16_ulp": 30,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            }
+          },
+          "timing": {
+            "torch_fp16_dense_linear": {
+              "median_us": 127.09119915962219,
+              "p10_us": 123.76896023750305,
+              "p90_us": 138.61055850982666,
+              "min_us": 123.64799976348877,
+              "max_us": 138.8543963432312,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 25165824,
+              "weight_gb_per_s_at_median": 198.01389998997954
+            },
+            "triton_dense[4x256x8]": {
+              "median_us": 1423.417568206787,
+              "p10_us": 1396.5868949890137,
+              "p90_us": 1438.7750053405762,
+              "min_us": 1392.2304153442383,
+              "max_us": 1438.8863563537598,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 25165824,
+              "weight_gb_per_s_at_median": 17.679860472499122
+            },
+            "triton_packed[4x256x8]": {
+              "median_us": 1434.3424320220947,
+              "p10_us": 1405.4982089996338,
+              "p90_us": 1456.3360214233398,
+              "min_us": 1397.8431701660156,
+              "max_us": 1458.7072372436523,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 19353600,
+              "weight_gb_per_s_at_median": 13.49301224583857
+            },
+            "triton_dense[8x128x8]": {
+              "median_us": 1307.3760032653809,
+              "p10_us": 1290.1977443695068,
+              "p90_us": 1316.68288230896,
+              "min_us": 1289.0111923217773,
+              "max_us": 1319.3920135498047,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 25165824,
+              "weight_gb_per_s_at_median": 19.249109618919366
+            },
+            "triton_packed[8x128x8]": {
+              "median_us": 1325.5263805389404,
+              "p10_us": 1310.1005268096924,
+              "p90_us": 1343.6089515686035,
+              "min_us": 1308.672046661377,
+              "max_us": 1344.6975708007812,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 19353600,
+              "weight_gb_per_s_at_median": 14.60069017421675
+            },
+            "triton_dense[16x128x8]": {
+              "median_us": 1270.3903675079346,
+              "p10_us": 1256.2214660644531,
+              "p90_us": 1289.1737651824951,
+              "min_us": 1255.833625793457,
+              "max_us": 1289.465618133545,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 25165824,
+              "weight_gb_per_s_at_median": 19.8095204778407
+            },
+            "triton_packed[16x128x8]": {
+              "median_us": 1293.0560111999512,
+              "p10_us": 1273.1929397583008,
+              "p90_us": 1307.123155593872,
+              "min_us": 1272.2175598144531,
+              "max_us": 1309.0815544128418,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 19353600,
+              "weight_gb_per_s_at_median": 14.967333071705017
+            }
+          },
+          "best": {
+            "torch_fp16_dense_linear": "torch_fp16_dense_linear",
+            "triton_dense": "triton_dense[16x128x8]",
+            "triton_packed": "triton_packed[16x128x8]"
+          },
+          "stock_over_packed_best": 0.09828746632690878,
+          "triton_dense_best_over_packed_best": 0.9824712591753988,
+          "packed_best_us_per_row": 161.6320013999939,
+          "nvidia_smi_before": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1575 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 35.99 W, 56",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 10.81 W, 41"
+            ],
+            "returncode": 0
+          },
+          "nvidia_smi_after": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1500 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 69.26 W, 57",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 9.53 W, 41"
+            ],
+            "returncode": 0
+          }
+        },
+        {
+          "rows": 16,
+          "configs": [
+            [
+              4,
+              128,
+              4
+            ],
+            [
+              8,
+              128,
+              8
+            ],
+            [
+              4,
+              256,
+              8
+            ]
+          ],
+          "checks": {
+            "torch_fp16_dense_linear": {
+              "rows": 49152,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0036926574994140537,
+              "mean_abs_err": 0.00017852255806500048,
+              "max_err_over_bound": 0.12289721994502745,
+              "max_rel_err_to_abs_sum": 3.53150275740113e-05,
+              "equal_to_fp16_of_reference": 0.9790242910385132,
+              "max_fp16_ulp_from_reference": 37,
+              "within_fp32_accumulation_bound": true,
+              "row0_bitwise_equal_to_batch1": false
+            },
+            "triton_dense[4x128x4]": {
+              "rows": 49152,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0036926574994140537,
+              "mean_abs_err": 0.00017839700470363668,
+              "max_err_over_bound": 0.12289721994502745,
+              "max_rel_err_to_abs_sum": 3.53150275740113e-05,
+              "equal_to_fp16_of_reference": 0.9993896484375,
+              "max_fp16_ulp_from_reference": 4,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9790446162223816,
+                "max_fp16_ulp": 33,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[4x128x4]": {
+              "rows": 49152,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0036926574994140537,
+              "mean_abs_err": 0.00017839700470363668,
+              "max_err_over_bound": 0.12289721994502745,
+              "max_rel_err_to_abs_sum": 3.53150275740113e-05,
+              "equal_to_fp16_of_reference": 0.9993896484375,
+              "max_fp16_ulp_from_reference": 4,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9790446162223816,
+                "max_fp16_ulp": 33,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[8x128x8]": {
+              "rows": 49152,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0036926574994140537,
+              "mean_abs_err": 0.00017839700470363668,
+              "max_err_over_bound": 0.12289721994502745,
+              "max_rel_err_to_abs_sum": 3.53150275740113e-05,
+              "equal_to_fp16_of_reference": 0.9993896484375,
+              "max_fp16_ulp_from_reference": 4,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9790446162223816,
+                "max_fp16_ulp": 33,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[8x128x8]": {
+              "rows": 49152,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0036926574994140537,
+              "mean_abs_err": 0.00017839700470363668,
+              "max_err_over_bound": 0.12289721994502745,
+              "max_rel_err_to_abs_sum": 3.53150275740113e-05,
+              "equal_to_fp16_of_reference": 0.9993896484375,
+              "max_fp16_ulp_from_reference": 4,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9790446162223816,
+                "max_fp16_ulp": 33,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[4x256x8]": {
+              "rows": 49152,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0036926574994140537,
+              "mean_abs_err": 0.00017839703050189144,
+              "max_err_over_bound": 0.12289721994502745,
+              "max_rel_err_to_abs_sum": 3.53150275740113e-05,
+              "equal_to_fp16_of_reference": 0.9992879629135132,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9791463613510132,
+                "max_fp16_ulp": 35,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[4x256x8]": {
+              "rows": 49152,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0036926574994140537,
+              "mean_abs_err": 0.00017839703050189144,
+              "max_err_over_bound": 0.12289721994502745,
+              "max_rel_err_to_abs_sum": 3.53150275740113e-05,
+              "equal_to_fp16_of_reference": 0.9992879629135132,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.9791463613510132,
+                "max_fp16_ulp": 35,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            }
+          },
+          "timing": {
+            "torch_fp16_dense_linear": {
+              "median_us": 140.18880128860474,
+              "p10_us": 135.1801598072052,
+              "p90_us": 152.88320064544678,
+              "min_us": 133.96480083465576,
+              "max_us": 154.93760108947754,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 25165824,
+              "weight_gb_per_s_at_median": 179.5137968844706
+            },
+            "triton_dense[4x128x4]": {
+              "median_us": 2501.6736030578613,
+              "p10_us": 2466.8839073181152,
+              "p90_us": 2539.1763305664062,
+              "min_us": 2463.750457763672,
+              "max_us": 2548.6207962036133,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 25165824,
+              "weight_gb_per_s_at_median": 10.059595292223236
+            },
+            "triton_packed[4x128x4]": {
+              "median_us": 2517.2160148620605,
+              "p10_us": 2469.555835723877,
+              "p90_us": 2550.844097137451,
+              "min_us": 2464.4927978515625,
+              "max_us": 2552.5375366210938,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 19353600,
+              "weight_gb_per_s_at_median": 7.688493909832585
+            },
+            "triton_dense[8x128x8]": {
+              "median_us": 2530.8127403259277,
+              "p10_us": 2505.502109527588,
+              "p90_us": 2559.9846267700195,
+              "min_us": 2502.777671813965,
+              "max_us": 2561.689567565918,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 25165824,
+              "weight_gb_per_s_at_median": 9.943771658411617
+            },
+            "triton_packed[8x128x8]": {
+              "median_us": 2579.539203643799,
+              "p10_us": 2531.000328063965,
+              "p90_us": 2585.0285148620605,
+              "min_us": 2530.508804321289,
+              "max_us": 2585.2224349975586,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 19353600,
+              "weight_gb_per_s_at_median": 7.502735361672946
+            },
+            "triton_dense[4x256x8]": {
+              "median_us": 2742.067241668701,
+              "p10_us": 2690.963764190674,
+              "p90_us": 2758.056926727295,
+              "min_us": 2683.2895278930664,
+              "max_us": 2758.5023880004883,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 25165824,
+              "weight_gb_per_s_at_median": 9.177683033288853
+            },
+            "triton_packed[4x256x8]": {
+              "median_us": 2753.3663749694824,
+              "p10_us": 2720.19718170166,
+              "p90_us": 2759.4533729553223,
+              "min_us": 2717.286491394043,
+              "max_us": 2759.6031188964844,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 19353600,
+              "weight_gb_per_s_at_median": 7.029068189377635
+            }
+          },
+          "best": {
+            "torch_fp16_dense_linear": "torch_fp16_dense_linear",
+            "triton_dense": "triton_dense[4x128x4]",
+            "triton_packed": "triton_packed[4x128x4]"
+          },
+          "stock_over_packed_best": 0.05569200277644303,
+          "triton_dense_best_over_packed_best": 0.9938255550129849,
+          "packed_best_us_per_row": 157.32600092887878,
+          "nvidia_smi_before": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1575 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 63.30 W, 57",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 9.72 W, 41"
+            ],
+            "returncode": 0
+          },
+          "nvidia_smi_after": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1515 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 66.63 W, 58",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 9.43 W, 41"
+            ],
+            "returncode": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "down_proj",
+      "shape": [
+        4096,
+        6144
+      ],
+      "slices": [
+        {
+          "tensor": "model.layers.18.mlp.down_proj.weight",
+          "dim": 1,
+          "start": 0,
+          "stop": 6144
+        }
+      ],
+      "cpu_encode_s": 0.37927687900003093,
+      "format": {
+        "blocks": 196608,
+        "overflow_blocks": 2885,
+        "tail_words": 0
+      },
+      "bytes": {
+        "fp16_dense": 50331648,
+        "packed_actual": 38719808,
+        "packed_to_fp16": 0.769293467203776
+      },
+      "exactness": {
+        "triton_decode": [
+          {
+            "block_n": 4,
+            "block_k": 128,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          },
+          {
+            "block_n": 4,
+            "block_k": 256,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          },
+          {
+            "block_n": 4,
+            "block_k": 512,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          },
+          {
+            "block_n": 8,
+            "block_k": 128,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          },
+          {
+            "block_n": 8,
+            "block_k": 256,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          },
+          {
+            "block_n": 8,
+            "block_k": 512,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          },
+          {
+            "block_n": 16,
+            "block_k": 128,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          },
+          {
+            "block_n": 16,
+            "block_k": 256,
+            "words_exact": true,
+            "fp16_equal_to_torch_cpu": true
+          }
+        ],
+        "words_checked": 25165824,
+        "torch_cuda_conversion_equal_to_cpu": true
+      },
+      "batches": [
+        {
+          "rows": 1,
+          "configs": [
+            [
+              8,
+              512,
+              4
+            ],
+            [
+              16,
+              256,
+              4
+            ],
+            [
+              16,
+              256,
+              8
+            ]
+          ],
+          "checks": {
+            "torch_fp16_dense_linear": {
+              "rows": 4096,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001952973943843972,
+              "mean_abs_err": 0.00029503710718474865,
+              "max_err_over_bound": 0.06238188380305467,
+              "max_rel_err_to_abs_sum": 2.4872197319365286e-05,
+              "equal_to_fp16_of_reference": 0.9970703125,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_dense[8x512x4]": {
+              "rows": 4096,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001952973943843972,
+              "mean_abs_err": 0.00029503638325894047,
+              "max_err_over_bound": 0.06238188380305467,
+              "max_rel_err_to_abs_sum": 2.4872197319365286e-05,
+              "equal_to_fp16_of_reference": 0.99853515625,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.001953125,
+                "bitwise_equal_fraction": 0.998046875,
+                "max_fp16_ulp": 1,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[8x512x4]": {
+              "rows": 4096,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001952973943843972,
+              "mean_abs_err": 0.00029503638325894047,
+              "max_err_over_bound": 0.06238188380305467,
+              "max_rel_err_to_abs_sum": 2.4872197319365286e-05,
+              "equal_to_fp16_of_reference": 0.99853515625,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.001953125,
+                "bitwise_equal_fraction": 0.998046875,
+                "max_fp16_ulp": 1,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[16x256x4]": {
+              "rows": 4096,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001952973943843972,
+              "mean_abs_err": 0.0002950362065180963,
+              "max_err_over_bound": 0.06238188380305467,
+              "max_rel_err_to_abs_sum": 2.4872197319365286e-05,
+              "equal_to_fp16_of_reference": 0.998779296875,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.001953125,
+                "bitwise_equal_fraction": 0.9970703125,
+                "max_fp16_ulp": 2,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[16x256x4]": {
+              "rows": 4096,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001952973943843972,
+              "mean_abs_err": 0.0002950362065180963,
+              "max_err_over_bound": 0.06238188380305467,
+              "max_rel_err_to_abs_sum": 2.4872197319365286e-05,
+              "equal_to_fp16_of_reference": 0.998779296875,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.001953125,
+                "bitwise_equal_fraction": 0.9970703125,
+                "max_fp16_ulp": 2,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[16x256x8]": {
+              "rows": 4096,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001953276056156028,
+              "mean_abs_err": 0.00029503649915598243,
+              "max_err_over_bound": 0.06238188380305467,
+              "max_rel_err_to_abs_sum": 2.4872197319365286e-05,
+              "equal_to_fp16_of_reference": 0.998291015625,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.99658203125,
+                "max_fp16_ulp": 1,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[16x256x8]": {
+              "rows": 4096,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001953276056156028,
+              "mean_abs_err": 0.00029503649915598243,
+              "max_err_over_bound": 0.06238188380305467,
+              "max_rel_err_to_abs_sum": 2.4872197319365286e-05,
+              "equal_to_fp16_of_reference": 0.998291015625,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.99658203125,
+                "max_fp16_ulp": 1,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            }
+          },
+          "timing": {
+            "torch_fp16_dense_linear": {
+              "median_us": 209.9552035331726,
+              "p10_us": 206.61184310913086,
+              "p90_us": 231.95135831832886,
+              "min_us": 206.3488006591797,
+              "max_us": 233.26079845428467,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 50331648,
+              "weight_gb_per_s_at_median": 239.7256517247865
+            },
+            "triton_dense[8x512x4]": {
+              "median_us": 218.48959922790527,
+              "p10_us": 208.2047963142395,
+              "p90_us": 223.8214349746704,
+              "min_us": 207.206392288208,
+              "max_us": 224.21119213104248,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 50331648,
+              "weight_gb_per_s_at_median": 230.361757163092
+            },
+            "triton_packed[8x512x4]": {
+              "median_us": 330.27520179748535,
+              "p10_us": 257.14751720428467,
+              "p90_us": 356.12223625183105,
+              "min_us": 255.59039115905762,
+              "max_us": 357.8943967819214,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 38719808,
+              "weight_gb_per_s_at_median": 117.23498400507164
+            },
+            "triton_dense[16x256x4]": {
+              "median_us": 274.9376058578491,
+              "p10_us": 218.2150435447693,
+              "p90_us": 288.97279024124146,
+              "min_us": 217.08800792694092,
+              "max_us": 289.1455888748169,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 50331648,
+              "weight_gb_per_s_at_median": 183.06570991973703
+            },
+            "triton_packed[16x256x4]": {
+              "median_us": 441.5776014328003,
+              "p10_us": 358.6758327484131,
+              "p90_us": 474.97023582458496,
+              "min_us": 347.6991891860962,
+              "max_us": 475.9552001953125,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 38719808,
+              "weight_gb_per_s_at_median": 87.68517215176826
+            },
+            "triton_dense[16x256x8]": {
+              "median_us": 483.0080032348633,
+              "p10_us": 392.72639751434326,
+              "p90_us": 521.6601657867432,
+              "min_us": 375.2255916595459,
+              "max_us": 522.105598449707,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 50331648,
+              "weight_gb_per_s_at_median": 104.20458390526123
+            },
+            "triton_packed[16x256x8]": {
+              "median_us": 529.5711994171143,
+              "p10_us": 429.71648693084717,
+              "p90_us": 567.9660844802856,
+              "min_us": 410.7776165008545,
+              "max_us": 568.2176113128662,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 38719808,
+              "weight_gb_per_s_at_median": 73.11539608388432
+            }
+          },
+          "best": {
+            "torch_fp16_dense_linear": "torch_fp16_dense_linear",
+            "triton_dense": "triton_dense[8x512x4]",
+            "triton_packed": "triton_packed[8x512x4]"
+          },
+          "stock_over_packed_best": 0.6356977526333046,
+          "triton_dense_best_over_packed_best": 0.6615380084208575,
+          "packed_best_us_per_row": 330.27520179748535,
+          "nvidia_smi_before": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1590 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 59.05 W, 57",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 9.43 W, 41"
+            ],
+            "returncode": 0
+          },
+          "nvidia_smi_after": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1410 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 65.21 W, 57",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 9.62 W, 41"
+            ],
+            "returncode": 0
+          }
+        },
+        {
+          "rows": 2,
+          "configs": [
+            [
+              8,
+              512,
+              4
+            ],
+            [
+              16,
+              256,
+              4
+            ],
+            [
+              16,
+              256,
+              8
+            ]
+          ],
+          "checks": {
+            "torch_fp16_dense_linear": {
+              "rows": 8192,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0034199604669993278,
+              "mean_abs_err": 0.00029870120205367084,
+              "max_err_over_bound": 0.09582259608256173,
+              "max_rel_err_to_abs_sum": 3.836178712605679e-05,
+              "equal_to_fp16_of_reference": 0.7305908203125,
+              "max_fp16_ulp_from_reference": 2853,
+              "within_fp32_accumulation_bound": true,
+              "row0_bitwise_equal_to_batch1": false
+            },
+            "triton_dense[8x512x4]": {
+              "rows": 8192,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001952973943843972,
+              "mean_abs_err": 0.00023330707445980842,
+              "max_err_over_bound": 0.06238188380305467,
+              "max_rel_err_to_abs_sum": 2.4872197319365286e-05,
+              "equal_to_fp16_of_reference": 0.9990234375,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.73046875,
+                "max_fp16_ulp": 2853,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[8x512x4]": {
+              "rows": 8192,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001952973943843972,
+              "mean_abs_err": 0.00023330707445980842,
+              "max_err_over_bound": 0.06238188380305467,
+              "max_rel_err_to_abs_sum": 2.4872197319365286e-05,
+              "equal_to_fp16_of_reference": 0.9990234375,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.73046875,
+                "max_fp16_ulp": 2853,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[16x256x4]": {
+              "rows": 8192,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001952973943843972,
+              "mean_abs_err": 0.0002333070297944259,
+              "max_err_over_bound": 0.06238188380305467,
+              "max_rel_err_to_abs_sum": 2.4872197319365286e-05,
+              "equal_to_fp16_of_reference": 0.9989013671875,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.73046875,
+                "max_fp16_ulp": 2852,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[16x256x4]": {
+              "rows": 8192,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001952973943843972,
+              "mean_abs_err": 0.0002333070297944259,
+              "max_err_over_bound": 0.06238188380305467,
+              "max_rel_err_to_abs_sum": 2.4872197319365286e-05,
+              "equal_to_fp16_of_reference": 0.9989013671875,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.73046875,
+                "max_fp16_ulp": 2852,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[16x256x8]": {
+              "rows": 8192,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001953276056156028,
+              "mean_abs_err": 0.00023330712416781002,
+              "max_err_over_bound": 0.06238188380305467,
+              "max_rel_err_to_abs_sum": 2.4872197319365286e-05,
+              "equal_to_fp16_of_reference": 0.9989013671875,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.7303466796875,
+                "max_fp16_ulp": 2855,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[16x256x8]": {
+              "rows": 8192,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001953276056156028,
+              "mean_abs_err": 0.00023330712416781002,
+              "max_err_over_bound": 0.06238188380305467,
+              "max_rel_err_to_abs_sum": 2.4872197319365286e-05,
+              "equal_to_fp16_of_reference": 0.9989013671875,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.7303466796875,
+                "max_fp16_ulp": 2855,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            }
+          },
+          "timing": {
+            "torch_fp16_dense_linear": {
+              "median_us": 245.47840356826782,
+              "p10_us": 237.97760009765625,
+              "p90_us": 255.3503942489624,
+              "min_us": 237.97760009765625,
+              "max_us": 255.59039115905762,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 50331648,
+              "weight_gb_per_s_at_median": 205.03493288362824
+            },
+            "triton_dense[8x512x4]": {
+              "median_us": 255.20000457763672,
+              "p10_us": 219.85215187072754,
+              "p90_us": 277.15904235839844,
+              "min_us": 216.46718978881836,
+              "max_us": 278.25920581817627,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 50331648,
+              "weight_gb_per_s_at_median": 197.22432248110778
+            },
+            "triton_packed[8x512x4]": {
+              "median_us": 399.89439249038696,
+              "p10_us": 335.97503423690796,
+              "p90_us": 429.9699354171753,
+              "min_us": 333.35039615631104,
+              "max_us": 432.7616214752197,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 38719808,
+              "weight_gb_per_s_at_median": 96.8250836398782
+            },
+            "triton_dense[16x256x4]": {
+              "median_us": 427.56800651550293,
+              "p10_us": 356.5119981765747,
+              "p90_us": 461.81118965148926,
+              "min_us": 353.0751943588257,
+              "max_us": 461.8879795074463,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 50331648,
+              "weight_gb_per_s_at_median": 117.71612289278025
+            },
+            "triton_packed[16x256x4]": {
+              "median_us": 595.2255964279175,
+              "p10_us": 525.6959867477417,
+              "p90_us": 640.0191974639893,
+              "min_us": 507.24477767944336,
+              "max_us": 642.2463893890381,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 38719808,
+              "weight_gb_per_s_at_median": 65.05064337348102
+            },
+            "triton_dense[16x256x8]": {
+              "median_us": 840.0896072387695,
+              "p10_us": 734.8544120788574,
+              "p90_us": 905.4617786407471,
+              "min_us": 706.2848091125488,
+              "max_us": 911.8592262268066,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 50331648,
+              "weight_gb_per_s_at_median": 59.91223741647215
+            },
+            "triton_packed[16x256x8]": {
+              "median_us": 891.5872097015381,
+              "p10_us": 780.4230403900146,
+              "p90_us": 959.3318462371826,
+              "min_us": 752.3776054382324,
+              "max_us": 964.0704154968262,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 38719808,
+              "weight_gb_per_s_at_median": 43.42795362997815
+            }
+          },
+          "best": {
+            "torch_fp16_dense_linear": "torch_fp16_dense_linear",
+            "triton_dense": "triton_dense[8x512x4]",
+            "triton_packed": "triton_packed[8x512x4]"
+          },
+          "stock_over_packed_best": 0.6138580789781114,
+          "triton_dense_best_over_packed_best": 0.638168499909064,
+          "packed_best_us_per_row": 199.94719624519348,
+          "nvidia_smi_before": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1575 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 34.73 W, 57",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 11.99 W, 41"
+            ],
+            "returncode": 0
+          },
+          "nvidia_smi_after": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1455 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 68.64 W, 57",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 9.62 W, 41"
+            ],
+            "returncode": 0
+          }
+        },
+        {
+          "rows": 4,
+          "configs": [
+            [
+              8,
+              256,
+              8
+            ],
+            [
+              16,
+              128,
+              8
+            ],
+            [
+              4,
+              512,
+              4
+            ]
+          ],
+          "checks": {
+            "torch_fp16_dense_linear": {
+              "rows": 16384,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0034199604669993278,
+              "mean_abs_err": 0.00029325362370942985,
+              "max_err_over_bound": 0.09582259608256173,
+              "max_rel_err_to_abs_sum": 3.836178712605679e-05,
+              "equal_to_fp16_of_reference": 0.73321533203125,
+              "max_fp16_ulp_from_reference": 2853,
+              "within_fp32_accumulation_bound": true,
+              "row0_bitwise_equal_to_batch1": false
+            },
+            "triton_dense[8x256x8]": {
+              "rows": 16384,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001953276056156028,
+              "mean_abs_err": 0.0002301339535009158,
+              "max_err_over_bound": 0.06238188380305467,
+              "max_rel_err_to_abs_sum": 2.4872197319365286e-05,
+              "equal_to_fp16_of_reference": 0.9986572265625,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.733154296875,
+                "max_fp16_ulp": 2855,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[8x256x8]": {
+              "rows": 16384,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001953276056156028,
+              "mean_abs_err": 0.0002301339535009158,
+              "max_err_over_bound": 0.06238188380305467,
+              "max_rel_err_to_abs_sum": 2.4872197319365286e-05,
+              "equal_to_fp16_of_reference": 0.9986572265625,
+              "max_fp16_ulp_from_reference": 2,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.733154296875,
+                "max_fp16_ulp": 2855,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[16x128x8]": {
+              "rows": 16384,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001952973943843972,
+              "mean_abs_err": 0.00023013401887851496,
+              "max_err_over_bound": 0.06238188380305467,
+              "max_rel_err_to_abs_sum": 2.4872197319365286e-05,
+              "equal_to_fp16_of_reference": 0.99853515625,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.73309326171875,
+                "max_fp16_ulp": 2854,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[16x128x8]": {
+              "rows": 16384,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001952973943843972,
+              "mean_abs_err": 0.00023013401887851496,
+              "max_err_over_bound": 0.06238188380305467,
+              "max_rel_err_to_abs_sum": 2.4872197319365286e-05,
+              "equal_to_fp16_of_reference": 0.99853515625,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.73309326171875,
+                "max_fp16_ulp": 2854,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[4x512x4]": {
+              "rows": 16384,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001952973943843972,
+              "mean_abs_err": 0.00023013386376215077,
+              "max_err_over_bound": 0.06238188380305467,
+              "max_rel_err_to_abs_sum": 2.4872197319365286e-05,
+              "equal_to_fp16_of_reference": 0.99908447265625,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.73321533203125,
+                "max_fp16_ulp": 2853,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[4x512x4]": {
+              "rows": 16384,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001952973943843972,
+              "mean_abs_err": 0.00023013386376215077,
+              "max_err_over_bound": 0.06238188380305467,
+              "max_rel_err_to_abs_sum": 2.4872197319365286e-05,
+              "equal_to_fp16_of_reference": 0.99908447265625,
+              "max_fp16_ulp_from_reference": 1,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.73321533203125,
+                "max_fp16_ulp": 2853,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            }
+          },
+          "timing": {
+            "torch_fp16_dense_linear": {
+              "median_us": 236.7616057395935,
+              "p10_us": 233.29087257385254,
+              "p90_us": 251.5545654296875,
+              "min_us": 232.7359914779663,
+              "max_us": 251.90401077270508,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 50331648,
+              "weight_gb_per_s_at_median": 212.58365706202454
+            },
+            "triton_dense[8x256x8]": {
+              "median_us": 1468.4895992279053,
+              "p10_us": 1384.4217777252197,
+              "p90_us": 1516.385908126831,
+              "min_us": 1353.3120155334473,
+              "max_us": 1526.0607719421387,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 50331648,
+              "weight_gb_per_s_at_median": 34.274432741275874
+            },
+            "triton_packed[8x256x8]": {
+              "median_us": 1496.6847896575928,
+              "p10_us": 1482.7372932434082,
+              "p90_us": 1537.5360202789307,
+              "min_us": 1481.9328308105469,
+              "max_us": 1550.7648468017578,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 38719808,
+              "weight_gb_per_s_at_median": 25.87038250643157
+            },
+            "triton_dense[16x128x8]": {
+              "median_us": 1438.2783889770508,
+              "p10_us": 1422.7737712860107,
+              "p90_us": 1467.530221939087,
+              "min_us": 1421.9712257385254,
+              "max_us": 1477.5103569030762,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 50331648,
+              "weight_gb_per_s_at_median": 34.99437131624946
+            },
+            "triton_packed[16x128x8]": {
+              "median_us": 1470.2335834503174,
+              "p10_us": 1451.4585494995117,
+              "p90_us": 1501.3177585601807,
+              "min_us": 1451.2127876281738,
+              "max_us": 1505.9391975402832,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 38719808,
+              "weight_gb_per_s_at_median": 26.335820672204385
+            },
+            "triton_dense[4x512x4]": {
+              "median_us": 427.04641819000244,
+              "p10_us": 421.54112815856934,
+              "p90_us": 438.92929553985596,
+              "min_us": 421.35682106018066,
+              "max_us": 441.13922119140625,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 50331648,
+              "weight_gb_per_s_at_median": 117.85989966459883
+            },
+            "triton_packed[4x512x4]": {
+              "median_us": 478.78401279449463,
+              "p10_us": 474.3193578720093,
+              "p90_us": 491.6960096359253,
+              "min_us": 474.1312026977539,
+              "max_us": 494.70081329345703,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 38719808,
+              "weight_gb_per_s_at_median": 80.87113806078453
+            }
+          },
+          "best": {
+            "torch_fp16_dense_linear": "torch_fp16_dense_linear",
+            "triton_dense": "triton_dense[4x512x4]",
+            "triton_packed": "triton_packed[4x512x4]"
+          },
+          "stock_over_packed_best": 0.4945060808478105,
+          "triton_dense_best_over_packed_best": 0.8919395944268942,
+          "packed_best_us_per_row": 119.69600319862366,
+          "nvidia_smi_before": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1575 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 54.43 W, 57",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 10.41 W, 41"
+            ],
+            "returncode": 0
+          },
+          "nvidia_smi_after": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1470 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 70.24 W, 58",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 9.53 W, 41"
+            ],
+            "returncode": 0
+          }
+        },
+        {
+          "rows": 8,
+          "configs": [
+            [
+              4,
+              256,
+              8
+            ],
+            [
+              8,
+              128,
+              8
+            ],
+            [
+              16,
+              128,
+              8
+            ]
+          ],
+          "checks": {
+            "torch_fp16_dense_linear": {
+              "rows": 32768,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0034199604669993278,
+              "mean_abs_err": 0.00029137406840050873,
+              "max_err_over_bound": 0.09582259608256173,
+              "max_rel_err_to_abs_sum": 3.836178712605679e-05,
+              "equal_to_fp16_of_reference": 0.733673095703125,
+              "max_fp16_ulp_from_reference": 2853,
+              "within_fp32_accumulation_bound": true,
+              "row0_bitwise_equal_to_batch1": false
+            },
+            "triton_dense[4x256x8]": {
+              "rows": 32768,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001953276056156028,
+              "mean_abs_err": 0.00022908579623132682,
+              "max_err_over_bound": 0.07362394267170282,
+              "max_rel_err_to_abs_sum": 2.9740419374348037e-05,
+              "equal_to_fp16_of_reference": 0.998870849609375,
+              "max_fp16_ulp_from_reference": 4,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.733642578125,
+                "max_fp16_ulp": 2855,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[4x256x8]": {
+              "rows": 32768,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001953276056156028,
+              "mean_abs_err": 0.00022908579623132682,
+              "max_err_over_bound": 0.07362394267170282,
+              "max_rel_err_to_abs_sum": 2.9740419374348037e-05,
+              "equal_to_fp16_of_reference": 0.998870849609375,
+              "max_fp16_ulp_from_reference": 4,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.733642578125,
+                "max_fp16_ulp": 2855,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[8x128x8]": {
+              "rows": 32768,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001952973943843972,
+              "mean_abs_err": 0.0002290858669873702,
+              "max_err_over_bound": 0.07362394267170282,
+              "max_rel_err_to_abs_sum": 2.9740419374348037e-05,
+              "equal_to_fp16_of_reference": 0.998779296875,
+              "max_fp16_ulp_from_reference": 4,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.73358154296875,
+                "max_fp16_ulp": 2854,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[8x128x8]": {
+              "rows": 32768,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001952973943843972,
+              "mean_abs_err": 0.0002290858669873702,
+              "max_err_over_bound": 0.07362394267170282,
+              "max_rel_err_to_abs_sum": 2.9740419374348037e-05,
+              "equal_to_fp16_of_reference": 0.998779296875,
+              "max_fp16_ulp_from_reference": 4,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.73358154296875,
+                "max_fp16_ulp": 2854,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[16x128x8]": {
+              "rows": 32768,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001952973943843972,
+              "mean_abs_err": 0.0002290858669873702,
+              "max_err_over_bound": 0.07362394267170282,
+              "max_rel_err_to_abs_sum": 2.9740419374348037e-05,
+              "equal_to_fp16_of_reference": 0.998779296875,
+              "max_fp16_ulp_from_reference": 4,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.73358154296875,
+                "max_fp16_ulp": 2854,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[16x128x8]": {
+              "rows": 32768,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.001952973943843972,
+              "mean_abs_err": 0.0002290858669873702,
+              "max_err_over_bound": 0.07362394267170282,
+              "max_rel_err_to_abs_sum": 2.9740419374348037e-05,
+              "equal_to_fp16_of_reference": 0.998779296875,
+              "max_fp16_ulp_from_reference": 4,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.00390625,
+                "bitwise_equal_fraction": 0.73358154296875,
+                "max_fp16_ulp": 2854,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            }
+          },
+          "timing": {
+            "torch_fp16_dense_linear": {
+              "median_us": 255.90399503707886,
+              "p10_us": 244.68032121658325,
+              "p90_us": 268.1651186943054,
+              "min_us": 244.1215991973877,
+              "max_us": 269.51680183410645,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 50331648,
+              "weight_gb_per_s_at_median": 196.68175947275566
+            },
+            "triton_dense[4x256x8]": {
+              "median_us": 2789.5872116088867,
+              "p10_us": 2752.0883560180664,
+              "p90_us": 2838.2061195373535,
+              "min_us": 2749.65763092041,
+              "max_us": 2846.3104248046875,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 50331648,
+              "weight_gb_per_s_at_median": 18.042686670825166
+            },
+            "triton_packed[4x256x8]": {
+              "median_us": 2824.675178527832,
+              "p10_us": 2798.3712005615234,
+              "p90_us": 2860.1331520080566,
+              "min_us": 2798.1887817382812,
+              "max_us": 2862.32967376709,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 38719808,
+              "weight_gb_per_s_at_median": 13.707702851759416
+            },
+            "triton_dense[8x128x8]": {
+              "median_us": 2578.000068664551,
+              "p10_us": 2541.647357940674,
+              "p90_us": 2589.2864418029785,
+              "min_us": 2535.161590576172,
+              "max_us": 2589.5360946655273,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 50331648,
+              "weight_gb_per_s_at_median": 19.523524693338228
+            },
+            "triton_packed[8x128x8]": {
+              "median_us": 2608.419132232666,
+              "p10_us": 2595.6051635742188,
+              "p90_us": 2639.631996154785,
+              "min_us": 2595.065689086914,
+              "max_us": 2642.3295974731445,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 38719808,
+              "weight_gb_per_s_at_median": 14.844166538089274
+            },
+            "triton_dense[16x128x8]": {
+              "median_us": 2676.4415740966797,
+              "p10_us": 2651.3875579833984,
+              "p90_us": 2689.8220252990723,
+              "min_us": 2650.924873352051,
+              "max_us": 2690.51513671875,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 50331648,
+              "weight_gb_per_s_at_median": 18.805434980207757
+            },
+            "triton_packed[16x128x8]": {
+              "median_us": 2700.31681060791,
+              "p10_us": 2655.580234527588,
+              "p90_us": 2734.0985679626465,
+              "min_us": 2647.577667236328,
+              "max_us": 2742.0608520507812,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 38719808,
+              "weight_gb_per_s_at_median": 14.338987132136982
+            }
+          },
+          "best": {
+            "torch_fp16_dense_linear": "torch_fp16_dense_linear",
+            "triton_dense": "triton_dense[8x128x8]",
+            "triton_packed": "triton_packed[8x128x8]"
+          },
+          "stock_over_packed_best": 0.09810693069792002,
+          "triton_dense_best_over_packed_best": 0.9883381228146114,
+          "packed_best_us_per_row": 326.05239152908325,
+          "nvidia_smi_before": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1575 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 69.03 W, 57",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 10.61 W, 41"
+            ],
+            "returncode": 0
+          },
+          "nvidia_smi_after": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1530 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 69.17 W, 58",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 11.40 W, 41"
+            ],
+            "returncode": 0
+          }
+        },
+        {
+          "rows": 16,
+          "configs": [
+            [
+              4,
+              128,
+              4
+            ],
+            [
+              8,
+              128,
+              8
+            ],
+            [
+              4,
+              256,
+              8
+            ]
+          ],
+          "checks": {
+            "torch_fp16_dense_linear": {
+              "rows": 65536,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.004728793584945379,
+              "mean_abs_err": 0.00029108737702767675,
+              "max_err_over_bound": 0.10773312120191708,
+              "max_rel_err_to_abs_sum": 4.404051313574093e-05,
+              "equal_to_fp16_of_reference": 0.732452392578125,
+              "max_fp16_ulp_from_reference": 2853,
+              "within_fp32_accumulation_bound": true,
+              "row0_bitwise_equal_to_batch1": false
+            },
+            "triton_dense[4x128x4]": {
+              "rows": 65536,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0034963211401191074,
+              "mean_abs_err": 0.00022833672854376372,
+              "max_err_over_bound": 0.08101361815570234,
+              "max_rel_err_to_abs_sum": 3.316457265874473e-05,
+              "equal_to_fp16_of_reference": 0.99896240234375,
+              "max_fp16_ulp_from_reference": 5,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.0078125,
+                "bitwise_equal_fraction": 0.732421875,
+                "max_fp16_ulp": 2854,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[4x128x4]": {
+              "rows": 65536,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0034963211401191074,
+              "mean_abs_err": 0.00022833672854376372,
+              "max_err_over_bound": 0.08101361815570234,
+              "max_rel_err_to_abs_sum": 3.316457265874473e-05,
+              "equal_to_fp16_of_reference": 0.99896240234375,
+              "max_fp16_ulp_from_reference": 5,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.0078125,
+                "bitwise_equal_fraction": 0.732421875,
+                "max_fp16_ulp": 2854,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[8x128x8]": {
+              "rows": 65536,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0034963211401191074,
+              "mean_abs_err": 0.00022833672854376372,
+              "max_err_over_bound": 0.08101361815570234,
+              "max_rel_err_to_abs_sum": 3.316457265874473e-05,
+              "equal_to_fp16_of_reference": 0.99896240234375,
+              "max_fp16_ulp_from_reference": 5,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.0078125,
+                "bitwise_equal_fraction": 0.732421875,
+                "max_fp16_ulp": 2854,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[8x128x8]": {
+              "rows": 65536,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0034963211401191074,
+              "mean_abs_err": 0.00022833672854376372,
+              "max_err_over_bound": 0.08101361815570234,
+              "max_rel_err_to_abs_sum": 3.316457265874473e-05,
+              "equal_to_fp16_of_reference": 0.99896240234375,
+              "max_fp16_ulp_from_reference": 5,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.0078125,
+                "bitwise_equal_fraction": 0.732421875,
+                "max_fp16_ulp": 2854,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            },
+            "triton_dense[4x256x8]": {
+              "rows": 65536,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0034963211401191074,
+              "mean_abs_err": 0.00022833672684992768,
+              "max_err_over_bound": 0.08101361815570234,
+              "max_rel_err_to_abs_sum": 3.316457265874473e-05,
+              "equal_to_fp16_of_reference": 0.9988861083984375,
+              "max_fp16_ulp_from_reference": 5,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.0078125,
+                "bitwise_equal_fraction": 0.7324371337890625,
+                "max_fp16_ulp": 2855,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true
+            },
+            "triton_packed[4x256x8]": {
+              "rows": 65536,
+              "nonfinite_reference_rows": 0,
+              "nonfinite_output_rows_where_reference_finite": 0,
+              "max_abs_err": 0.0034963211401191074,
+              "mean_abs_err": 0.00022833672684992768,
+              "max_err_over_bound": 0.08101361815570234,
+              "max_rel_err_to_abs_sum": 3.316457265874473e-05,
+              "equal_to_fp16_of_reference": 0.9988861083984375,
+              "max_fp16_ulp_from_reference": 5,
+              "within_fp32_accumulation_bound": true,
+              "vs_stock": {
+                "max_abs_diff": 0.0078125,
+                "bitwise_equal_fraction": 0.7324371337890625,
+                "max_fp16_ulp": 2855,
+                "finiteness_mismatches": 0
+              },
+              "row0_bitwise_equal_to_batch1": true,
+              "vs_triton_dense_same_config": {
+                "max_abs_diff": 0.0,
+                "bitwise_equal_fraction": 1.0,
+                "max_fp16_ulp": 0,
+                "finiteness_mismatches": 0
+              }
+            }
+          },
+          "timing": {
+            "torch_fp16_dense_linear": {
+              "median_us": 261.1680030822754,
+              "p10_us": 254.97472763061523,
+              "p90_us": 265.59807538986206,
+              "min_us": 254.77120876312256,
+              "max_us": 265.830397605896,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 50331648,
+              "weight_gb_per_s_at_median": 192.71751288822352
+            },
+            "triton_dense[4x128x4]": {
+              "median_us": 4917.024040222168,
+              "p10_us": 4914.853744506836,
+              "p90_us": 4951.490669250488,
+              "min_us": 4914.790344238281,
+              "max_us": 4951.686477661133,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 50331648,
+              "weight_gb_per_s_at_median": 10.23620132589912
+            },
+            "triton_packed[4x128x4]": {
+              "median_us": 4963.56143951416,
+              "p10_us": 4894.847984313965,
+              "p90_us": 4999.013786315918,
+              "min_us": 4893.907165527344,
+              "max_us": 5000.371170043945,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 38719808,
+              "weight_gb_per_s_at_median": 7.800811669572069
+            },
+            "triton_dense[8x128x8]": {
+              "median_us": 5061.574363708496,
+              "p10_us": 5025.017623901367,
+              "p90_us": 5114.069786071777,
+              "min_us": 5023.846435546875,
+              "max_us": 5117.702484130859,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 50331648,
+              "weight_gb_per_s_at_median": 9.943872080765637
+            },
+            "triton_packed[8x128x8]": {
+              "median_us": 5077.571105957031,
+              "p10_us": 5028.311767578125,
+              "p90_us": 5108.285484313965,
+              "min_us": 5025.894546508789,
+              "max_us": 5108.531188964844,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 38719808,
+              "weight_gb_per_s_at_median": 7.6256554939375905
+            },
+            "triton_dense[4x256x8]": {
+              "median_us": 5393.043327331543,
+              "p10_us": 5375.537986755371,
+              "p90_us": 5416.306571960449,
+              "min_us": 5375.104141235352,
+              "max_us": 5418.873596191406,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 50331648,
+              "weight_gb_per_s_at_median": 9.332698616553467
+            },
+            "triton_packed[4x256x8]": {
+              "median_us": 5428.608131408691,
+              "p10_us": 5405.4815673828125,
+              "p90_us": 5434.79362487793,
+              "min_us": 5399.423980712891,
+              "max_us": 5435.513687133789,
+              "samples": 12,
+              "launches_per_sample": 5,
+              "weight_bytes": 38719808,
+              "weight_gb_per_s_at_median": 7.132547987020098
+            }
+          },
+          "best": {
+            "torch_fp16_dense_linear": "torch_fp16_dense_linear",
+            "triton_dense": "triton_dense[4x128x4]",
+            "triton_packed": "triton_packed[4x128x4]"
+          },
+          "stock_over_packed_best": 0.05261705859086512,
+          "triton_dense_best_over_packed_best": 0.9906241919518685,
+          "packed_best_us_per_row": 310.222589969635,
+          "nvidia_smi_before": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1560 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 36.97 W, 58",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 10.02 W, 41"
+            ],
+            "returncode": 0
+          },
+          "nvidia_smi_after": {
+            "fields": "name,driver_version,pstate,clocks.sm,clocks.mem,clocks.max.sm,clocks.max.mem,power.draw,temperature.gpu",
+            "rows": [
+              "Tesla T4, 580.178.04, P0, 1500 MHz, 5000 MHz, 1590 MHz, 5001 MHz, 67.32 W, 60",
+              "Tesla T4, 580.178.04, P8, 300 MHz, 405 MHz, 1590 MHz, 5001 MHz, 12.09 W, 41"
+            ],
+            "returncode": 0
+          }
+        }
+      ]
+    }
+  ],
+  "wall_s": 46.57865278999998
+}
