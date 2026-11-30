@@ -1,0 +1,86 @@
+{
+  "probe": {
+    "prompt": "Write a Python expression that reverses the tuple (2, 5, 8).",
+    "prompt_length": 18,
+    "shared_ids": [
+      2014,
+      9931,
+      264,
+      14405,
+      304,
+      13027,
+      11,
+      498,
+      646,
+      990,
+      84915,
+      448
+    ],
+    "choices": [
+      508,
+      1565
+    ]
+  },
+  "target": "b968826d9c46dd6066d109eabc6255188de91218",
+  "precision": "Original checkpoint weights rounded to FP16 for linear layers and embeddings, FP32 accumulation and activation, eager CPU attention",
+  "runtime_seconds": 221.377,
+  "threads": 4,
+  "torch": "2.11.0+cpu",
+  "choices": [
+    {
+      "id": 508,
+      "token": " [",
+      "logit": 29.051471710205078,
+      "rank": 2
+    },
+    {
+      "id": 1565,
+      "token": " `",
+      "logit": 29.054275512695312,
+      "rank": 1
+    }
+  ],
+  "top": [
+    {
+      "id": 1565,
+      "token": " `",
+      "logit": 29.054275512695312
+    },
+    {
+      "id": 508,
+      "token": " [",
+      "logit": 29.051471710205078
+    },
+    {
+      "id": 264,
+      "token": " a",
+      "logit": 29.011030197143555
+    },
+    {
+      "id": 279,
+      "token": " the",
+      "logit": 28.860172271728516
+    },
+    {
+      "id": 77644,
+      "token": " `[",
+      "logit": 23.552310943603516
+    },
+    {
+      "id": 3019,
+      "token": " step",
+      "logit": 22.84099578857422
+    },
+    {
+      "id": 198,
+      "token": "\n",
+      "logit": 21.981266021728516
+    },
+    {
+      "id": 7354,
+      "token": " steps",
+      "logit": 21.692121505737305
+    }
+  ],
+  "absolute_logit_gap": 0.002803802490234375
+}
