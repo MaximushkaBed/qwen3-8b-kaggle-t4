@@ -13,7 +13,7 @@ case "$profile" in
         cd "${KIT:?set KIT to the copied contest kit}"
         exec bash serve_baseline.sh
         ;;
-    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-nccl|fp16-tp-short-jobs|fp16-tp-batch1024|fp16-tp-long-admission|fp16-tp-dflash|fp16-tp-sharded-sampling|fp16-tp-eagle3-sharded-sampling|fp16-tp-host-embeddings|fp16-tp-eagle3-host-embeddings|fp16-tp-eagle3|fp16-tp-eagle3-local-argmax|fp16-tp-eagle3-k5|fp16-tp-eagle3-short-jobs|fp16-tp-eagle3-dynamic|fp16-tp-eagle3-batch1024|pp2)
+    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-nccl|fp16-tp-short-jobs|fp16-tp-batch1024|fp16-tp-long-admission|fp16-tp-dflash|fp16-tp-eagle3-feedback|fp16-tp-sharded-sampling|fp16-tp-eagle3-sharded-sampling|fp16-tp-host-embeddings|fp16-tp-eagle3-host-embeddings|fp16-tp-eagle3|fp16-tp-eagle3-local-argmax|fp16-tp-eagle3-k5|fp16-tp-eagle3-short-jobs|fp16-tp-eagle3-dynamic|fp16-tp-eagle3-batch1024|pp2)
         repo=Qwen/Qwen3-8B
         revision=b968826d9c46dd6066d109eabc6255188de91218
         ;;
@@ -72,6 +72,7 @@ if [[ "$profile" == awq-replicas-seqs16 ]]; then max_seqs=16; fi
 args+=(--max-model-len 16384 --enable-prefix-caching --enable-chunked-prefill
        --max-num-batched-tokens "$batch_tokens" --max-num-seqs "$max_seqs" --gpu-memory-utilization 0.92)
 case "$profile" in
+    fp16-tp-eagle3-feedback) scheduler_class=acceptance_scheduler.AcceptanceScheduler ;;
     *-long-admission) scheduler_class=long_prefill_scheduler.LongPrefillScheduler ;;
     fp16-tp-short-jobs|fp16-tp-eagle3-short-jobs) scheduler_class=short_job_scheduler.ShortJobScheduler ;;
     *) scheduler_class= ;;
@@ -101,6 +102,8 @@ config = dict(method="eagle3", model=sys.argv[1], num_speculative_tokens=depth,
               rejection_sample_method="standard")
 if sys.argv[2].endswith("-local-argmax"):
     config["use_local_argmax_reduction"] = True
+if sys.argv[2].endswith("-feedback"):
+    config["num_speculative_tokens_per_batch_size"] = [[1, 64, 3]]
 if sys.argv[2].endswith("-dynamic"):
     config["num_speculative_tokens_per_batch_size"] = [[1, 4, 3], [5, 16, 1], [17, 64, 0]]
 print(json.dumps(config))

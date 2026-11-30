@@ -52,6 +52,7 @@ if __name__ == "__main__":
         "w8a8-replicas-eagle3": "w8a8-replicas",
         "mlp-awq-replicas-eagle3": "mlp-awq-replicas",
         "fp16-tp-dflash": "fp16-tp-matched",
+        "fp16-tp-eagle3-feedback": "fp16-tp-matched",
         "fp16-tp-eagle3": "fp16-tp-matched",
         "fp16-tp-eagle3-sharded-sampling": "fp16-tp-sharded-sampling",
         "fp16-tp-eagle3-host-embeddings": "fp16-tp-host-embeddings",
