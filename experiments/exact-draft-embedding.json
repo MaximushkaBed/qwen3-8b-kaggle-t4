@@ -1,0 +1,40 @@
+{
+  "shape": [
+    151936,
+    4096
+  ],
+  "target": "b968826d9c46dd6066d109eabc6255188de91218",
+  "head": "08610ffa01dd9f16731fe8f627b85905b6aa51c4",
+  "model": "Predict original BF16 draft words from FP16 target input rows times per-row FP16 scale, round FP32 to BF16 RNE, add packed signed raw-word corrections. Blocks of 64 with any overflow get a verbatim BF16 copy. Compare all final FP16 inference bits. Storage excludes alignment; no GPU timing or server score.",
+  "variants": {
+    "2": {
+      "escape_words": 49021,
+      "escape_blocks": 48801,
+      "decoded_fp16_unequal": 0,
+      "largest_abs_delta": 13025,
+      "max_escape_words_in_row": 30,
+      "scale_bytes": 303872,
+      "codes_bytes": 155582464,
+      "block_index_bytes": 38895616,
+      "verbatim_bytes": 6246528,
+      "encoded_bytes": 201028480,
+      "compression_ratio": 6.191459598162409,
+      "average_saved_MiB_per_TP2_rank": 497.64215087890625
+    },
+    "4": {
+      "escape_words": 8656,
+      "escape_blocks": 8651,
+      "decoded_fp16_unequal": 0,
+      "largest_abs_delta": 13025,
+      "max_escape_words_in_row": 6,
+      "scale_bytes": 303872,
+      "codes_bytes": 311164928,
+      "block_index_bytes": 38895616,
+      "verbatim_bytes": 1107328,
+      "encoded_bytes": 351471744,
+      "compression_ratio": 3.541279585763799,
+      "average_saved_MiB_per_TP2_rank": 425.90521240234375
+    }
+  },
+  "seconds": 64.45126177299994
+}

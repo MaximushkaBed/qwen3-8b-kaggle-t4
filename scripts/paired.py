@@ -32,6 +32,7 @@ def evaluate(profile, baseline=None, capture_tokens=False, token_reference=None,
             run("measure.py", "--baseline", baseline)
         launch_marker = {
             "embedshared": "Sharing target input embedding with draft:",
+            "embedexact": "Verified exact draft input embedding:",
             "embed4": "Packed draft input embedding: bits=4",
             "embed8": "Packed draft input embedding: bits=8",
             "tensor-attention": "t4_tensor_attention: first candidate launch",
@@ -107,6 +108,7 @@ if __name__ == "__main__":
         "fp16-tp-eagle3-host-embeddings": "fp16-tp-host-embeddings",
         "fp16-tp-eagle3-local-argmax": "fp16-tp-matched",
         "fp16-tp-eagle3-embedshared": "fp16-tp-matched",
+        "fp16-tp-eagle3-embedexact": "fp16-tp-matched",
         "fp16-tp-eagle3-embed4": "fp16-tp-matched",
         "fp16-tp-eagle3-embed8": "fp16-tp-matched",
         "fp16-tp-eagle3-k5": "fp16-tp-matched",

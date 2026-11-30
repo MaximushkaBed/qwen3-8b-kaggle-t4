@@ -1,11 +1,17 @@
 import logging
 import os
+import weakref
 
 import torch
 from vllm.model_executor.layers.vocab_parallel_embedding import UnquantizedEmbeddingMethod
 from vllm.model_executor.models.llama_eagle3 import Eagle3LlamaForCausalLM
+from vllm.model_executor.models.qwen3 import Qwen3ForCausalLM
 
+from .exact import lookup_exact, pack_exact
 from .storage import lookup, pack_table
+
+
+_target_embedding = None
 
 
 class RowwiseDraftLookup(UnquantizedEmbeddingMethod):
@@ -53,4 +59,50 @@ class ShareDraftEmbedding(Eagle3LlamaForCausalLM):
         self.has_own_embed_tokens = False
         logging.getLogger(__name__).warning(
             "Sharing target input embedding with draft: original_bytes_per_rank=%d", table.weight.nbytes)
+        return loaded
+
+
+# vLLM loads the target and then the drafter on the same process and TP rank.
+# A weak reference leaves ownership of the target embedding with the target.
+class ExactTargetQwen(Qwen3ForCausalLM):
+    def load_weights(self, weights):
+        global _target_embedding
+        loaded = super().load_weights(weights)
+        _target_embedding = weakref.ref(self.model.embed_tokens)
+        return loaded
+
+
+class ExactLookup(UnquantizedEmbeddingMethod):
+    def embedding(self, layer, input_):
+        return lookup_exact(input_, layer.target_rows, layer.row_scales, layer.packed_codes,
+                            layer.override_indexes, layer.verbatim_blocks)
+
+
+class ExactDraftEmbedding(Eagle3LlamaForCausalLM):
+    @torch.no_grad()
+    def load_weights(self, weights):
+        loaded = super().load_weights(weights)
+        source = _target_embedding() if _target_embedding is not None else None
+        table = self.model.embed_tokens
+        if (source is None or source.shard_indices != table.shard_indices or not self.has_own_embed_tokens
+                or source.weight.device != table.weight.device
+                or type(table.quant_method) is not UnquantizedEmbeddingMethod):
+            raise ValueError("The exact draft lookup requires the matching dense target vocabulary shard")
+        original_bytes = table.weight.nbytes
+        storage = pack_exact(source.weight, table.weight)
+        for start in range(0, len(table.weight), 256):
+            end = min(start + 256, len(table.weight))
+            ids = torch.arange(start, end, device=table.weight.device)
+            rebuilt = lookup_exact(ids, source.weight, *storage)
+            if not torch.equal(rebuilt.view(torch.int16), table.weight[start:end].view(torch.int16)):
+                raise ValueError(f"Draft input reconstruction differs at rows {start}:{end}")
+        table.register_buffer("target_rows", source.weight.detach(), persistent=False)
+        for name, tensor in zip(("row_scales", "packed_codes", "override_indexes", "verbatim_blocks"), storage):
+            table.register_buffer(name, tensor)
+        table.quant_method = ExactLookup()
+        table.use_fused_embedding = False
+        del table.weight
+        logging.getLogger(__name__).warning(
+            "Verified exact draft input embedding: original_bytes=%d stored_bytes=%d",
+            original_bytes, sum(t.nbytes for t in storage))
         return loaded
