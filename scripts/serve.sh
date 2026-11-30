@@ -21,15 +21,15 @@ case "$profile" in
         repo=Qwen/Qwen3-8B-AWQ
         revision=4da05a8edb55c6046cce958586c33b61da07bb79
         ;;
-    gptq8-tp|gptq8-replicas)
+    gptq8-tp|gptq8-replicas|gptq8-replicas-eagle3)
         repo=JunHowie/Qwen3-8B-GPTQ-Int8
         revision=e131f54dea2ba1f99bbee218f75548ed00646cb9
         ;;
-    w8a8-tp|w8a8-replicas)
+    w8a8-tp|w8a8-replicas|w8a8-replicas-eagle3)
         repo=ramblingpolymath/Qwen3-8B-W8A8
         revision=c950738a755f4698d0de6485edb508a9d3585de9
         ;;
-    mlp-awq-tp|mlp-awq-replicas)
+    mlp-awq-tp|mlp-awq-replicas|mlp-awq-replicas-eagle3)
         ;;
     *) echo "Unknown profile: $profile" >&2; exit 2 ;;
 esac

@@ -48,6 +48,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
     controls = {
         "awq-replicas-eagle3": "awq-replicas",
+        "gptq8-replicas-eagle3": "gptq8-replicas",
+        "w8a8-replicas-eagle3": "w8a8-replicas",
+        "mlp-awq-replicas-eagle3": "mlp-awq-replicas",
         "fp16-tp-dflash": "fp16-tp-matched",
         "fp16-tp-eagle3": "fp16-tp-matched",
         "fp16-tp-eagle3-local-argmax": "fp16-tp-matched",
