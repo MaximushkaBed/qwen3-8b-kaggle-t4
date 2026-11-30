@@ -1,0 +1,14 @@
+{
+  "revision": "84f9aeda6a0260c8e8bfe2dd2895e4b00147e681",
+  "seconds_to_prepare": 360.485700811,
+  "returncode": 0,
+  "resolved": [
+    "/kaggle/input/datasets/natmin322/qwen3-8b",
+    "/tmp/qwen-anonymous-hf/hub/models--RedHatAI--Qwen3-8B-speculator.eagle3/snapshots/08610ffa01dd9f16731fe8f627b85905b6aa51c4"
+  ],
+  "datasets": [
+    "natmin322/qwen3-8b"
+  ],
+  "vllm": "0.34.0",
+  "verified_public_head_bytes": 2044138842
+}
