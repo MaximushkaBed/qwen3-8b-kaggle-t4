@@ -1,0 +1,21 @@
+{
+  "source": "natmin322/qwen3-8b",
+  "path": "/kaggle/input/datasets/natmin322/qwen3-8b",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "files": {
+    "config.json": true,
+    "generation_config.json": true,
+    "merges.txt": true,
+    "model-00001-of-00005.safetensors": true,
+    "model-00002-of-00005.safetensors": true,
+    "model-00003-of-00005.safetensors": true,
+    "model-00004-of-00005.safetensors": true,
+    "model-00005-of-00005.safetensors": true,
+    "model.safetensors.index.json": true,
+    "tokenizer.json": true,
+    "tokenizer_config.json": true,
+    "vocab.json": true
+  },
+  "seconds": 142.229321454,
+  "verified": true
+}

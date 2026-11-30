@@ -19,6 +19,7 @@ def matches(folder, files):
 def resolve(repo, revision):
     root = Path("/kaggle/input")
     mirrors = {
+        "fp16-files.json": (root / "datasets/natmin322/qwen3-8b", root / "qwen3-8b"),
         "awq-files.json": (root / "datasets/raufrahim/qwen3-8b-awq/Qwen3-8B-AWQ",
                            root / "qwen3-8b-awq/Qwen3-8B-AWQ"),
         "eagle3-files.json": (root / "notebooks/wefffwe/qwen3-eagle3-weight-cache/eagle3",
