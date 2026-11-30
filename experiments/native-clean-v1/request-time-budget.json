@@ -1,0 +1,89 @@
+{
+  "method": "Ratios of sums of request durations. Overlapping requests count independently. Violations may overlap. After-window means the response ended after its measured scenario window.",
+  "runs": {
+    "native-attention-v1": {
+      "S3": {
+        "requests": 34,
+        "good": 33,
+        "after_window": 1,
+        "after_window_only": 1,
+        "in_window_slo_misses": 0,
+        "slo_misses": {},
+        "fraction_of_total_response_time_waiting_for_first_token": 0.02311,
+        "tokens_per_successful_response": 512.0
+      },
+      "S1": {
+        "requests": 470,
+        "good": 438,
+        "after_window": 32,
+        "after_window_only": 32,
+        "in_window_slo_misses": 0,
+        "slo_misses": {},
+        "fraction_of_total_response_time_waiting_for_first_token": 0.04154,
+        "tokens_per_successful_response": 250.13
+      },
+      "S2": {
+        "requests": 64,
+        "good": 64,
+        "after_window": 0,
+        "after_window_only": 0,
+        "in_window_slo_misses": 0,
+        "slo_misses": {},
+        "fraction_of_total_response_time_waiting_for_first_token": 0.79902,
+        "tokens_per_successful_response": 54.8
+      },
+      "S4": {
+        "requests": 193,
+        "good": 187,
+        "after_window": 6,
+        "after_window_only": 6,
+        "in_window_slo_misses": 0,
+        "slo_misses": {},
+        "fraction_of_total_response_time_waiting_for_first_token": 0.02901,
+        "tokens_per_successful_response": 293.98
+      }
+    },
+    "native-clean-v1": {
+      "S3": {
+        "requests": 33,
+        "good": 32,
+        "after_window": 1,
+        "after_window_only": 1,
+        "in_window_slo_misses": 0,
+        "slo_misses": {},
+        "fraction_of_total_response_time_waiting_for_first_token": 0.02196,
+        "tokens_per_successful_response": 512.0
+      },
+      "S1": {
+        "requests": 489,
+        "good": 457,
+        "after_window": 32,
+        "after_window_only": 32,
+        "in_window_slo_misses": 0,
+        "slo_misses": {},
+        "fraction_of_total_response_time_waiting_for_first_token": 0.04121,
+        "tokens_per_successful_response": 248.37
+      },
+      "S2": {
+        "requests": 64,
+        "good": 64,
+        "after_window": 0,
+        "after_window_only": 0,
+        "in_window_slo_misses": 0,
+        "slo_misses": {},
+        "fraction_of_total_response_time_waiting_for_first_token": 0.84215,
+        "tokens_per_successful_response": 54.8
+      },
+      "S4": {
+        "requests": 201,
+        "good": 193,
+        "after_window": 8,
+        "after_window_only": 8,
+        "in_window_slo_misses": 0,
+        "slo_misses": {},
+        "fraction_of_total_response_time_waiting_for_first_token": 0.03132,
+        "tokens_per_successful_response": 294.24
+      }
+    }
+  }
+}
