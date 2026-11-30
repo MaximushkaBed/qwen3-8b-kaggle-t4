@@ -1,3 +1,4 @@
+import errno
 import json
 from pathlib import Path
 import subprocess
@@ -40,6 +41,8 @@ class LaunchTest(unittest.TestCase):
             kit.mkdir()
             with patch.multiple(launch, ROOT=root, WORK=work, KIT=kit, STATE=state), \
                     patch.object(launch, "check_gpus"), patch.object(launch, "copy_kit"), \
+                    patch.object(launch.socket.socket, "connect_ex", return_value=errno.ECONNREFUSED), \
+                    patch.object(launch, "urlopen", side_effect=ConnectionRefusedError), \
                     patch.object(launch.subprocess, "check_output", return_value="revision"):
                 with self.assertRaisesRegex(RuntimeError, "exit code 13"):
                     launch.start("trial", time.monotonic())
