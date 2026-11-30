@@ -65,3 +65,20 @@ class OfflineReplayTest(unittest.TestCase):
         self.assertNotIn("cpu_replay", row)
         row, = inspect([old], [dict(old, token_ids=[30, 50], prompt_token_ids=[17, 18])], [old], trace)["mismatches"]
         self.assertNotIn("cpu_replay", row)
+
+
+def test_optional_trace_error_preserves_capture_and_default_is_strict(tmp_path):
+    import pytest
+
+    def unsupported(_):
+        raise ValueError("Incomplete target replay at probe 1")
+
+    dest = tmp_path / "target-prefix-logprobs.json"
+    gp.save_trace(dest, unsupported, [], optional=True)
+    assert not dest.exists()
+    assert json.loads(dest.with_suffix(".error.json").read_text())["error"] == "ValueError"
+    with pytest.raises(ValueError, match="Incomplete target"):
+        gp.save_trace(dest, unsupported, [], optional=False)
+    gp.save_trace(dest, lambda _: [], [], optional=True)
+    assert json.loads(dest.read_text()) == []
+    assert not dest.with_suffix(".error.json").exists()

@@ -108,6 +108,20 @@ def target_prefix_trace(samples):
     return traces
 
 
+def save_trace(path, collect, samples, optional):
+    try:
+        data = collect(samples)
+    except (OSError, ValueError, TypeError, KeyError, IndexError) as exc:
+        if not optional:
+            raise
+        error = dict(trace=path.name, error=type(exc).__name__, detail=str(exc))
+        path.with_suffix(".error.json").write_text(json.dumps(error) + "\n")
+        print("Optional greedy trace unavailable: " + json.dumps(error), flush=True)
+        return
+    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
+    path.with_suffix(".error.json").unlink(missing_ok=True)
+
+
 def first_difference(left, right):
     for i, (a, b) in enumerate(zip(left, right)):
         if a != b:
@@ -158,6 +172,8 @@ if __name__ == "__main__":
     parser.add_argument("--completion-trace", type=Path, help="Capture top alternatives in a second pass")
     parser.add_argument("--save-prefix-trace", type=Path, help="Replay fixed IDs on the plain target after measurement")
     parser.add_argument("--reference-prefix-trace", type=Path, help="Plain target prefill probabilities")
+    parser.add_argument("--optional-traces", action="store_true",
+                        help="Record trace collection errors separately from the strict token comparison")
     parser.add_argument("--report-only", action="store_true", help="Record cross-kernel differences without failing on them")
     parser.add_argument("--long-prompts", action="store_true", help="Add original documents to both API probes")
     args = parser.parse_args()
@@ -169,9 +185,7 @@ if __name__ == "__main__":
         differences = compare(json.loads(args.reference.read_text()), samples, traces)
         print(json.dumps(dict(probes=len(samples), mismatches=differences)), flush=True)
     if args.save_prefix_trace:
-        trace = target_prefix_trace(samples)
-        args.save_prefix_trace.write_text(json.dumps(trace, separators=(",", ":")) + "\n")
+        save_trace(args.save_prefix_trace, target_prefix_trace, samples, args.optional_traces)
     if args.completion_trace:
-        trace = completion_trace(samples)
-        args.completion_trace.write_text(json.dumps(trace, ensure_ascii=False, indent=2) + "\n")
+        save_trace(args.completion_trace, completion_trace, samples, args.optional_traces)
     raise SystemExit(bool(differences) and not args.report_only)

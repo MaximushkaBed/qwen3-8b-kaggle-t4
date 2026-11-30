@@ -61,12 +61,12 @@ def evaluate(profile, baseline=None, capture_tokens=False, token_reference=None,
             if long_probes:
                 args.append("--long-prompts")
             if trace:
-                args.extend(["--completion-trace", folder / "completion-trace.json"])
+                args.extend(["--optional-traces", "--completion-trace", folder / "completion-trace.json"])
                 if token_reference is None:
                     args.extend(["--save-prefix-trace", folder / "target-prefix-logprobs.json"])
             if token_reference:
                 prefix_trace = token_reference.with_name("target-prefix-logprobs.json")
-                if prefix_trace.is_file():
+                if prefix_trace.is_file() and not prefix_trace.with_suffix(".error.json").exists():
                     args.extend(["--reference-prefix-trace", prefix_trace])
                 args.extend(["--reference", token_reference])
             check = subprocess.run([sys.executable, HERE / "greedy_parity.py", *args],
