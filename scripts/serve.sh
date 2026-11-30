@@ -13,7 +13,7 @@ case "$profile" in
         cd "${KIT:?set KIT to the copied contest kit}"
         exec bash serve_baseline.sh
         ;;
-    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-nccl|fp16-tp-short-jobs|fp16-tp-batch1024|fp16-tp-long-admission|fp16-tp-dflash|fp16-tp-eagle3-feedback|fp16-tp-sharded-sampling|fp16-tp-eagle3-sharded-sampling|fp16-tp-qk-rope|fp16-tp-eagle3-qk-rope|fp16-tp-prefill-tile|fp16-tp-eagle3-prefill-tile|fp16-tp-tensor-attention|fp16-tp-eagle3-tensor-attention|fp16-tp-eagle3-profile|fp16-tp-prefill-graphs|fp16-tp-eagle3-prefill-graphs|fp16-tp-kv8|fp16-tp-eagle3-kv8|fp16-tp-eagle3-cache-window|fp16-tp-host-embeddings|fp16-tp-eagle3-host-embeddings|fp16-tp-eagle3|fp16-tp-eagle3-local-argmax|fp16-tp-eagle3-k5|fp16-tp-eagle3-short-jobs|fp16-tp-eagle3-dynamic|fp16-tp-eagle3-batch1024|pp2)
+    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-nccl|fp16-tp-short-jobs|fp16-tp-batch1024|fp16-tp-long-admission|fp16-tp-dflash|fp16-tp-eagle3-feedback|fp16-tp-sharded-sampling|fp16-tp-eagle3-sharded-sampling|fp16-tp-qk-rope|fp16-tp-eagle3-qk-rope|fp16-tp-prefill-tile|fp16-tp-eagle3-prefill-tile|fp16-tp-tensor-attention|fp16-tp-eagle3-tensor-attention|fp16-tp-eagle3-profile|fp16-tp-prefill-graphs|fp16-tp-eagle3-prefill-graphs|fp16-tp-kv8|fp16-tp-eagle3-kv8|fp16-tp-eagle3-cache-window|fp16-tp-host-embeddings|fp16-tp-eagle3-host-embeddings|fp16-tp-eagle3|fp16-tp-eagle3-local-argmax|fp16-tp-eagle3-embed4|fp16-tp-eagle3-embed8|fp16-tp-eagle3-embedshared|fp16-tp-eagle3-k5|fp16-tp-eagle3-short-jobs|fp16-tp-eagle3-dynamic|fp16-tp-eagle3-batch1024|pp2)
         repo=Qwen/Qwen3-8B
         revision=b968826d9c46dd6066d109eabc6255188de91218
         ;;
@@ -79,6 +79,10 @@ if [[ -n "$scheduler_class" ]]; then
     args+=(--scheduler-cls "$scheduler_class" --async-scheduling)
 fi
 case "$profile" in
+    fp16-tp-eagle3-embed4|fp16-tp-eagle3-embed8|fp16-tp-eagle3-embedshared)
+        plugin=draft_embeddings
+        export QWEN_DRAFT_EMBED_FORMAT="${profile##*embed}"
+        ;;
     fp16-tp-eagle3-local-argmax) plugin=eagle_argmax ;;
     *-tensor-attention) plugin=t4_tensor_attention; export QWEN_T4_TENSOR_ATTN=1 ;;
     *-prefill-tile) plugin=t4_prefill; export VLLM_T4_PREFILL_TILE=1 VLLM_T4_PREFILL_STRICT=1 ;;

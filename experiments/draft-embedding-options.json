@@ -1,0 +1,41 @@
+{
+  "shape": [
+    151936,
+    4096
+  ],
+  "source_target": "Qwen/Qwen3-8B@b968826d9c46dd6066d109eabc6255188de91218",
+  "source_head": "RedHatAI/Qwen3-8B-speculator.eagle3@08610ffa01dd9f16731fe8f627b85905b6aa51c4",
+  "original_bytes_per_TP2_rank": 622329856,
+  "results": {
+    "shared_target": {
+      "cos_min": 0.999996542930603,
+      "max_abs": 0.1171875,
+      "global_relative_l2": 0.14044563528285584,
+      "mean_row_cosine": 0.9999975221998136,
+      "draft_table_bytes_per_TP2_rank": 0
+    },
+    "draft_int8": {
+      "cos_min": 0.9958137273788452,
+      "max_abs": 0.00341796875,
+      "global_relative_l2": 0.0088091309982051,
+      "mean_row_cosine": 0.9999615275932644,
+      "draft_table_bytes_per_TP2_rank": 311316864
+    },
+    "draft_int4": {
+      "cos_min": 0.7384173274040222,
+      "max_abs": 0.05987548828125,
+      "global_relative_l2": 0.15928850970626388,
+      "mean_row_cosine": 0.9876343010667407,
+      "draft_table_bytes_per_TP2_rank": 155734400
+    },
+    "target_plus_int4_residual": {
+      "cos_min": 0.9961445927619934,
+      "max_abs": 0.00830078125,
+      "global_relative_l2": 0.022379408390659904,
+      "mean_row_cosine": 0.999751689900717,
+      "draft_table_bytes_per_TP2_rank": 155734400
+    }
+  },
+  "seconds": 72.79031149200003,
+  "measurement": "All original embedding rows, fixed FP16 inference values. Estimated packed storage excludes allocator alignment. No draft acceptance or server speed measured."
+}

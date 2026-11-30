@@ -1,0 +1,56 @@
+import logging
+import os
+
+import torch
+from vllm.model_executor.layers.vocab_parallel_embedding import UnquantizedEmbeddingMethod
+from vllm.model_executor.models.llama_eagle3 import Eagle3LlamaForCausalLM
+
+from .storage import lookup, pack_table
+
+
+class RowwiseDraftLookup(UnquantizedEmbeddingMethod):
+    def embedding(self, layer, input_):
+        return lookup(input_, layer.packed_embedding_codes, layer.row_scales)
+
+
+class CompactDraftEmbedding(Eagle3LlamaForCausalLM):
+    @torch.no_grad()
+    def load_weights(self, weights):
+        loaded = super().load_weights(weights)
+        table = self.model.embed_tokens
+        if (not self.has_own_embed_tokens or table.weight.data_ptr() == self.lm_head.weight.data_ptr()
+                or type(table.quant_method) is not UnquantizedEmbeddingMethod):
+            raise ValueError("Expected the draft's independent dense input embedding")
+        bits = int(os.environ["QWEN_DRAFT_EMBED_FORMAT"])
+        original_bytes = table.weight.nbytes
+        codes, scales = pack_table(table.weight, bits)
+        table.register_buffer("packed_embedding_codes", codes)
+        table.register_buffer("row_scales", scales)
+        table.quant_method = RowwiseDraftLookup()
+        # Keep vLLM's vocabulary shard masking and all-reduce. Its dense fused
+        # gather reads table.weight directly and cannot read packed rows.
+        table.use_fused_embedding = False
+        del table.weight
+        logging.getLogger(__name__).warning(
+            "Packed draft input embedding: bits=%d original_bytes=%d stored_bytes=%d",
+            bits, original_bytes, codes.nbytes + scales.nbytes)
+        return loaded
+
+
+def reject_private_table(module, inputs):
+    raise RuntimeError("vLLM retained the original draft input table despite requested sharing")
+
+
+class ShareDraftEmbedding(Eagle3LlamaForCausalLM):
+    def load_weights(self, weights):
+        loaded = super().load_weights(weights)
+        table = self.model.embed_tokens
+        if not self.has_own_embed_tokens or table.weight.data_ptr() == self.lm_head.weight.data_ptr():
+            raise ValueError("Expected the draft's independent input table before sharing")
+        # The pinned vLLM loader now replaces this whole module with the target
+        # module. If that contract changes, the first lookup must fail loudly.
+        table.register_forward_pre_hook(reject_private_table)
+        self.has_own_embed_tokens = False
+        logging.getLogger(__name__).warning(
+            "Sharing target input embedding with draft: original_bytes_per_rank=%d", table.weight.nbytes)
+        return loaded
