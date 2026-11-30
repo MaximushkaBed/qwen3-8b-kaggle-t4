@@ -13,7 +13,7 @@ case "$profile" in
         cd "${KIT:?set KIT to the copied contest kit}"
         exec bash serve_baseline.sh
         ;;
-    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-nccl|fp16-tp-short-jobs|fp16-tp-batch1024|fp16-tp-long-admission|fp16-tp-eagle3|fp16-tp-eagle3-dynamic|fp16-tp-eagle3-batch1024|pp2)
+    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-nccl|fp16-tp-short-jobs|fp16-tp-batch1024|fp16-tp-long-admission|fp16-tp-eagle3|fp16-tp-eagle3-k5|fp16-tp-eagle3-short-jobs|fp16-tp-eagle3-dynamic|fp16-tp-eagle3-batch1024|pp2)
         repo=Qwen/Qwen3-8B
         revision=b968826d9c46dd6066d109eabc6255188de91218
         ;;
@@ -73,7 +73,7 @@ args+=(--max-model-len 16384 --enable-prefix-caching --enable-chunked-prefill
        --max-num-batched-tokens "$batch_tokens" --max-num-seqs "$max_seqs" --gpu-memory-utilization 0.92)
 case "$profile" in
     *-long-admission) scheduler_class=long_prefill_scheduler.LongPrefillScheduler ;;
-    fp16-tp-short-jobs) scheduler_class=short_job_scheduler.ShortJobScheduler ;;
+    fp16-tp-short-jobs|fp16-tp-eagle3-short-jobs) scheduler_class=short_job_scheduler.ShortJobScheduler ;;
     *) scheduler_class= ;;
 esac
 if [[ -n "$scheduler_class" ]]; then
@@ -86,7 +86,8 @@ if [[ "$profile" == *eagle3* ]]; then
 import json
 import sys
 
-config = dict(method="eagle3", model=sys.argv[1], num_speculative_tokens=3,
+depth = 5 if sys.argv[2] == "fp16-tp-eagle3-k5" else 3
+config = dict(method="eagle3", model=sys.argv[1], num_speculative_tokens=depth,
               rejection_sample_method="standard")
 if sys.argv[2].endswith("-dynamic"):
     config["num_speculative_tokens_per_batch_size"] = [[1, 4, 3], [5, 16, 1], [17, 64, 0]]
