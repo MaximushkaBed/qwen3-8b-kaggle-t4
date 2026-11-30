@@ -69,6 +69,7 @@ if __name__ == "__main__":
         "fp16-tp-eagle3-cache-window": "fp16-tp-matched",
         "fp16-tp-eagle3-kv8": "fp16-tp-kv8",
         "fp16-tp-eagle3-tensor-attention": "fp16-tp-tensor-attention",
+        "fp16-tp-eagle3-prefill-graphs": "fp16-tp-prefill-graphs",
         "fp16-tp-eagle3-prefill-tile": "fp16-tp-prefill-tile",
         "fp16-tp-eagle3-qk-rope": "fp16-tp-qk-rope",
         "fp16-tp-eagle3-sharded-sampling": "fp16-tp-sharded-sampling",

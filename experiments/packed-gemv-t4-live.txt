@@ -1,0 +1,12 @@
+Source: private Kaggle wefffwe/qwen3-t4-long-prefill/1. Live output; batch of one token on one T4.
+model.layers.18.mlp.up_proj.weight [12288, 4096] 12.309 bits/word, 5810 overflow blocks
+  torch_fp16_dense_linear                  median     406.5 us    247.6 GB/s
+  triton_dense[4x512x4]                    median     370.7 us    271.5 GB/s
+  triton_packed[4x512x4]                   median     320.9 us    241.3 GB/s
+  triton_packed_generic[4x512x4]           median     854.1 us     90.7 GB/s
+model.layers.18.self_attn.q_proj.weight [4096, 4096] 12.305 bits/word, 1809 overflow blocks
+  torch_fp16_dense_linear                  median     145.1 us    231.3 GB/s
+  triton_dense[2x512x4]                    median     131.4 us    255.4 GB/s
+  triton_packed[2x512x4]                   median     120.2 us    214.6 GB/s
+  triton_packed_generic[4x512x4]           median     280.0 us     92.2 GB/s
+Packed GEMV diagnostic exit: 0
