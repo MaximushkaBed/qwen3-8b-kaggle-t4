@@ -61,5 +61,377 @@
       "target_matches_lower": 390,
       "target_matches_upper": 401
     }
+  },
+  "historical_12288": {
+    "tokenizer/32000": {
+      "positions": 667,
+      "preserved_top1": 667,
+      "target_matches_lower": 477,
+      "target_matches_upper": 477
+    },
+    "calibrated/32000": {
+      "positions": 667,
+      "preserved_top1": 667,
+      "target_matches_lower": 477,
+      "target_matches_upper": 477
+    },
+    "tokenizer/28672": {
+      "positions": 667,
+      "preserved_top1": 650,
+      "target_matches_lower": 462,
+      "target_matches_upper": 464
+    },
+    "calibrated/28672": {
+      "positions": 667,
+      "preserved_top1": 658,
+      "target_matches_lower": 469,
+      "target_matches_upper": 470
+    },
+    "tokenizer/24576": {
+      "positions": 667,
+      "preserved_top1": 640,
+      "target_matches_lower": 456,
+      "target_matches_upper": 462
+    },
+    "calibrated/24576": {
+      "positions": 667,
+      "preserved_top1": 657,
+      "target_matches_lower": 469,
+      "target_matches_upper": 471
+    },
+    "tokenizer/16384": {
+      "positions": 667,
+      "preserved_top1": 609,
+      "target_matches_lower": 431,
+      "target_matches_upper": 442
+    },
+    "calibrated/16384": {
+      "positions": 667,
+      "preserved_top1": 623,
+      "target_matches_lower": 441,
+      "target_matches_upper": 449
+    },
+    "tokenizer/8192": {
+      "positions": 667,
+      "preserved_top1": 546,
+      "target_matches_lower": 385,
+      "target_matches_upper": 407
+    },
+    "calibrated/8192": {
+      "positions": 667,
+      "preserved_top1": 567,
+      "target_matches_lower": 390,
+      "target_matches_upper": 401
+    }
+  },
+  "historical_9216": {
+    "tokenizer/32000": {
+      "positions": 667,
+      "preserved_top1": 667,
+      "target_matches_lower": 449,
+      "target_matches_upper": 449
+    },
+    "calibrated/32000": {
+      "positions": 667,
+      "preserved_top1": 667,
+      "target_matches_lower": 449,
+      "target_matches_upper": 449
+    },
+    "tokenizer/28672": {
+      "positions": 667,
+      "preserved_top1": 653,
+      "target_matches_lower": 436,
+      "target_matches_upper": 437
+    },
+    "calibrated/28672": {
+      "positions": 667,
+      "preserved_top1": 659,
+      "target_matches_lower": 442,
+      "target_matches_upper": 443
+    },
+    "tokenizer/24576": {
+      "positions": 667,
+      "preserved_top1": 645,
+      "target_matches_lower": 433,
+      "target_matches_upper": 438
+    },
+    "calibrated/24576": {
+      "positions": 667,
+      "preserved_top1": 658,
+      "target_matches_lower": 442,
+      "target_matches_upper": 444
+    },
+    "tokenizer/16384": {
+      "positions": 667,
+      "preserved_top1": 621,
+      "target_matches_lower": 412,
+      "target_matches_upper": 420
+    },
+    "calibrated/16384": {
+      "positions": 667,
+      "preserved_top1": 629,
+      "target_matches_lower": 419,
+      "target_matches_upper": 427
+    },
+    "tokenizer/8192": {
+      "positions": 667,
+      "preserved_top1": 565,
+      "target_matches_lower": 371,
+      "target_matches_upper": 388
+    },
+    "calibrated/8192": {
+      "positions": 667,
+      "preserved_top1": 581,
+      "target_matches_lower": 375,
+      "target_matches_upper": 384
+    }
+  },
+  "historical_6144": {
+    "tokenizer/32000": {
+      "positions": 667,
+      "preserved_top1": 667,
+      "target_matches_lower": 396,
+      "target_matches_upper": 396
+    },
+    "calibrated/32000": {
+      "positions": 667,
+      "preserved_top1": 667,
+      "target_matches_lower": 396,
+      "target_matches_upper": 396
+    },
+    "tokenizer/28672": {
+      "positions": 667,
+      "preserved_top1": 656,
+      "target_matches_lower": 386,
+      "target_matches_upper": 387
+    },
+    "calibrated/28672": {
+      "positions": 667,
+      "preserved_top1": 659,
+      "target_matches_lower": 390,
+      "target_matches_upper": 392
+    },
+    "tokenizer/24576": {
+      "positions": 667,
+      "preserved_top1": 653,
+      "target_matches_lower": 385,
+      "target_matches_upper": 388
+    },
+    "calibrated/24576": {
+      "positions": 667,
+      "preserved_top1": 658,
+      "target_matches_lower": 390,
+      "target_matches_upper": 393
+    },
+    "tokenizer/16384": {
+      "positions": 667,
+      "preserved_top1": 641,
+      "target_matches_lower": 373,
+      "target_matches_upper": 376
+    },
+    "calibrated/16384": {
+      "positions": 667,
+      "preserved_top1": 640,
+      "target_matches_lower": 373,
+      "target_matches_upper": 377
+    },
+    "tokenizer/8192": {
+      "positions": 667,
+      "preserved_top1": 601,
+      "target_matches_lower": 345,
+      "target_matches_upper": 356
+    },
+    "calibrated/8192": {
+      "positions": 667,
+      "preserved_top1": 604,
+      "target_matches_lower": 341,
+      "target_matches_upper": 345
+    }
+  },
+  "independent_12288": {
+    "tokenizer/32000": {
+      "positions": 215,
+      "preserved_top1": 215,
+      "target_matches_lower": 63,
+      "target_matches_upper": 63
+    },
+    "calibrated/32000": {
+      "positions": 215,
+      "preserved_top1": 215,
+      "target_matches_lower": 63,
+      "target_matches_upper": 63
+    },
+    "tokenizer/28672": {
+      "positions": 215,
+      "preserved_top1": 215,
+      "target_matches_lower": 63,
+      "target_matches_upper": 63
+    },
+    "calibrated/28672": {
+      "positions": 215,
+      "preserved_top1": 215,
+      "target_matches_lower": 63,
+      "target_matches_upper": 63
+    },
+    "tokenizer/24576": {
+      "positions": 215,
+      "preserved_top1": 215,
+      "target_matches_lower": 63,
+      "target_matches_upper": 63
+    },
+    "calibrated/24576": {
+      "positions": 215,
+      "preserved_top1": 213,
+      "target_matches_lower": 63,
+      "target_matches_upper": 65
+    },
+    "tokenizer/16384": {
+      "positions": 215,
+      "preserved_top1": 208,
+      "target_matches_lower": 62,
+      "target_matches_upper": 67
+    },
+    "calibrated/16384": {
+      "positions": 215,
+      "preserved_top1": 207,
+      "target_matches_lower": 59,
+      "target_matches_upper": 63
+    },
+    "tokenizer/8192": {
+      "positions": 215,
+      "preserved_top1": 202,
+      "target_matches_lower": 59,
+      "target_matches_upper": 65
+    },
+    "calibrated/8192": {
+      "positions": 215,
+      "preserved_top1": 200,
+      "target_matches_lower": 55,
+      "target_matches_upper": 60
+    }
+  },
+  "independent_9216": {
+    "tokenizer/32000": {
+      "positions": 215,
+      "preserved_top1": 215,
+      "target_matches_lower": 53,
+      "target_matches_upper": 53
+    },
+    "calibrated/32000": {
+      "positions": 215,
+      "preserved_top1": 215,
+      "target_matches_lower": 53,
+      "target_matches_upper": 53
+    },
+    "tokenizer/28672": {
+      "positions": 215,
+      "preserved_top1": 215,
+      "target_matches_lower": 53,
+      "target_matches_upper": 53
+    },
+    "calibrated/28672": {
+      "positions": 215,
+      "preserved_top1": 215,
+      "target_matches_lower": 53,
+      "target_matches_upper": 53
+    },
+    "tokenizer/24576": {
+      "positions": 215,
+      "preserved_top1": 215,
+      "target_matches_lower": 53,
+      "target_matches_upper": 53
+    },
+    "calibrated/24576": {
+      "positions": 215,
+      "preserved_top1": 212,
+      "target_matches_lower": 53,
+      "target_matches_upper": 56
+    },
+    "tokenizer/16384": {
+      "positions": 215,
+      "preserved_top1": 209,
+      "target_matches_lower": 52,
+      "target_matches_upper": 57
+    },
+    "calibrated/16384": {
+      "positions": 215,
+      "preserved_top1": 208,
+      "target_matches_lower": 50,
+      "target_matches_upper": 54
+    },
+    "tokenizer/8192": {
+      "positions": 215,
+      "preserved_top1": 208,
+      "target_matches_lower": 51,
+      "target_matches_upper": 53
+    },
+    "calibrated/8192": {
+      "positions": 215,
+      "preserved_top1": 204,
+      "target_matches_lower": 47,
+      "target_matches_upper": 50
+    }
+  },
+  "independent_6144": {
+    "tokenizer/32000": {
+      "positions": 215,
+      "preserved_top1": 215,
+      "target_matches_lower": 50,
+      "target_matches_upper": 50
+    },
+    "calibrated/32000": {
+      "positions": 215,
+      "preserved_top1": 215,
+      "target_matches_lower": 50,
+      "target_matches_upper": 50
+    },
+    "tokenizer/28672": {
+      "positions": 215,
+      "preserved_top1": 215,
+      "target_matches_lower": 50,
+      "target_matches_upper": 50
+    },
+    "calibrated/28672": {
+      "positions": 215,
+      "preserved_top1": 215,
+      "target_matches_lower": 50,
+      "target_matches_upper": 50
+    },
+    "tokenizer/24576": {
+      "positions": 215,
+      "preserved_top1": 215,
+      "target_matches_lower": 50,
+      "target_matches_upper": 50
+    },
+    "calibrated/24576": {
+      "positions": 215,
+      "preserved_top1": 215,
+      "target_matches_lower": 50,
+      "target_matches_upper": 50
+    },
+    "tokenizer/16384": {
+      "positions": 215,
+      "preserved_top1": 215,
+      "target_matches_lower": 50,
+      "target_matches_upper": 50
+    },
+    "calibrated/16384": {
+      "positions": 215,
+      "preserved_top1": 212,
+      "target_matches_lower": 47,
+      "target_matches_upper": 47
+    },
+    "tokenizer/8192": {
+      "positions": 215,
+      "preserved_top1": 214,
+      "target_matches_lower": 49,
+      "target_matches_upper": 49
+    },
+    "calibrated/8192": {
+      "positions": 215,
+      "preserved_top1": 210,
+      "target_matches_lower": 45,
+      "target_matches_upper": 45
+    }
   }
 }
