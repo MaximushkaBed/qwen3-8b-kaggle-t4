@@ -1,0 +1,14 @@
+{
+  "eligible_native_variants": {
+    "tg2_n32": 29.263721135574833,
+    "tg1_n32": 25.94860864528395
+  },
+  "selected_variant": "tg2_n32",
+  "tile_passed": false,
+  "full_server_profiles": [
+    "fp16-tp-matched",
+    "fp16-tp-eagle3",
+    "fp16-tp-tensor-attention",
+    "fp16-tp-eagle3-tensor-attention"
+  ]
+}

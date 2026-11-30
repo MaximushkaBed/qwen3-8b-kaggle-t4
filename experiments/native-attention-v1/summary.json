@@ -1,0 +1,197 @@
+{
+  "baseline": {
+    "scores": {
+      "published": 1.0,
+      "same_session": 0.0
+    },
+    "correct": 228,
+    "requests": 456,
+    "mean_gpu": {
+      "S3": [
+        99.75272727272727,
+        99.93818181818182
+      ],
+      "S1": [
+        100,
+        100
+      ],
+      "S2": [
+        100,
+        100
+      ],
+      "S4": [
+        99.09909909909909,
+        99.09909909909909
+      ]
+    }
+  },
+  "fp16-tp-matched": {
+    "scores": {
+      "published": 0.0,
+      "same_session": 0.0
+    },
+    "correct": 227,
+    "requests": 455,
+    "mean_gpu": {
+      "S3": [
+        99.92700729927007,
+        99.93065693430657
+      ],
+      "S1": [
+        100,
+        100
+      ],
+      "S2": [
+        99.67765567765568,
+        99.96336996336996
+      ],
+      "S4": [
+        99.09909909909909,
+        99.09909909909909
+      ]
+    }
+  },
+  "fp16-tp-eagle3": {
+    "scores": {
+      "published": 68.8,
+      "same_session": 66.7
+    },
+    "correct": 228,
+    "requests": 664,
+    "mean_gpu": {
+      "S3": [
+        99.97810218978103,
+        99.96715328467154
+      ],
+      "S1": [
+        99.90134529147981,
+        99.87892376681614
+      ],
+      "S2": [
+        99.76865671641791,
+        99.73507462686567
+      ],
+      "S4": [
+        98.44144144144144,
+        98.1981981981982
+      ]
+    },
+    "greedy": {
+      "probes": 16,
+      "mismatches": [
+        {
+          "probe": 2,
+          "endpoint": "completions",
+          "first_different_token": 12,
+          "generated_ids": [
+            508,
+            1565
+          ],
+          "cpu_replay": {
+            "prompt_ids": "reconstructed",
+            "top_ids": [
+              1565,
+              508
+            ],
+            "logits": [
+              29.051454544067383,
+              29.054256439208984
+            ],
+            "absolute_gap": 0.0028018951416015625
+          }
+        }
+      ]
+    }
+  },
+  "fp16-tp-tensor-attention": {
+    "scores": {
+      "published": 28.6,
+      "same_session": 27.0
+    },
+    "correct": 225,
+    "requests": 490,
+    "mean_gpu": {
+      "S3": [
+        99.8029197080292,
+        99.83576642335767
+      ],
+      "S1": [
+        99.62331838565022,
+        99.55156950672645
+      ],
+      "S2": [
+        99.06542056074767,
+        99.06542056074767
+      ],
+      "S4": [
+        99.09909909909909,
+        99.09909909909909
+      ]
+    },
+    "greedy": {
+      "probes": 16,
+      "mismatches": []
+    }
+  },
+  "fp16-tp-eagle3-tensor-attention": {
+    "scores": {
+      "published": 108.7,
+      "same_session": 106.1
+    },
+    "correct": 226,
+    "requests": 761,
+    "mean_gpu": {
+      "S3": [
+        99.5709090909091,
+        99.61454545454545
+      ],
+      "S1": [
+        100,
+        100
+      ],
+      "S2": [
+        99.0909090909091,
+        99.0909090909091
+      ],
+      "S4": [
+        98.1981981981982,
+        98.32432432432432
+      ]
+    },
+    "greedy": {
+      "probes": 16,
+      "mismatches": [
+        {
+          "probe": 2,
+          "endpoint": "completions",
+          "first_different_token": 12,
+          "generated_ids": [
+            508,
+            1565
+          ],
+          "cpu_replay": {
+            "prompt_ids": "reconstructed",
+            "top_ids": [
+              1565,
+              508
+            ],
+            "logits": [
+              29.051454544067383,
+              29.054256439208984
+            ],
+            "absolute_gap": 0.0028018951416015625
+          }
+        },
+        {
+          "probe": 13,
+          "endpoint": "chat/completions",
+          "first_different_token": 0,
+          "generated_ids": [
+            22464,
+            3830
+          ]
+        }
+      ]
+    }
+  }
+}

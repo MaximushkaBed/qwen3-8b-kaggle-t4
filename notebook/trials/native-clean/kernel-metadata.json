@@ -1,0 +1,20 @@
+{
+  "id": "wefffwe/qwen3-t4-native-clean-check",
+  "title": "Qwen3 T4 Native Clean Check",
+  "language": "python",
+  "code_file": "trial.ipynb",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "gefghfhrgbnrtbrtbrt/devops-contest-inference-2xt4",
+    "wefffwe/qwen3-inference-source",
+    "natmin322/qwen3-8b"
+  ],
+  "kernel_sources": [
+    "wefffwe/qwen3-t4-wheel-cache",
+    "wefffwe/qwen3-eagle3-weight-cache"
+  ]
+}
