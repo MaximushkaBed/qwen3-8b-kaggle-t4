@@ -62,7 +62,7 @@ def evaluate(profile, baseline=None, capture_tokens=False, token_reference=None,
                 args.append("--long-prompts")
             if trace:
                 args.extend(["--optional-traces", "--completion-trace", folder / "completion-trace.json"])
-                if token_reference is None:
+                if token_reference is None or profile in ("fp16-tp-tensor-attention", "gptq8-tp-tensor-attention"):
                     args.extend(["--save-prefix-trace", folder / "target-prefix-logprobs.json"])
             if token_reference:
                 prefix_trace = token_reference.with_name("target-prefix-logprobs.json")
@@ -104,6 +104,7 @@ if __name__ == "__main__":
         "fp16-tp-prefill-tile": "fp16-tp-matched",
         "fp16-tp-eagle3-tensor-attention": "fp16-tp-tensor-attention",
         "fp16-tp-eagle3-k2-tensor-attention": "fp16-tp-tensor-attention",
+        "fp16-tp-eagle3-k5-tensor-attention": "fp16-tp-tensor-attention",
         "fp16-tp-eagle3-prefill-graphs": "fp16-tp-prefill-graphs",
         "fp16-tp-eagle3-prefill-tile": "fp16-tp-prefill-tile",
         "fp16-tp-eagle3-qk-rope": "fp16-tp-qk-rope",

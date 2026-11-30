@@ -85,3 +85,9 @@ S1 и пик S4 требуют около 32 тыс. токенов на реп�
 - [NVIDIA T4 datasheet](https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-t4/t4-tensor-core-datasheet-951643.pdf)
 - Статьи (не T4): Sarathi-Serve [2403.02310](https://arxiv.org/abs/2403.02310), EAGLE-3 [2503.01840](https://arxiv.org/abs/2503.01840), Leviathan [2211.17192](https://arxiv.org/abs/2211.17192), Preble [2407.00023](https://arxiv.org/abs/2407.00023), SGLang [2312.07104](https://arxiv.org/abs/2312.07104), Marlin [2408.11743](https://arxiv.org/abs/2408.11743)
 - Kit организаторов: `contest.json`, `loadgen.py`, `score.py`, `baseline.json`, `quality.py`
+
+### Численная точность при проверке EAGLE3 на T4
+
+При обычной генерации Qwen3 выбирает один следующий токен. С EAGLE3 та же модель проверяет несколько позиций за один проход. Изменение размера матричной операции может изменить порядок сложения в FP16 и переставить два почти равновероятных токена. Поэтому для каждого обнаруженного расхождения мы сохраняем входные ID, первую отличающуюся позицию и логвероятности обеих альтернатив на общем префиксе. В настройках сервера выбран стандартный алгоритм принятия токенов. [Гарантии vLLM](https://docs.vllm.ai/en/v0.34.0/features/speculative_decoding/) · [Численная точность PyTorch](https://docs.pytorch.org/docs/main/notes/numerical_accuracy.html)
+
+Для запроса с кортежем обычная модель на T4 присвоила двум токенам одну и ту же логвероятность. Вариант с EAGLE3 разделил их на 0,015625. Такое измерение объясняет конкретный случай. Детерминированный режим vLLM требует NVIDIA с compute capability от 8.0, тогда как у T4 она 7.5. Для этой платформы сохраняем результаты сравнений каждого варианта с обычной генерацией на тех же картах. [Сохранённые значения T4](../experiments/native-attention-v1/tuple-t4-logprobs.json) · [Аппаратные требования vLLM](https://docs.vllm.ai/en/v0.34.0/features/batch_invariance/#hardware-requirements)
