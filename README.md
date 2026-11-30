@@ -28,6 +28,8 @@ A second inspection used NVIDIA cuobjdump on the exact cached wheels. PyTorch an
 
 The FP16 EAGLE3 configuration uses one vLLM server with tensor parallelism across both cards. It enables prefix caching and chunked prefill, uses a 2,048-token iteration budget, admits up to 64 active sequences and sets the GPU memory utilization target to 0.92. All requests use the same Qwen3 target, head and acceptance policy. Both API endpoints and their streaming responses are implemented by vLLM.
 
+A third full run of the static FP16 EAGLE3 profile scored +67.4 against the published reference and +58.8 against the baseline in its own session. Quality was 226/300, all 671 requests returned successfully, and 37 of 64 long documents met the limit. [Repeated full run](experiments/eagle3-repeat-live.txt)
+
 Another cold run reached health in **678.0 seconds** and passed the API check on a fresh T4 pair. This live start includes checkout and installation. Its code revision was 4d92215. [Private T4 notebook](https://www.kaggle.com/code/wefffwe/qwen3-t4-long-prefill/versions/1)
 
 The clean leader committed 2.02 GiB of KV memory per card after warmup, sufficient for 28,672 tokens. CUDA graphs occupied 1.56 GiB per card. Replaying the pinned allocator with the rounded log values gives the same 2.07 GiB allowance with the configured 0.92 utilization or the full startup budget. The compact prefill experiment changes one setting. It uses eight prefill token sizes compared to 51, retaining all 33 target decode and 21 draft decode request sizes. Measure the post-warmup KV token count, greedy output, latency and full score to evaluate the cost of padding and eager fallback. [Allocator and graph replay](experiments/prefill-graph-budget.json)
