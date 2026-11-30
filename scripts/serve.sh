@@ -13,7 +13,7 @@ case "$profile" in
         cd "${KIT:?set KIT to the copied contest kit}"
         exec bash serve_baseline.sh
         ;;
-    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-nccl|fp16-tp-short-jobs|fp16-tp-batch1024|fp16-tp-long-admission|fp16-tp-eagle3|fp16-tp-eagle3-local-argmax|fp16-tp-eagle3-k5|fp16-tp-eagle3-short-jobs|fp16-tp-eagle3-dynamic|fp16-tp-eagle3-batch1024|pp2)
+    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-nccl|fp16-tp-short-jobs|fp16-tp-batch1024|fp16-tp-long-admission|fp16-tp-dflash|fp16-tp-eagle3|fp16-tp-eagle3-local-argmax|fp16-tp-eagle3-k5|fp16-tp-eagle3-short-jobs|fp16-tp-eagle3-dynamic|fp16-tp-eagle3-batch1024|pp2)
         repo=Qwen/Qwen3-8B
         revision=b968826d9c46dd6066d109eabc6255188de91218
         ;;
@@ -99,6 +99,19 @@ if sys.argv[2].endswith("-local-argmax"):
 if sys.argv[2].endswith("-dynamic"):
     config["num_speculative_tokens_per_batch_size"] = [[1, 4, 3], [5, 16, 1], [17, 64, 0]]
 print(json.dumps(config))
+PYCONFIG
+    )
+    args+=(--speculative-config "$spec")
+fi
+if [[ "$profile" == fp16-tp-dflash ]]; then
+    draft=$(python scripts/weights.py z-lab/Qwen3-8B-DFlash-b16 9b41424b7109f9c5413454f481b09a82b85333f4)
+    spec=$(python - "$draft" <<'PYCONFIG'
+import json
+import sys
+
+print(json.dumps(dict(method="dflash", model=sys.argv[1], num_speculative_tokens=15,
+                      attention_backend="TRITON_ATTN", rejection_sample_method="standard",
+                      num_speculative_tokens_per_batch_size=[[1, 4, 15], [5, 16, 7], [17, 64, 3]])))
 PYCONFIG
     )
     args+=(--speculative-config "$spec")

@@ -24,6 +24,8 @@ def resolve(repo, revision):
                            root / "qwen3-8b-awq/Qwen3-8B-AWQ"),
         "eagle3-files.json": (root / "notebooks/wefffwe/qwen3-eagle3-weight-cache/eagle3",
                               root / "qwen3-eagle3-weight-cache/eagle3"),
+        "dflash-files.json": (root / "notebooks/wefffwe/qwen3-dflash-weight-cache/dflash",
+                              root / "qwen3-dflash-weight-cache/dflash"),
         "gptq8-files.json": (root / "notebooks/wefffwe/qwen3-gptq8-weight-cache/gptq8",
                              root / "qwen3-gptq8-weight-cache/gptq8"),
         "w8a8-files.json": (root / "notebooks/wefffwe/qwen3-w8a8-weight-cache/w8a8",
