@@ -1,0 +1,14 @@
+{
+  "id": "wefffwe/qwen3-public-dependency-preparation",
+  "title": "Qwen3 Public Dependency Preparation",
+  "code_file": "trial.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "natmin322/qwen3-8b"
+  ],
+  "kernel_sources": []
+}
