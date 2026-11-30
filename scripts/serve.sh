@@ -2,7 +2,7 @@
 # Foreground supervisor. The notebook launcher owns its process group.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-profile=${PROFILE:-awq-replicas}
+profile=${PROFILE:-fp16-tp-eagle3}
 cards=$(nvidia-smi --query-gpu=name --format=csv,noheader)
 if [[ $(grep -ci 'T4' <<<"$cards") != 2 ]]; then
     echo "Expected two NVIDIA T4 GPUs; detected: $cards" >&2

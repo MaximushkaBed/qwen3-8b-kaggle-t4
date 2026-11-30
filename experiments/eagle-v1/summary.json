@@ -1,0 +1,197 @@
+{
+  "baseline": {
+    "correct": 225,
+    "score_published": 8.1,
+    "errors": 1,
+    "requests": 466,
+    "good_per_min": {
+      "S3": 3.2,
+      "S1": 55.25,
+      "S2": 3.3,
+      "S4": 55.0
+    },
+    "mean_gpu": {
+      "S3": [
+        99.7,
+        99.57
+      ],
+      "S1": [
+        100,
+        100
+      ],
+      "S2": [
+        99.86,
+        99.61
+      ],
+      "S4": [
+        99.11,
+        99.11
+      ]
+    },
+    "ready_seconds": 552.82
+  },
+  "fp16-tp-matched": {
+    "correct": 227,
+    "score_published": 5.6,
+    "errors": 0,
+    "requests": 464,
+    "good_per_min": {
+      "S3": 3.2,
+      "S1": 55.25,
+      "S2": 3.0,
+      "S4": 54.5
+    },
+    "mean_gpu": {
+      "S3": [
+        99.94,
+        99.92
+      ],
+      "S1": [
+        100,
+        100
+      ],
+      "S2": [
+        99.69,
+        99.62
+      ],
+      "S4": [
+        99.11,
+        99.11
+      ]
+    },
+    "ready_seconds": 160.31,
+    "score_same_session": 0.0
+  },
+  "fp16-tp-eagle3": {
+    "correct": 226,
+    "score_published": 65.8,
+    "errors": 0,
+    "requests": 674,
+    "good_per_min": {
+      "S3": 6.6,
+      "S1": 90.75,
+      "S2": 3.5,
+      "S4": 87.5
+    },
+    "mean_gpu": {
+      "S3": [
+        99.97,
+        99.97
+      ],
+      "S1": [
+        100,
+        100
+      ],
+      "S2": [
+        99.64,
+        99.64
+      ],
+      "S4": [
+        99.1,
+        99.11
+      ]
+    },
+    "ready_seconds": 280.48,
+    "score_same_session": 53.1,
+    "greedy": {
+      "probes": 12,
+      "mismatches": []
+    },
+    "speculation": {
+      "S3": {
+        "num_drafts": 6798,
+        "num_draft_tokens": 20394,
+        "num_accepted_tokens": 10611,
+        "acceptance_percent": 52.03,
+        "accepted_per_draft": 1.561
+      },
+      "S1": {
+        "num_drafts": 35472,
+        "num_draft_tokens": 106416,
+        "num_accepted_tokens": 63170,
+        "acceptance_percent": 59.36,
+        "accepted_per_draft": 1.781
+      },
+      "S2": {
+        "num_drafts": 1755,
+        "num_draft_tokens": 5265,
+        "num_accepted_tokens": 1740,
+        "acceptance_percent": 33.05,
+        "accepted_per_draft": 0.991
+      },
+      "S4": {
+        "num_drafts": 19897,
+        "num_draft_tokens": 59691,
+        "num_accepted_tokens": 32798,
+        "acceptance_percent": 54.95,
+        "accepted_per_draft": 1.648
+      }
+    }
+  },
+  "fp16-tp-eagle3-dynamic": {
+    "correct": 227,
+    "score_published": 25.7,
+    "errors": 0,
+    "requests": 462,
+    "good_per_min": {
+      "S3": 6.6,
+      "S1": 51.25,
+      "S2": 3.7,
+      "S4": 55.5
+    },
+    "mean_gpu": {
+      "S3": [
+        99.77,
+        99.61
+      ],
+      "S1": [
+        100,
+        100
+      ],
+      "S2": [
+        100,
+        100
+      ],
+      "S4": [
+        99.11,
+        99.11
+      ]
+    },
+    "ready_seconds": 250.23,
+    "score_same_session": 16.1,
+    "greedy": {
+      "probes": 12,
+      "mismatches": []
+    },
+    "speculation": {
+      "S3": {
+        "num_drafts": 6811,
+        "num_draft_tokens": 20433,
+        "num_accepted_tokens": 10594,
+        "acceptance_percent": 51.85,
+        "accepted_per_draft": 1.555
+      },
+      "S1": {
+        "num_drafts": 1207,
+        "num_draft_tokens": 1273,
+        "num_accepted_tokens": 982,
+        "acceptance_percent": 77.14,
+        "accepted_per_draft": 0.814
+      },
+      "S2": {
+        "num_drafts": 2187,
+        "num_draft_tokens": 2289,
+        "num_accepted_tokens": 1281,
+        "acceptance_percent": 55.96,
+        "accepted_per_draft": 0.586
+      },
+      "S4": {
+        "num_drafts": 2717,
+        "num_draft_tokens": 3351,
+        "num_accepted_tokens": 2464,
+        "acceptance_percent": 73.53,
+        "accepted_per_draft": 0.907
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+data: 22298 dialogs, 1038 S3 prompts, 6404 S4 prompts, 375 documents
+== S3: window 300 s
+   S3: 17 requests, {'ok': 17}, took 317 s
+== S1: window 240 s
+   S1: 253 requests, {'ok': 253}, took 267 s
+== S2: window 600 s
+   S2: 64 requests, {'ok': 64}, took 273 s
+== S4: window 120 s
+   S4: 132 requests, {'ok': 131, 'error': 1}, took 138 s
+saved /kaggle/working/results/20261130-040532-baseline/run.json; now: python score.py --run /kaggle/working/results/20261130-040532-baseline/run.json

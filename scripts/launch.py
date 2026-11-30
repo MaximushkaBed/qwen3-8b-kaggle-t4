@@ -136,7 +136,7 @@ def start(profile, origin):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", nargs="?", default="awq-replicas")
+    parser.add_argument("profile", nargs="?", default="fp16-tp-eagle3")
     parser.add_argument("--stop", action="store_true")
     parser.add_argument("--origin", type=float, default=time.monotonic(), help="monotonic time at first notebook cell")
     args = parser.parse_args()

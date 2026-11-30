@@ -1,0 +1,7473 @@
+{
+  "source": {
+    "repo": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "verified_sha256": true
+  },
+  "verified_exact": true,
+  "chunk_words": 4194304,
+  "format": {
+    "block_words": 128,
+    "block_bytes": 196,
+    "overflow_extra_bytes": 64,
+    "max_nonzero_exponent_range": 14,
+    "zero_exponent_nibble": 15,
+    "tail": "verbatim uint16",
+    "non_bf16": "verbatim"
+  },
+  "aggregate": {
+    "words": 8190735360,
+    "bf16_words": 8190735360,
+    "blocks": 63990120,
+    "overflow_blocks": 1122045,
+    "tail_words": 0,
+    "zero_exponent_words": 51844,
+    "inf_nan_words": 0,
+    "original_bytes": 16381470720,
+    "encoded_bytes": 12613874400,
+    "tensors": 399,
+    "verbatim_tensors": 0,
+    "bits_per_bf16_word": 12.320138640152573,
+    "encoded_to_original": 0.7700086650095358,
+    "two_replicas_original_bytes": 32762941440,
+    "two_replicas_encoded_bytes": 25227748800
+  },
+  "tensors": [
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.embed_tokens.weight",
+      "dtype": "BF16",
+      "shape": [
+        151936,
+        4096
+      ],
+      "words": 622329856,
+      "bf16_words": 622329856,
+      "blocks": 4861952,
+      "overflow_blocks": 63143,
+      "tail_words": 0,
+      "zero_exponent_words": 51844,
+      "inf_nan_words": 0,
+      "original_bytes": 1244659712,
+      "encoded_bytes": 956983744,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.0.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.0.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5534,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77424512,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.0.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5628,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77430528,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.0.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5552,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77425664,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.0.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.0.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.0.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 427,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6449856,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.0.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1695,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25798592,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.0.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.0.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1698,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25798784,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.0.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 484,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6453504,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.1.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.1.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 40562,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 79666304,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.1.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 37104,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 79444992,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.1.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 7329,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77539392,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.1.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 1,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6336,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.1.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.1.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 472,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6452736,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.1.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1737,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25801280,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.1.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.1.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1936,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25814016,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.1.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 462,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6452096,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.2.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.2.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 44587,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 79923904,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.2.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 40494,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 79661952,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.2.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 10726,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77756800,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.2.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.2.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.2.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 505,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6454848,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.2.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1672,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25797120,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.2.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.2.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1800,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25805312,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.2.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 503,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6454720,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.3.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.3.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 40007,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 79630784,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.3.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 43310,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 79842176,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.3.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 6956,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77515520,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.3.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 2,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6400,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.3.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.3.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 468,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6452480,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.3.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1740,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25801472,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.3.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.3.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1855,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25808832,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.3.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 455,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6451648,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.4.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.4.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 7440,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77546496,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.4.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 8010,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77582976,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.4.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5692,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77434624,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.4.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 1,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6336,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.4.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.4.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 455,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6451648,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.4.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1741,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25801536,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.4.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.4.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1810,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25805952,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.4.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 475,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6452928,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.5.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.5.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5851,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77444800,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.5.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5418,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77417088,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.5.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5739,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77437632,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.5.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 1,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6336,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.5.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.5.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 461,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6452032,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.5.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1766,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25803136,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.5.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.5.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1802,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25805440,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.5.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 458,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6451840,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.6.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.6.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5881,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77446720,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.6.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5068,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77394688,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.6.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5749,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77438272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.6.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.6.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.6.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 453,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6451520,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.6.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1822,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25806720,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.6.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.6.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1874,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25810048,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.6.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 487,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6453696,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.7.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 447,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6451136,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.7.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1841,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25807936,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00001-of-00005.safetensors",
+      "name": "model.layers.7.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 453,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6451520,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.10.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.10.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5770,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77439616,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.10.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5318,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77410688,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.10.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5714,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77436032,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.10.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 1,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6336,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.10.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 1,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 260,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.10.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 466,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6452352,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.10.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1751,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25802176,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.10.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.10.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1875,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25810112,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.10.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 507,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6454976,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.11.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.11.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5682,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77433984,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.11.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5321,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77410880,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.11.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5784,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77440512,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.11.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 2,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6400,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.11.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.11.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 473,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6452800,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.11.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1742,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25801600,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.11.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.11.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1943,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25814464,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.11.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 446,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6451072,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.12.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.12.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5681,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77433920,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.12.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5455,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77419456,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.12.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5823,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77443008,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.12.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 2,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6400,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.12.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 1,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 260,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.12.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 460,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6451968,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.12.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1692,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25798400,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.12.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.12.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1815,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25806272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.12.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 505,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6454848,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.13.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.13.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5757,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77438784,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.13.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5524,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77423872,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.13.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5719,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77436352,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.13.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.13.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.13.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 472,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6452736,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.13.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1697,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25798720,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.13.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.13.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1913,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25812544,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.13.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 482,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6453376,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.14.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.14.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5822,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77442944,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.14.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5534,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77424512,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.14.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5707,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77435584,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.14.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 2,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6400,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.14.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.14.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 444,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6450944,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.14.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1775,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25803712,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.14.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.14.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1839,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25807808,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.14.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 479,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6453184,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.15.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.15.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5790,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77440896,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.15.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5546,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77425280,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.15.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5895,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77447616,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.15.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.15.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.15.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 481,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6453312,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.15.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1741,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25801536,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.15.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.15.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1841,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25807936,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.15.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 551,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6457792,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.16.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.16.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5988,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77453568,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.16.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5506,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77422720,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.16.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5700,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77435136,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.16.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.16.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.16.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 477,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6453056,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.16.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1784,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25804288,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.16.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.16.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1860,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25809152,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.16.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 503,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6454720,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.17.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5750,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77438336,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.17.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.17.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 474,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6452864,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.17.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1709,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25799488,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.17.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.17.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1779,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25803968,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.17.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 513,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6455360,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.7.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.7.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5622,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77430144,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.7.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5257,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77406784,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.7.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5788,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77440768,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.7.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 2,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6400,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.7.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.7.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1801,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25805376,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.7.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.8.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.8.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5625,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77430336,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.8.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5377,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77414464,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.8.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5513,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77423168,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.8.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.8.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.8.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 434,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6450304,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.8.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1749,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25802048,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.8.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.8.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1808,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25805824,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.8.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 418,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6449280,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.9.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.9.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5837,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77443904,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.9.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5404,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77416192,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.9.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5808,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77442048,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.9.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.9.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.9.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 481,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6453312,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.9.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1738,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25801344,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.9.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.9.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1854,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25808768,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00002-of-00005.safetensors",
+      "name": "model.layers.9.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 462,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6452096,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.17.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.17.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5844,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77444352,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.17.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5753,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77438528,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.17.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.18.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.18.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5773,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77439808,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.18.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5713,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77435968,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.18.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5810,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77442176,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.18.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.18.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.18.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 442,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6450816,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.18.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1770,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25803392,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.18.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.18.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1809,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25805888,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.18.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 508,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6455040,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.19.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.19.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5863,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77445568,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.19.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5654,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77432192,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.19.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5773,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77439808,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.19.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 1,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6336,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.19.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.19.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 545,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6457408,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.19.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1748,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25801984,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.19.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.19.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 2000,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25818112,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.19.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 470,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6452608,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.20.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.20.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5848,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77444608,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.20.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5700,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77435136,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.20.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5681,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77433920,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.20.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.20.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.20.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 449,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6451264,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.20.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1780,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25804032,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.20.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.20.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1896,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25811456,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.20.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 490,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6453888,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.21.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.21.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5928,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77449728,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.21.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5816,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77442560,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.21.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5702,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77435264,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.21.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 1,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6336,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.21.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.21.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 438,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6450560,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.21.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1744,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25801728,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.21.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.21.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1885,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25810752,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.21.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 546,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6457472,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.22.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.22.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5916,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77448960,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.22.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5769,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77439552,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.22.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5742,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77437824,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.22.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 1,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6336,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.22.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.22.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 438,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6450560,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.22.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1763,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25802944,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.22.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.22.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1807,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25805760,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.22.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 531,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6456512,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.23.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.23.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5830,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77443456,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.23.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5643,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77431488,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.23.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5643,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77431488,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.23.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.23.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.23.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 444,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6450944,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.23.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1768,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25803264,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.23.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.23.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1864,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25809408,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.23.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 575,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6459328,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.24.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.24.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5611,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77429440,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.24.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5495,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77422016,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.24.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5524,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77423872,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.24.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 1,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6336,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.24.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.24.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 497,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6454336,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.24.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1724,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25800448,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.24.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.24.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1867,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25809600,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.24.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 625,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6462528,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.25.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.25.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5524,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77423872,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.25.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5556,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77425920,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.25.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5527,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77424064,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.25.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 2,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6400,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.25.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.25.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 428,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6449920,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.25.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1742,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25801600,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.25.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.25.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1858,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25809024,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.25.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 460,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6451968,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.26.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.26.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5409,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77416512,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.26.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5428,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77417728,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.26.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5600,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77428736,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.26.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 1,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6336,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.26.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 1,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 260,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.26.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 455,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6451648,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.26.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1679,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25797568,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.26.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.26.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1906,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25812096,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.26.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 474,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6452864,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.27.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5521,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77423680,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.27.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5374,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77414272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.27.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.27.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 441,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6450752,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.27.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1769,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25803328,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.27.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.27.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1829,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25807168,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00003-of-00005.safetensors",
+      "name": "model.layers.27.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 513,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6455360,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.27.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.27.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5558,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77426048,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.27.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 1,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6336,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.28.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.28.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5449,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77419072,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.28.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5519,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77423552,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.28.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5434,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77418112,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.28.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 2,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6400,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.28.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.28.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 499,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6454464,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.28.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1751,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25802176,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.28.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.28.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1774,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25803648,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.28.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 499,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6454464,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.29.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.29.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5291,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77408960,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.29.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5492,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77421824,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.29.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5252,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77406464,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.29.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 1,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6336,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.29.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.29.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 459,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6451904,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.29.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1770,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25803392,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.29.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.29.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1857,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25808960,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.29.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 551,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6457792,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.30.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.30.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5222,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77404544,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.30.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5570,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77426816,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.30.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5240,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77405696,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.30.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.30.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.30.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 480,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6453248,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.30.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1783,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25804224,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.30.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.30.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1911,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25812416,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.30.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 502,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6454656,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.31.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.31.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5160,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77400576,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.31.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5486,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77421440,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.31.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5233,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77405248,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.31.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.31.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.31.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 518,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6455680,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.31.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1777,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25803840,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.31.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.31.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1892,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25811200,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.31.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 512,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6455296,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.32.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.32.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5177,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77401664,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.32.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5619,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77429952,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.32.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5279,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77408192,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.32.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 2,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6400,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.32.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.32.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 495,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6454208,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.32.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1754,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25802368,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.32.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.32.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1976,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25816576,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.32.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 527,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6456256,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.33.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.33.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5135,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77398976,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.33.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5632,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77430784,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.33.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5293,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77409088,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.33.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.33.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.33.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 506,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6454912,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.33.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1837,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25807680,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.33.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 1,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 260,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.33.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1889,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25811008,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.33.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 539,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6457024,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.34.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.34.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5621,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77430080,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.34.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5355,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77413056,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.34.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5289,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77408832,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.34.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 1,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6336,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.34.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.34.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 518,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6455680,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.34.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1755,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25802432,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.34.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.34.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1887,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25810880,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.34.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 539,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6457024,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.35.input_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.35.mlp.down_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        12288
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 6413,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77480768,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.35.mlp.gate_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5411,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77416640,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.35.mlp.up_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        12288,
+        4096
+      ],
+      "words": 50331648,
+      "bf16_words": 50331648,
+      "blocks": 393216,
+      "overflow_blocks": 5378,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 100663296,
+      "encoded_bytes": 77414528,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.35.post_attention_layernorm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6272,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.35.self_attn.k_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.35.self_attn.k_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 481,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6453312,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.35.self_attn.o_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1820,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25806592,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.35.self_attn.q_norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        128
+      ],
+      "words": 128,
+      "bf16_words": 128,
+      "blocks": 1,
+      "overflow_blocks": 0,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 256,
+      "encoded_bytes": 196,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.35.self_attn.q_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "words": 16777216,
+      "bf16_words": 16777216,
+      "blocks": 131072,
+      "overflow_blocks": 1793,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 33554432,
+      "encoded_bytes": 25804864,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.layers.35.self_attn.v_proj.weight",
+      "dtype": "BF16",
+      "shape": [
+        1024,
+        4096
+      ],
+      "words": 4194304,
+      "bf16_words": 4194304,
+      "blocks": 32768,
+      "overflow_blocks": 537,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8388608,
+      "encoded_bytes": 6456896,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00004-of-00005.safetensors",
+      "name": "model.norm.weight",
+      "dtype": "BF16",
+      "shape": [
+        4096
+      ],
+      "words": 4096,
+      "bf16_words": 4096,
+      "blocks": 32,
+      "overflow_blocks": 2,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 8192,
+      "encoded_bytes": 6400,
+      "verbatim": false
+    },
+    {
+      "shard": "model-00005-of-00005.safetensors",
+      "name": "lm_head.weight",
+      "dtype": "BF16",
+      "shape": [
+        151936,
+        4096
+      ],
+      "words": 622329856,
+      "bf16_words": 622329856,
+      "blocks": 4861952,
+      "overflow_blocks": 64883,
+      "tail_words": 0,
+      "zero_exponent_words": 0,
+      "inf_nan_words": 0,
+      "original_bytes": 1244659712,
+      "encoded_bytes": 957095104,
+      "verbatim": false
+    }
+  ]
+}
