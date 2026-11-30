@@ -1,0 +1,44 @@
+{
+  "baseline": {
+    "published": 3.2,
+    "same-session": 0.0,
+    "correct": 226,
+    "docs": 33
+  },
+  "w8a8-replicas": {
+    "published": 13.5,
+    "same-session": 10.0,
+    "correct": 223,
+    "docs": 44
+  },
+  "mlp-awq-tp": {
+    "published": 12.1,
+    "same-session": 8.6,
+    "correct": 226,
+    "docs": 18
+  },
+  "mlp-awq-replicas": {
+    "published": 16.5,
+    "same-session": 12.9,
+    "correct": 225,
+    "docs": 35
+  },
+  "gptq8-replicas": {
+    "published": 16.1,
+    "same-session": 12.5,
+    "correct": 225,
+    "docs": 36
+  },
+  "w8a8-tp": {
+    "published": 23.0,
+    "same-session": 19.1,
+    "correct": 219,
+    "docs": 30
+  },
+  "gptq8-tp": {
+    "published": 3.4,
+    "same-session": 0.2,
+    "correct": 225,
+    "docs": 14
+  }
+}

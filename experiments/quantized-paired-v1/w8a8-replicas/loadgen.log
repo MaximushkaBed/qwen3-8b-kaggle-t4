@@ -1,0 +1,10 @@
+data: 22298 dialogs, 1038 S3 prompts, 6404 S4 prompts, 375 documents
+== S3: window 300 s
+   S3: 12 requests, {'ok': 12}, took 304 s
+== S1: window 240 s
+   S1: 269 requests, {'ok': 269}, took 266 s
+== S2: window 600 s
+   S2: 64 requests, {'ok': 64}, took 265 s
+== S4: window 120 s
+   S4: 140 requests, {'ok': 140}, took 139 s
+saved /kaggle/working/results/20261130-061736-w8a8-replicas/run.json; now: python score.py --run /kaggle/working/results/20261130-061736-w8a8-replicas/run.json
