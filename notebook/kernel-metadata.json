@@ -10,10 +10,11 @@
   "machine_shape": "NvidiaTeslaT4",
   "dataset_sources": [
     "gefghfhrgbnrtbrtbrt/devops-contest-inference-2xt4",
-    "raufrahim/qwen3-8b-awq",
-    "wefffwe/qwen3-inference-source"
+    "wefffwe/qwen3-inference-source",
+    "natmin322/qwen3-8b"
   ],
   "kernel_sources": [
-    "wefffwe/qwen3-t4-wheel-cache"
+    "wefffwe/qwen3-t4-wheel-cache",
+    "wefffwe/qwen3-eagle3-weight-cache"
   ]
 }
