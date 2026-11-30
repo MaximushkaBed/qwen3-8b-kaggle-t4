@@ -104,9 +104,15 @@ The `fp16-tp-long-admission` and `awq-tp-long-admission` trials test whether the
 
 The FP16 TP2 experiment compares `fp16-tp-matched`, `fp16-tp-eagle3` and `fp16-tp-eagle3-dynamic` on one T4 pair. The static profile proposes up to three tokens. The dynamic profile proposes three at batch sizes 1–4, one at 5–16, and zero at 17–64. Both use standard target verification and compare greedy output tokens with the matched FP16 control. The thresholds are experimental. [vLLM dynamic speculative decoding](https://github.com/vllm-project/vllm/blob/v0.34.0/docs/features/speculative_decoding/dynamic_speculative_decoding.md)
 
+A matched 1,024-token experiment uses `fp16-tp-batch1024` and `fp16-tp-eagle3-batch1024`. The first is the greedy control for the second. Both keep the same FP16 weights, 64 active slots and tensor parallelism. The smaller iteration budget tests whether limiting each prefill step gives active decodes enough time to finish long documents.
+
 The 8-bit trial compares `gptq8-tp` with `gptq8-replicas` as a potential way to recover quality. Both profiles use the same public GPTQ INT8 Qwen3-8B weights, symmetric groups of 128 and FP16 activations. They load the original Qwen tokenizer at its pinned revision. The checkpoint is third-party and licensed Apache-2.0. [Checkpoint](https://huggingface.co/JunHowie/Qwen3-8B-GPTQ-Int8/tree/e131f54dea2ba1f99bbee218f75548ed00646cb9) · [Pinned file hashes](scripts/gptq8-files.json)
 
 The `w8a8-tp` and `w8a8-replicas` experiments target document prefill using INT8 matrix multiply on T4. The Apache-2.0 checkpoint uses SmoothQuant followed by GPTQ, static per-channel INT8 weights and dynamic per-token INT8 activations. The publisher identifies the calibration data as the first 512 examples of UltraChat-200k `train_sft`. Both profiles use the pinned official Qwen tokenizer. Throughput and accuracy on this workload still need measurement. [Checkpoint and calibration recipe](https://huggingface.co/ramblingpolymath/Qwen3-8B-W8A8/tree/c950738a755f4698d0de6485edb508a9d3585de9) · [SmoothQuant paper](https://proceedings.mlr.press/v202/xiao23c.html)
+
+The CPU-only Kaggle preparation verified all 14 GPTQ INT8 files (9,619,912,417 bytes) in 352.25 seconds. [GPTQ INT8 report](experiments/gptq8-provisioning.json)
+
+A second CPU run verified all 12 W8A8 files (9,454,520,623 bytes) in 75.67 seconds against their pinned SHA-256 hashes. The timer covers download and verification. Engine initialization is measured separately on each GPU run. [Verified file sizes and hashes](experiments/w8a8-provisioning.json)
 
 ### CPU tokenizer check
 

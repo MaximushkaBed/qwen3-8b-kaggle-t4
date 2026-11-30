@@ -50,6 +50,7 @@ if __name__ == "__main__":
         "awq-replicas-eagle3": "awq-replicas",
         "fp16-tp-eagle3": "fp16-tp-matched",
         "fp16-tp-eagle3-dynamic": "fp16-tp-matched",
+        "fp16-tp-eagle3-batch1024": "fp16-tp-batch1024",
     }
     required_controls = {controls[p] for p in args.profiles if p in controls}
     for index, profile in enumerate(args.profiles):

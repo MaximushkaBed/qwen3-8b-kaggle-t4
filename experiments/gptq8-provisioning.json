@@ -1,0 +1,63 @@
+{
+  "repo": "JunHowie/Qwen3-8B-GPTQ-Int8",
+  "revision": "e131f54dea2ba1f99bbee218f75548ed00646cb9",
+  "files": {
+    "added_tokens.json": {
+      "bytes": 707,
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+    },
+    "chat_template.jinja": {
+      "bytes": 4116,
+      "sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5"
+    },
+    "config.json": {
+      "bytes": 2102,
+      "sha256": "bc5d6c409ab618c6d654d12209642a47a4cb719386af9b43a8900484a7ddacbf"
+    },
+    "generation_config.json": {
+      "bytes": 214,
+      "sha256": "e01064dd848f648bd00b6d73acf204f1eb992ec84e21d0dfc51cb0e0fa6ef10d"
+    },
+    "merges.txt": {
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    },
+    "model-00001-of-00003.safetensors": {
+      "bytes": 3959873080,
+      "sha256": "f1ba23c6d636bf903700123c864c273759adf4e5d8472205003fe2c888c4a26c"
+    },
+    "model-00002-of-00003.safetensors": {
+      "bytes": 3952558800,
+      "sha256": "8e5ba19c1d7e7a3dc77db37feba09c7dc4f0e1dc6ef4c26b212d06c3154f40ec"
+    },
+    "model-00003-of-00003.safetensors": {
+      "bytes": 1691501432,
+      "sha256": "06995930d868532f9a5151ee0448afa56de95761b292f973a635799803a6b9f4"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 94227,
+      "sha256": "7d825cbe40df96206944e7fb6868a27abcedc258f8e0b5607c610de218c85f8f"
+    },
+    "quantize_config.json": {
+      "bytes": 485,
+      "sha256": "64192d9a4a3664853e2fbb1cca5d8954d6a2fe4a644562bf2bb92a82c0699660"
+    },
+    "special_tokens_map.json": {
+      "bytes": 491,
+      "sha256": "1d9f8cb9d4baa23718b4bd6ad3fa50e617966a623bcdee3039764c4acbed50dd"
+    },
+    "tokenizer.json": {
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    "tokenizer_config.json": {
+      "bytes": 5423,
+      "sha256": "f2bbce4c3e48c1636dbf7ab3d467d0797017032c4e579bba87d561598465b7c0"
+    },
+    "vocab.json": {
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  },
+  "download_and_verify_seconds": 352.2527977650001
+}

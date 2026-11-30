@@ -13,7 +13,7 @@ case "$profile" in
         cd "${KIT:?set KIT to the copied contest kit}"
         exec bash serve_baseline.sh
         ;;
-    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-long-admission|fp16-tp-eagle3|fp16-tp-eagle3-dynamic|pp2)
+    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-batch1024|fp16-tp-long-admission|fp16-tp-eagle3|fp16-tp-eagle3-dynamic|fp16-tp-eagle3-batch1024|pp2)
         repo=Qwen/Qwen3-8B
         revision=b968826d9c46dd6066d109eabc6255188de91218
         ;;
@@ -60,6 +60,7 @@ export OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
 max_seqs=64
 batch_tokens=2048
 if [[ "$profile" == awq-tp-batch4096 ]]; then batch_tokens=4096; fi
+if [[ "$profile" == fp16-tp-batch1024 || "$profile" == fp16-tp-eagle3-batch1024 ]]; then batch_tokens=1024; fi
 if [[ "$profile" == awq-tp-seqs32 ]]; then max_seqs=32; fi
 if [[ "$profile" == awq-replicas-seqs16 ]]; then max_seqs=16; fi
 args+=(--max-model-len 16384 --enable-prefix-caching --enable-chunked-prefill
