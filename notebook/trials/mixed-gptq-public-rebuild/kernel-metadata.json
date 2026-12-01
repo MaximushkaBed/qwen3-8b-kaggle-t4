@@ -1,0 +1,14 @@
+{
+  "id": "wefffwe/qwen3-mixed-gptq-public-rebuild",
+  "title": "Qwen3 Mixed GPTQ Public Rebuild",
+  "code_file": "trial.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_internet": true,
+  "enable_gpu": false,
+  "dataset_sources": [
+    "wefffwe/qwen3-inference-source"
+  ],
+  "kernel_sources": []
+}

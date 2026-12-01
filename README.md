@@ -80,6 +80,18 @@ Across the two ranks and both client counts, the fused MLP gate/up and the down 
 
 A separate T4 test compared all four per-rank matrix shapes at 1, 4, 32 and 128 input rows. With four rows, symmetric group-128 GPTQ4 was 1.63× as fast as GPTQ8 for gate/up and 1.56× for down. With 128 rows the corresponding factors were 1.06× and 1.08×. Dense FP16 using the same dequantized GPTQ8 values was slower with four rows and faster with 128 (1.29× and 1.19×). Switching only the W8 reduction to FP16 changed the MLP timings by at most 2%. These CUDA graph measurements use seeded synthetic weights. Each output was checked against FP32 multiplication using its own dequantized matrix. Each of seven randomized samples was bracketed by measurements of the production W8 reduction. [Raw timings and numerical errors](experiments/marlin-projections-v1/timings.json) · [Executed timing notebook](https://www.kaggle.com/code/wefffwe/qwen3-t4-marlin-projections/versions/1)
 
+### Mixed GPTQ target
+
+The experimental target stores the gate and up matrices at four bits in all 36 layers. The attention and down projections retain the release GPTQ8 tensors. All requests use the same 72 four-bit matrices. The builder copies the packed tensors from the two public group-128 GPTQ checkpoints, preserves the release tokenizer and records the SHA-256 of every output file. The 1,155 tensors occupy 7,777,708,032 bytes, saving 1.70 GiB versus the GPTQ8 checkpoint. [Build script](scripts/build_mixed_gptq.py) · [Pinned output checksums](scripts/mixed-gate-files.json) · [Executed checkpoint build](https://www.kaggle.com/code/wefffwe/qwen3-mixed-gptq-target/versions/1) · [GPTQ4 source](https://huggingface.co/JunHowie/Qwen3-8B-GPTQ-Int4/tree/f08c8ea5f60e1fe34ff4a45edb58e8ca958560c3) · [GPTQ8 source](https://huggingface.co/JunHowie/Qwen3-8B-GPTQ-Int8/tree/e131f54dea2ba1f99bbee218f75548ed00646cb9)
+
+A fresh Kaggle CPU worker rebuilt the checkpoint from anonymous public downloads and verified all 19 files in 180.1 seconds, including source checkout and dependency setup. The serving experiment also requires vLLM installation and GPU initialization. [Rebuild result](experiments/marlin-projections-v1/public-rebuild.json) · [Executed rebuild notebook](https://www.kaggle.com/code/wefffwe/qwen3-mixed-gptq-public-rebuild/versions/1)
+
+Run the experimental server from the checked-out repository.
+
+```bash
+python scripts/launch.py mixed-gate-tp-eagle3-short-decode-tensor-attention
+```
+
 ### Native small-batch projection trial
 
 The earlier scalar decoder for exact packed weights lost to PyTorch at two or more rows on the TP2 projections. The new diagnostic rearranges each 8×16 BF16 weight tile into 32 lane fragments. The packed kernel reconstructs the original values, rounds to FP16 like the server and feeds two native SM75 matrix instructions per tile. An offline lane model checked normal and exceptional exponent blocks, odd batch tails and both reduction layouts. NVRTC 12.9 compiled the packed variants using 39 and 40 registers with zero spill loads or stores. The queued private T4 study checks all outputs against an independent FP64 reference, compares dense and packed native outputs bit for bit and times the same projections against PyTorch. [CUDA source](scripts/sm75/packed_projection.cu) · [CPU and T4 checks](scripts/bench_fragment_gemm.py) · [Compiler resource report](experiments/fragment-gemm-codegen.json)

@@ -1,0 +1,26 @@
+{
+  "seconds": 180.11673985,
+  "verified_files": 19,
+  "revision": "933ace0a25ad034ebc9eadb4d849f56c82d824d3d9bfd7f7ed6a8f8ca744f307",
+  "sources": {
+    "variant": "w4_gate_up",
+    "models": {
+      "8": [
+        "JunHowie/Qwen3-8B-GPTQ-Int8",
+        "e131f54dea2ba1f99bbee218f75548ed00646cb9"
+      ],
+      "4": [
+        "JunHowie/Qwen3-8B-GPTQ-Int4",
+        "f08c8ea5f60e1fe34ff4a45edb58e8ca958560c3"
+      ]
+    },
+    "tensors": 1155,
+    "tensor_bytes": 7777708032,
+    "four_bit_matrices": 72,
+    "override": {
+      "+:^model\\.layers\\.\\d+\\.mlp\\.(?:gate_proj|up_proj|gate_up_proj)$": {
+        "bits": 4
+      }
+    }
+  }
+}
