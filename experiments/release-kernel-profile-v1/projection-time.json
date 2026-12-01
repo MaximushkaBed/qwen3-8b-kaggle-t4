@@ -1,0 +1,118 @@
+[
+  {
+    "trace": "clients-1_rank0.1796115987567818091.pt.trace.json.gz",
+    "target_forwards": 17,
+    "summed_device_us": 469820.834,
+    "projection_us": {
+      "qkv": 34473.43699999999,
+      "attention_out": 24597.068999999996,
+      "gate_up": 120971.19000000005,
+      "down": 62399.922
+    },
+    "calls": {
+      "qkv": 612,
+      "attention_out": 612,
+      "gate_up": 612,
+      "down": 612
+    },
+    "calls_with_multiple_kernels": {
+      "qkv": 0,
+      "attention_out": 0,
+      "gate_up": 0,
+      "down": 0
+    },
+    "fraction_of_device_kernel_time": {
+      "qkv": 0.0733757094305443,
+      "attention_out": 0.05235414698531653,
+      "gate_up": 0.2574836645068832,
+      "down": 0.13281642167448027
+    }
+  },
+  {
+    "trace": "clients-1_rank1.1796115987559513402.pt.trace.json.gz",
+    "target_forwards": 17,
+    "summed_device_us": 429346.08,
+    "projection_us": {
+      "qkv": 34334.52899999998,
+      "attention_out": 24609.37499999999,
+      "gate_up": 120934.95600000003,
+      "down": 62329.97100000008
+    },
+    "calls": {
+      "qkv": 612,
+      "attention_out": 612,
+      "gate_up": 612,
+      "down": 612
+    },
+    "calls_with_multiple_kernels": {
+      "qkv": 0,
+      "attention_out": 0,
+      "gate_up": 0,
+      "down": 0
+    },
+    "fraction_of_device_kernel_time": {
+      "qkv": 0.07996935479182662,
+      "attention_out": 0.057318271078659874,
+      "gate_up": 0.2816724354394945,
+      "down": 0.14517419374132884
+    }
+  },
+  {
+    "trace": "clients-32_rank0.1796115996749174283.pt.trace.json.gz",
+    "target_forwards": 45,
+    "summed_device_us": 2638290.226,
+    "projection_us": {
+      "qkv": 216898.08899999975,
+      "attention_out": 157115.61100000035,
+      "gate_up": 704672.7350000002,
+      "down": 388151.2250000007
+    },
+    "calls": {
+      "qkv": 1620,
+      "attention_out": 1620,
+      "gate_up": 1620,
+      "down": 1620
+    },
+    "calls_with_multiple_kernels": {
+      "qkv": 360,
+      "attention_out": 360,
+      "gate_up": 360,
+      "down": 360
+    },
+    "fraction_of_device_kernel_time": {
+      "qkv": 0.08221161071003405,
+      "attention_out": 0.059552057408865364,
+      "gate_up": 0.2670944720393321,
+      "down": 0.14712226167342088
+    }
+  },
+  {
+    "trace": "clients-32_rank1.1796115996476406048.pt.trace.json.gz",
+    "target_forwards": 45,
+    "summed_device_us": 2638886.524,
+    "projection_us": {
+      "qkv": 214510.5060000003,
+      "attention_out": 154975.8150000002,
+      "gate_up": 695347.5559999986,
+      "down": 385964.26400000066
+    },
+    "calls": {
+      "qkv": 1620,
+      "attention_out": 1620,
+      "gate_up": 1620,
+      "down": 1620
+    },
+    "calls_with_multiple_kernels": {
+      "qkv": 360,
+      "attention_out": 360,
+      "gate_up": 360,
+      "down": 360
+    },
+    "fraction_of_device_kernel_time": {
+      "qkv": 0.08128826459534427,
+      "attention_out": 0.05872772989309494,
+      "gate_up": 0.2635003626249139,
+      "down": 0.14626027322120677
+    }
+  }
+]
