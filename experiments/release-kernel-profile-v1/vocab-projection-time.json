@@ -1,0 +1,66 @@
+[
+  {
+    "trace": "clients-1_rank0.1796115987567818091.pt.trace.json.gz",
+    "summed_device_us": 469820.834,
+    "projections": {
+      "target": 17,
+      "draft": 51
+    },
+    "projection_us": {
+      "target": 42993.976,
+      "draft": 25732.24100000001
+    },
+    "allgather_us": {
+      "target": 2181.0389999999998,
+      "draft": 1107.923
+    }
+  },
+  {
+    "trace": "clients-1_rank1.1796115987559513402.pt.trace.json.gz",
+    "summed_device_us": 429346.08,
+    "projections": {
+      "target": 17,
+      "draft": 51
+    },
+    "projection_us": {
+      "target": 42989.16,
+      "draft": 25667.593000000004
+    },
+    "allgather_us": {
+      "target": 2175.8779999999997,
+      "draft": 1090.737
+    }
+  },
+  {
+    "trace": "clients-32_rank0.1796115996749174283.pt.trace.json.gz",
+    "summed_device_us": 2638290.226,
+    "projections": {
+      "target": 45,
+      "draft": 133
+    },
+    "projection_us": {
+      "target": 136427.69700000004,
+      "draft": 80741.02399999998
+    },
+    "allgather_us": {
+      "target": 84452.318,
+      "draft": 17312.486999999986
+    }
+  },
+  {
+    "trace": "clients-32_rank1.1796115996476406048.pt.trace.json.gz",
+    "summed_device_us": 2638886.524,
+    "projections": {
+      "target": 45,
+      "draft": 133
+    },
+    "projection_us": {
+      "target": 136681.456,
+      "draft": 80672.05100000002
+    },
+    "allgather_us": {
+      "target": 83486.747,
+      "draft": 17166.974
+    }
+  }
+]
