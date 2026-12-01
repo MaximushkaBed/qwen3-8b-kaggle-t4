@@ -33,6 +33,10 @@ case "$profile" in
         repo=JunHowie/Qwen3-8B-GPTQ-Int8
         revision=e131f54dea2ba1f99bbee218f75548ed00646cb9
         ;;
+    mixed-gate-tp-short-decode-tensor-attention|mixed-gate-tp-eagle3-short-decode-tensor-attention)
+        repo=wefffwe/qwen3-mixed-gptq-target
+        revision=933ace0a25ad034ebc9eadb4d849f56c82d824d3d9bfd7f7ed6a8f8ca744f307
+        ;;
     w8a8-tp|w8a8-replicas|w8a8-replicas-eagle3)
         repo=ramblingpolymath/Qwen3-8B-W8A8
         revision=c950738a755f4698d0de6485edb508a9d3585de9
@@ -186,7 +190,7 @@ if [[ "$profile" == fp16-tp-* ]]; then
     if [[ "$profile" == fp16-tp-nccl ]]; then args+=(--disable-custom-all-reduce); fi
     exec vllm "${args[@]}" --tensor-parallel-size 2 --port 8000
 fi
-if [[ "$profile" == gptq8-* || "$profile" == w8a8-* ]]; then
+if [[ "$profile" == gptq8-* || "$profile" == mixed-gate-tp* || "$profile" == w8a8-* ]]; then
     quantization=gptq
     if [[ "$profile" == w8a8-* ]]; then quantization=compressed-tensors; fi
     args+=(--quantization "$quantization" --tokenizer Qwen/Qwen3-8B
@@ -194,7 +198,7 @@ if [[ "$profile" == gptq8-* || "$profile" == w8a8-* ]]; then
 else
     args+=(--quantization awq)
 fi
-if [[ "$profile" == awq-tp* || "$profile" == gptq8-tp* || "$profile" == w8a8-tp || "$profile" == mlp-awq-tp* ]]; then
+if [[ "$profile" == awq-tp* || "$profile" == gptq8-tp* || "$profile" == mixed-gate-tp* || "$profile" == w8a8-tp || "$profile" == mlp-awq-tp* ]]; then
     exec vllm "${args[@]}" --tensor-parallel-size 2 --port 8000
 fi
 if [[ "$profile" == awq-replicas-kv8 ]]; then

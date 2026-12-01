@@ -29,6 +29,9 @@ def find_mirror(repo, revision):
                               root / "qwen3-dflash-weight-cache/dflash"),
         "gptq8-files.json": (root / "notebooks/wefffwe/qwen3-gptq8-weight-cache/gptq8",
                              root / "qwen3-gptq8-weight-cache/gptq8"),
+        "mixed-gate-files.json": (root / "notebooks/wefffwe/qwen3-mixed-gptq-target/w4_gate_up",
+                                  root / "qwen3-mixed-gptq-target/w4_gate_up",
+                                  root / "datasets/wefffwe/qwen3-mixed-gptq-target/w4_gate_up"),
         "w8a8-files.json": (root / "notebooks/wefffwe/qwen3-w8a8-weight-cache/w8a8",
                             root / "qwen3-w8a8-weight-cache/w8a8"),
     }
@@ -46,6 +49,19 @@ def find_mirror(repo, revision):
 
 
 def download(repo, revision, patterns):
+    if repo == "wefffwe/qwen3-mixed-gptq-target":
+        from tempfile import mkdtemp
+        from build_mixed_gptq import build
+        from mixed_gptq import MODELS
+        manifest = json.loads(Path(__file__).with_name("mixed-gate-files.json").read_text())
+        if revision != manifest["revision"]:
+            raise ValueError("Unknown mixed GPTQ checkpoint revision")
+        sources = {bits: Path(resolve(*model)) for bits, model in MODELS.items()}
+        folder = Path(mkdtemp(prefix="qwen-mixed-gptq-")) / "w4_gate_up"
+        build(sources, folder, "w4_gate_up")
+        if not matches(folder, manifest["files"]):
+            raise ValueError("Rebuilt checkpoint does not match the pinned mixed GPTQ weights")
+        return str(folder)
     from huggingface_hub import snapshot_download
     local = {"Qwen/Qwen3-8B": "/tmp/models/Qwen3-8B",
              "Qwen/Qwen3-30B-A3B-GPTQ-Int4": "/tmp/models/Qwen3-30B-A3B-GPTQ-Int4"}.get(repo)
