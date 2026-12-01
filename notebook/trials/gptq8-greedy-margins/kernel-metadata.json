@@ -1,0 +1,16 @@
+{
+  "id": "wefffwe/qwen3-gptq8-greedy-margins",
+  "title": "Qwen3 GPTQ8 Greedy Margins",
+  "code_file": "trial.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_internet": true,
+  "enable_gpu": false,
+  "dataset_sources": [
+    "wefffwe/qwen3-inference-source"
+  ],
+  "kernel_sources": [
+    "wefffwe/qwen3-gptq8-weight-cache"
+  ]
+}
