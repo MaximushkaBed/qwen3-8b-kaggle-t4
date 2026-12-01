@@ -46,17 +46,35 @@ def prefixes():
     return cases
 
 
-def evaluate_layers(config, hidden, load_layer):
+class TwoRankRowLinear(torch.nn.Module):
+    """Approximate a TP2 row-parallel projection with two rounded local outputs."""
+
+    def __init__(self, linear):
+        super().__init__()
+        if linear.bias is not None or linear.in_features % 2:
+            raise ValueError('Expected an even, bias-free input projection')
+        self.weight = linear.weight
+
+    def forward(self, x):
+        x0, x1 = x.chunk(2, dim=-1)
+        w0, w1 = self.weight.chunk(2, dim=1)
+        return F.linear(x0, w0) + F.linear(x1, w1)
+
+
+def evaluate_layers(config, hidden, load_layer, two_rank=False):
     from transformers.models.qwen3.modeling_qwen3 import Qwen3DecoderLayer, Qwen3RotaryEmbedding
 
     rotary = Qwen3RotaryEmbedding(config)
     positions = [torch.arange(h.shape[1])[None, :] for h in hidden]
-    masks = [torch.full((1, 1, h.shape[1], h.shape[1]), float('-inf')).triu(1) for h in hidden]
+    masks = [torch.full((1, 1, h.shape[1], h.shape[1]), float('-inf'), dtype=h.dtype).triu(1) for h in hidden]
     cos_sin = [rotary(h, pos) for h, pos in zip(hidden, positions)]
     for index in range(config.num_hidden_layers):
         with torch.device('meta'):
             layer = Qwen3DecoderLayer(config, index).eval()
         layer.load_state_dict(load_layer(index, layer), assign=True, strict=True)
+        if two_rank:
+            layer.self_attn.o_proj = TwoRankRowLinear(layer.self_attn.o_proj)
+            layer.mlp.down_proj = TwoRankRowLinear(layer.mlp.down_proj)
         for i, x in enumerate(hidden):
             y = layer(x, attention_mask=masks[i], position_ids=positions[i], position_embeddings=cos_sin[i])
             hidden[i] = y[0] if isinstance(y, tuple) else y
@@ -65,23 +83,32 @@ def evaluate_layers(config, hidden, load_layer):
 
 
 @torch.inference_mode()
-def check_forward():
+def check_forward(dtype=torch.float32):
     from transformers import Qwen3Config, Qwen3ForCausalLM
     torch.manual_seed(470)
     config = Qwen3Config(vocab_size=128, hidden_size=64, intermediate_size=96,
                          num_hidden_layers=2, num_attention_heads=4, num_key_value_heads=2, head_dim=16)
     config._attn_implementation = 'eager'
-    model = Qwen3ForCausalLM(config).eval()
+    model = Qwen3ForCausalLM(config).eval().to(dtype)
+    # Keep rotary frequencies in FP32 in both forwards while rounding learned weights.
+    model.model.rotary_emb = type(model.model.rotary_emb)(config)
     seqs = [torch.tensor([[3, 12, 5, 27]]), torch.tensor([[7, 9, 17, 2, 1, 4, 11]])]
     hidden = [model.model.embed_tokens(s) for s in seqs]
     last = evaluate_layers(config, hidden, lambda i, _: model.model.layers[i].state_dict())
     actual = model.lm_head(model.model.norm(last))
-    ref = torch.cat([model(s, use_cache=False).logits[:, -1] for s in seqs])
-    torch.testing.assert_close(actual, ref, rtol=1.e-5, atol=1.e-6)
+    ref = torch.cat([model(s, use_cache=False, logits_to_keep=1).logits[:, -1] for s in seqs])
+    tolerance = 1.e-6 if dtype == torch.float32 else 2.e-4
+    torch.testing.assert_close(actual, ref, rtol=1.e-5, atol=tolerance)
+    linear = model.model.layers[0].self_attn.o_proj
+    data = torch.randn(3, linear.in_features, dtype=dtype)
+    partials = [F.linear(x.double(), w.double()).to(dtype)
+                for x, w in zip(data.chunk(2, dim=-1), linear.weight.chunk(2, dim=1))]
+    torch.testing.assert_close(TwoRankRowLinear(linear)(data), sum(partials),
+                               rtol=1.e-5, atol=tolerance)
 
 
 @torch.inference_mode()
-def main(out):
+def main(out, arithmetic):
     from safetensors import safe_open
     from transformers import AutoConfig
     from transformers.models.qwen3.modeling_qwen3 import Qwen3RMSNorm
@@ -89,7 +116,8 @@ def main(out):
 
     torch.set_num_threads(min(4, len(os.sched_getaffinity(0))))
     torch.set_float32_matmul_precision('highest')
-    check_forward()
+    dtype = torch.float32 if arithmetic == 'fp32' else torch.float16
+    check_forward(dtype)
     manifest = read(ROOT/'scripts/gptq8-files.json')
     folder = Path(resolve(manifest['repo'], manifest['revision']))
     config = AutoConfig.from_pretrained(folder)
@@ -108,25 +136,32 @@ def main(out):
             for name in layer.state_dict():
                 key = f'model.layers.{index}.{name}'
                 if key in files:
-                    weights[name] = tensor(key).float()
+                    weights[name] = tensor(key).to(dtype)
                 else:
                     prefix = key.removesuffix('weight')
-                    weights[name] = dequantize(*(tensor(prefix+s) for s in ('qweight','qzeros','scales','g_idx')))
+                    weights[name] = dequantize(*(tensor(prefix+s) for s in ('qweight','qzeros','scales','g_idx'))).to(dtype)
             return weights
         emb = tensor('model.embed_tokens.weight')
-        hidden = [emb[torch.tensor(c['ids'])][None].float() for c in cases]
-        last = evaluate_layers(config, hidden, load_layer)
-        norm = Qwen3RMSNorm(config.hidden_size, eps=config.rms_norm_eps)
-        norm.load_state_dict({'weight':tensor('model.norm.weight').float()})
+        hidden = [emb[torch.tensor(c['ids'])][None].to(dtype) for c in cases]
+        last = evaluate_layers(config, hidden, load_layer, two_rank=arithmetic == 'fp16-tp2')
+        norm = Qwen3RMSNorm(config.hidden_size, eps=config.rms_norm_eps).to(dtype)
+        norm.load_state_dict({'weight':tensor('model.norm.weight').to(dtype)})
         last = norm(last)
         head = tensor('lm_head.weight')
-        logits = torch.cat([F.linear(last, chunk.float()) for chunk in head.split(4096)], dim=-1)
-        for row, case in zip(logits, cases):
+        logits = torch.cat([F.linear(last, chunk.to(dtype)) for chunk in head.split(4096)], dim=-1)
+        if dtype == torch.float16:
+            # Re-score the very same rounded final states at higher readout precision.
+            wide = torch.cat([F.linear(last.float(), chunk.float()) for chunk in head.split(4096)], dim=-1)
+            for row, case in zip(wide, cases):
+                case['fp32_readout'] = dict(top_ids=row.topk(5).indices.tolist(),
+                                            top_logits=row.topk(5).values.tolist(),
+                                            alternative_logits=row[case['alternatives']].tolist())
+        for row, case in zip(logits.float(), cases):
             ids = case.pop('ids')
             case.update(prefix_length=len(ids), prefix_sha256=hashlib.sha256(json.dumps(ids).encode()).hexdigest(),
                         top_ids=row.topk(5).indices.tolist(), top_logits=row.topk(5).values.tolist(),
                         alternative_logits=row[case['alternatives']].tolist())
-    report=dict(repo=manifest['repo'], revision=manifest['revision'], method='FP32 dequantization and eager CPU forward', cases=cases)
+    report=dict(repo=manifest['repo'], revision=manifest['revision'], method='FP32 dequantization and eager CPU forward', arithmetic=arithmetic, cases=cases)
     out.write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report),flush=True)
 
@@ -134,4 +169,7 @@ def main(out):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
-    main(parser.parse_args().out)
+    parser.add_argument('--arithmetic', choices=('fp32', 'fp16', 'fp16-tp2'), default='fp32',
+                        help='CPU arithmetic; tp2 adds two FP16 row-parallel partial outputs')
+    args = parser.parse_args()
+    main(args.out, args.arithmetic)
