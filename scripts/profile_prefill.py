@@ -33,7 +33,7 @@ def classify(name):
         return "communication"
     if any(token in name for token in ("attention", "attn", "paged_prefill")):
         return "attention"
-    if any(token in name for token in ("gemm", "gemv", "matmul", "cutlass", "hgemm")):
+    if any(token in name for token in ("gemm", "gemv", "matmul", "cutlass", "hgemm", "marlin")):
         return "matrix_multiply"
     return "other"
 

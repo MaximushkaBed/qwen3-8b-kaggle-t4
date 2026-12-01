@@ -153,6 +153,9 @@ PYCONFIG
     )
     args+=(--speculative-config "$spec")
 fi
+if [[ "${QWEN_PROFILE_DECODE:-0}" == 1 && "$profile" == gptq8-tp-eagle3-short-decode-tensor-attention ]]; then
+    args+=(--profiler-config '{"profiler":"torch","torch_profiler_dir":"/kaggle/working/results/device-traces","torch_profiler_with_stack":false,"torch_profiler_activities":["CUDA"],"ignore_frontend":true}')
+fi
 if [[ "$profile" == fp16-tp-dflash ]]; then
     spec=$(python - "${paths[1]}" <<'PYCONFIG'
 import json
