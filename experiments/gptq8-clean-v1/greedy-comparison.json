@@ -1,0 +1,19 @@
+{
+  "probes": 16,
+  "mismatches": [
+    {
+      "probe": 9,
+      "endpoint": "chat/completions",
+      "first_different_token": 34,
+      "generated_ids": [
+        51729,
+        58517
+      ],
+      "plain_prefill_logprobs": [
+        -1.1066046953201294,
+        -1.1066046953201294
+      ]
+    }
+  ],
+  "strict_match": false
+}
