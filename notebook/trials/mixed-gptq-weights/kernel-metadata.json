@@ -1,0 +1,16 @@
+{
+  "id": "wefffwe/qwen3-mixed-gptq-target",
+  "title": "Qwen3 Mixed GPTQ Target",
+  "code_file": "trial.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_internet": true,
+  "enable_gpu": false,
+  "dataset_sources": [
+    "wefffwe/qwen3-inference-source"
+  ],
+  "kernel_sources": [
+    "wefffwe/qwen3-gptq8-weight-cache"
+  ]
+}
