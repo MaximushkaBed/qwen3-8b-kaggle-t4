@@ -10,8 +10,11 @@ def _attend(Q, K, V, Out, Partial, LogZ, Offsets, Context, Table,
             ksb: tl.constexpr, kst: tl.constexpr, ksh: tl.constexpr,
             vsb: tl.constexpr, vst: tl.constexpr, vsh: tl.constexpr,
             tst: tl.constexpr, page: tl.constexpr, kv_heads: tl.constexpr,
-            scale: tl.constexpr, splits: tl.constexpr, tile: tl.constexpr):
-    seq, head, part = tl.program_id(0), tl.program_id(1), tl.program_id(2)
+            scale: tl.constexpr, splits: tl.constexpr, tile: tl.constexpr, out_tile: tl.constexpr):
+    seq, head_tile, part = tl.program_id(0), tl.program_id(1), tl.program_id(2)
+    head = head_tile // (128 // out_tile)
+    tile_index = head_tile % (128 // out_tile)
+    out_dim = tile_index * out_tile + tl.arange(0, out_tile)
     first = tl.load(Offsets + seq)
     length = tl.load(Offsets + seq + 1) - first
     ctx = tl.load(Context + seq)
@@ -26,7 +29,7 @@ def _attend(Q, K, V, Out, Partial, LogZ, Offsets, Context, Table,
                 token[:, None] < length, 0)
     m = tl.full((16,), -1.e30, tl.float32)
     denom = tl.full((16,), 0, tl.float32)
-    acc = tl.full((16, 128), 0, tl.float32)
+    acc = tl.full((16, out_tile), 0, tl.float32)
     tiles = tl.cdiv(ctx, tile)
     begin = tiles * part // splits
     end = tiles * (part + 1) // splits
@@ -36,7 +39,7 @@ def _attend(Q, K, V, Out, Partial, LogZ, Offsets, Context, Table,
         ko = ids * ksb + (pos % page) * kst + head * ksh
         vo = ids * vsb + (pos % page) * vst + head * vsh
         k = tl.load(K + ko[:, None] + dim[None, :], pos[:, None] < ctx, 0)
-        v = tl.load(V + vo[:, None] + dim[None, :], pos[:, None] < ctx, 0)
+        v = tl.load(V + vo[:, None] + out_dim[None, :], pos[:, None] < ctx, 0)
         logits = tl.dot(q, tl.trans(k)) * scale
         valid = (pos[None, :] < ctx) & (pos[None, :] <= (ctx - length + token)[:, None])
         logits = tl.where(valid, logits, -1.e30)
@@ -50,11 +53,12 @@ def _attend(Q, K, V, Out, Partial, LogZ, Offsets, Context, Table,
     acc /= norm[:, None]
     if splits == 1:
         offsets = (first + token) * ost + q_head * osh
-        tl.store(Out + offsets[:, None] + dim[None, :], acc, token[:, None] < length)
+        tl.store(Out + offsets[:, None] + out_dim[None, :], acc, token[:, None] < length)
     else:
         index = ((seq * kv_heads + head) * splits + part) * 16 + row
-        tl.store(Partial + index[:, None] * 128 + dim[None, :], acc)
-        tl.store(LogZ + index, tl.where(denom > 0., m + tl.log2(norm), -1.e30))
+        tl.store(Partial + index[:, None] * 128 + out_dim[None, :], acc)
+        if tile_index == 0:
+            tl.store(LogZ + index, tl.where(denom > 0., m + tl.log2(norm), -1.e30))
 
 
 @triton.jit
@@ -80,12 +84,14 @@ def scratch(device, seqs, heads, splits):
     return partial, logz
 
 
-def launch(q, k, v, out, cu, ctx, table, scale, buffers, splits, tile):
+def launch(q, k, v, out, cu, ctx, table, scale, buffers, splits, tile, out_tile=128, warps=4):
     partial, logz = buffers
-    compiled = _attend[(ctx.shape[0], k.shape[2], splits)](
+    if out_tile not in (32, 64, 128):
+        raise ValueError("Output tile must divide the 128-wide attention head")
+    compiled = _attend[(ctx.shape[0], k.shape[2] * (128 // out_tile), splits)](
         q, k, v, out, partial, logz, cu, ctx, table, *q.stride()[:2], *out.stride()[:2],
         *k.stride()[:3], *v.stride()[:3], table.stride(0), k.shape[1], k.shape[2],
-        scale * 1.4426950408889634, splits, tile, num_warps=4, num_stages=1)
+        scale * 1.4426950408889634, splits, tile, out_tile, num_warps=warps, num_stages=1)
     if splits > 1:
         _merge[(ctx.shape[0], k.shape[2], 16)](partial, logz, out, cu, *out.stride()[:2],
                                               k.shape[2], splits, num_warps=2)

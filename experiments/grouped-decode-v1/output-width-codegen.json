@@ -1,0 +1,87 @@
+{
+  "triton": "3.8.0",
+  "target": "sm_75",
+  "batch": 1,
+  "query": 4,
+  "context": 512,
+  "kv_partitions": 8,
+  "keys_per_tile": 64,
+  "strides": {
+    "q": [
+      3072,
+      128,
+      1
+    ],
+    "out": [
+      2048,
+      128,
+      1
+    ],
+    "k": [
+      65536,
+      1024,
+      256,
+      1
+    ],
+    "v": [
+      65536,
+      1024,
+      256,
+      1
+    ],
+    "block_table": [
+      16,
+      1
+    ]
+  },
+  "variants": [
+    {
+      "output_width": 128,
+      "warps": 4,
+      "registers": 255,
+      "spill_store_bytes": 460,
+      "spill_load_bytes": 416,
+      "has_tensor_core_instruction": false
+    },
+    {
+      "output_width": 128,
+      "warps": 8,
+      "registers": 255,
+      "spill_store_bytes": 356,
+      "spill_load_bytes": 292,
+      "has_tensor_core_instruction": false
+    },
+    {
+      "output_width": 64,
+      "warps": 4,
+      "registers": 255,
+      "spill_store_bytes": 388,
+      "spill_load_bytes": 328,
+      "has_tensor_core_instruction": false
+    },
+    {
+      "output_width": 64,
+      "warps": 8,
+      "registers": 189,
+      "spill_store_bytes": 0,
+      "spill_load_bytes": 0,
+      "has_tensor_core_instruction": false
+    },
+    {
+      "output_width": 32,
+      "warps": 4,
+      "registers": 209,
+      "spill_store_bytes": 0,
+      "spill_load_bytes": 0,
+      "has_tensor_core_instruction": false
+    },
+    {
+      "output_width": 32,
+      "warps": 8,
+      "registers": 186,
+      "spill_store_bytes": 0,
+      "spill_load_bytes": 0,
+      "has_tensor_core_instruction": false
+    }
+  ]
+}

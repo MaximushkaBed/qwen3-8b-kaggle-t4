@@ -14,14 +14,14 @@ from bench_t4_tensor_attention import dispatch, stock_function
 from qwen_t4_tensor_attention import grouped as kernels
 
 
-def grouped(case, splits, tile):
+def grouped(case, splits, tile, out_tile=128, warps=4):
     out = torch.full_like(case['out'], float('nan'))
     buffers = kernels.scratch(out.device, case['seqused_k'].shape[0], case['k'].shape[2], splits)
 
     def launch():
         return kernels.launch(case['q'], case['k'], case['v'], out, case['cu_seqlens_q'],
                               case['seqused_k'], case['block_table'], case['softmax_scale'],
-                              buffers, splits, tile)
+                              buffers, splits, tile, out_tile, warps)
     return launch, out
 
 
@@ -39,6 +39,8 @@ def cpu_check():
     case['cu_seqlens_q'].copy_(torch.tensor([0, 1, 5, 5]))
     variants = {f'split{s}': grouped(case, s, 32) for s in (1, 4, 8)}
     variants['tile64'] = grouped(case, 4, 64)
+    variants['out64'] = grouped(case, 4, 64, 64)
+    variants['out32'] = grouped(case, 1, 32, 32, 8)
     check(case, variants, 5)
     case['cu_seqlens_q'].copy_(torch.tensor([0, 4, 4, 6]))
     case['seqused_k'].sub_(1)
@@ -57,6 +59,9 @@ def run_case(stock, batch, query, context):
     for split in (1, 4, 8):
         for tile in (32, 64):
             variants[f'grouped-s{split}-n{tile}'] = grouped(case, split, tile)
+    if batch == 1:
+        for width, warps in ((128, 8), (64, 4), (64, 8), (32, 4), (32, 8)):
+            variants[f'grouped-s8-n64-out{width}-w{warps}'] = grouped(case, 8, 64, width, warps)
     codegen = {}
     for name, (call, _) in variants.items():
         if name.startswith('grouped'):
@@ -84,6 +89,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path)
     parser.add_argument('--cpu-check', action='store_true')
+    parser.add_argument('--single-only', action='store_true', help='Time the four single-request shapes')
     args = parser.parse_args()
     if args.cpu_check:
         cpu_check()
@@ -94,7 +100,10 @@ if __name__ == '__main__':
         if error or torch.cuda.get_device_capability() != (7, 5):
             raise RuntimeError(error or 'A T4 is required')
         report = dict(device=torch.cuda.get_device_name(), rows=[])
-        for batch, ctx in [(1, 512), (1, 2048), (8, 512), (32, 512), (32, 1024), (64, 384)]:
+        shapes = [(1, 512), (1, 2048)]
+        if not args.single_only:
+            shapes.extend([(8, 512), (32, 512), (32, 1024), (64, 384)])
+        for batch, ctx in shapes:
             for query in (1, 4):
                 row = run_case(stock, batch, query, ctx)
                 report['rows'].append(row)
