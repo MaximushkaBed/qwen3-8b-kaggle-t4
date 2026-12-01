@@ -1,0 +1,9 @@
+{
+  "commit": "f171b9d319024a7437d5c9a10c35a3cf8bd5de4c",
+  "vllm": "0.34.0",
+  "preparation_seconds": 312.29757120499994,
+  "remainder_of_900_seconds": 587.7024287950001,
+  "gpu_engine_started": false,
+  "target_revision": "933ace0a25ad034ebc9eadb4d849f56c82d824d3d9bfd7f7ed6a8f8ca744f307",
+  "draft_revision": "08610ffa01dd9f16731fe8f627b85905b6aa51c4"
+}

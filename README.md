@@ -90,6 +90,8 @@ A fresh Kaggle CPU worker rebuilt the checkpoint from anonymous public downloads
 
 On 12 authored passages (329 teacher-forced positions), gate/up GPTQ4 preserved the release's most likely next token 298 times (90.6%). Quantizing the full MLP preserved 286 tokens, and full GPTQ4 preserved 289. The respective mean KL divergences from GPTQ8 were 0.0400, 0.0734 and 0.0915 nats. The gate/up variant perturbed the distribution least in this probe. On both T4s the short load test reached weight loading before its 365-second execution budget expired. The test produced no rank inspection or generated tokens. The candidate still needs a full official serving and quality run. [CPU scores](experiments/marlin-projections-v1/mixed-precision.json) · [Two-rank timeout](experiments/marlin-projections-v1/mixed-runtime-timeout.json)
 
+In a separate clean CPU session the production preparation command installed vLLM 0.34.0, rebuilt the mixed target and fetched EAGLE3 using anonymous public downloads. From checkout to command return it took 312.3 seconds, leaving 587.7 seconds of the 900-second budget for engine initialization on T4. The experiment verified the target and draft file hashes after stopping the timer. A cold two-T4 run must measure the actual readiness time. [Preparation result](experiments/marlin-projections-v1/cold-preparation.json) · [Executed private notebook](https://www.kaggle.com/code/wefffwe/qwen3-mixed-gptq-cold-preparation/versions/1)
+
 Run the experimental server from the checked-out repository.
 
 ```bash
