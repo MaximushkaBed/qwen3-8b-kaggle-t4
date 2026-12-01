@@ -1,0 +1,37 @@
+{
+  "errors": {},
+  "greedy": {
+    "probes": 16,
+    "mismatches": [
+      {
+        "probe": 6,
+        "endpoint": "completions",
+        "first_different_token": 5,
+        "generated_ids": [
+          125109,
+          13932
+        ]
+      },
+      {
+        "probe": 12,
+        "endpoint": "completions",
+        "first_different_token": 27,
+        "generated_ids": [
+          1817,
+          26482
+        ]
+      }
+    ]
+  },
+  "quality": {
+    "bonus-native": 0.7966666666666666,
+    "bonus-baseline": 0.7933333333333333
+  },
+  "device_check": {
+    "device": "cuda",
+    "max_abs_vs_fp32": 0.000881195068359375,
+    "rows": 349,
+    "query_heads": 16,
+    "kv_heads": 2
+  }
+}

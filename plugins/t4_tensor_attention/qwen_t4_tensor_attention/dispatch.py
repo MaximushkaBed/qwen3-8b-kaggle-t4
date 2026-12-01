@@ -4,7 +4,7 @@ The wrapper replaces the name ``unified_attention`` inside
 ``vllm.v1.attention.backends.triton_attn`` only (the TRITON_ATTN call site).
 A call is *qualified* only when every argument is understood and has the
 neutral value for plain dense causal FP16 attention; anything else, including
-an unknown new keyword, positional arguments, CUDA-graph capture, or a kernel
+an unknown new keyword, positional arguments, unsupported graph captures, or a kernel
 load/launch error, goes to the stock function with the original arguments.
 The kernel never writes ``out`` for an unqualified call.
 """
@@ -142,7 +142,15 @@ def tensor_reason(q, k, v, out, cu_seqlens_q, seqused_k, block_table) -> str | N
     return None
 
 
-def call_reason(args, kwargs) -> str | None:
+def short_decode_shape(kwargs):
+    """Select the TP2 shapes timed under CUDA graph replay on T4."""
+    return (kwargs.get("max_seqlen_q") in (1, 4)
+            and 8 <= kwargs["seqused_k"].shape[0] <= 64
+            and kwargs["q"].shape[1:] == (16, HEAD_SIZE)
+            and kwargs["k"].shape[1:3] == (64, 4))
+
+
+def call_reason(args, kwargs, short_decode=False) -> str | None:
     """None if this ``unified_attention`` call is qualified, else a reason."""
     if args:
         return "positional_args"
@@ -161,7 +169,7 @@ def call_reason(args, kwargs) -> str | None:
         except Exception:
             return "feature:" + name
     msq = kwargs["max_seqlen_q"]
-    if not isinstance(msq, int) or msq < min_query_len():
+    if not isinstance(msq, int) or (msq < min_query_len() and not short_decode):
         return "short_query"
     if not isinstance(kwargs["softmax_scale"], (int, float)):
         return "scale_type"
@@ -177,9 +185,9 @@ def call_reason(args, kwargs) -> str | None:
         return reason
     import torch
 
-    # The launch bakes host scalars (grid size, num_seqs) into the call, so it
-    # is not replay-safe inside a captured graph; leave capture to stock.
-    if torch.cuda.is_current_stream_capturing():
+    # In a decode graph, the tensor shapes and launch grid are fixed. The kernel
+    # reads the current lengths, query offsets and page table from device memory.
+    if not short_decode and torch.cuda.is_current_stream_capturing():
         return "graph_capture"
     return None
 
@@ -227,6 +235,7 @@ def make_wrapper(fallback, resolve_fallback=None):
     long_counts = collections.Counter()
     observed = 0
     threshold = min_query_len()
+    enable_short = os.environ.get("QWEN_T4_SHORT_DECODE") == "1"
 
     def record(kwargs, decision):
         nonlocal observed
@@ -247,7 +256,8 @@ def make_wrapper(fallback, resolve_fallback=None):
             if newer is not None and not getattr(newer, MARKER, False):
                 target = newer
         try:
-            reason = call_reason(args, kwargs)
+            short = enable_short and short_decode_shape(kwargs)
+            reason = call_reason(args, kwargs, short)
         except Exception:  # a guard bug must never break attention
             reason = "guard_error"
         if reason is None:
@@ -261,16 +271,20 @@ def make_wrapper(fallback, resolve_fallback=None):
         try:
             run_kernel(kwargs["q"], kwargs["k"], kwargs["v"], kwargs["out"],
                        kwargs["cu_seqlens_q"], kwargs["seqused_k"], kwargs["block_table"],
-                       kwargs["softmax_scale"])
+                       kwargs["softmax_scale"], "tg1_n32" if short else variant())
         except Exception as exc:  # load/launch failure: nothing was written
             _disabled[index] = repr(exc)
             logger.warning("t4_tensor_attention disabled on cuda:%d: %r", index, exc)
             record(kwargs, "stock:launch_error")
             return target(*args, **kwargs)
+        if short:
+            COUNTS["short_decode"] += 1
+            if COUNTS["short_decode"] == 1:
+                logger.info("t4_short_decode: first native launch pid=%d", os.getpid())
         record(kwargs, "candidate")
         if COUNTS["candidate"] == 1:
             logger.info("t4_tensor_attention: first candidate launch (variant=%s, "
-                        "max_seqlen_q=%d)", variant(), kwargs["max_seqlen_q"])
+                        "max_seqlen_q=%d)", "tg1_n32" if short else variant(), kwargs["max_seqlen_q"])
         return None  # stock unified_attention also returns None
 
     setattr(unified_attention, MARKER, True)

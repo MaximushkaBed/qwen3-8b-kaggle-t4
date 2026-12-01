@@ -177,3 +177,18 @@ def test_build_is_reproducible():
         pytest.skip("different NVRTC version than the one recorded")
     cubin, _ = build.compile_variant(build.DEFAULT_VARIANT, lib)
     assert cubin == build.cubin_path(build.DEFAULT_VARIANT).read_bytes()
+
+
+def test_short_decode_selects_measured_shapes_only():
+    from types import SimpleNamespace
+
+    def kwargs(batch, tokens):
+        return dict(max_seqlen_q=tokens, seqused_k=SimpleNamespace(shape=(batch,)), q=SimpleNamespace(shape=(batch*tokens, 16, 128)),
+                    k=SimpleNamespace(shape=(100, 64, 4, 128)))
+
+    for batch, query, expected in [(1, 1, False), (7, 4, False), (8, 1, True), (32, 4, True),
+                                   (64, 4, True), (65, 4, False), (32, 16, False)]:
+        kw = kwargs(batch, query)
+        assert dispatch.short_decode_shape(kw) is expected
+        kw["k"] = SimpleNamespace(shape=(100, 16, 4, 128))
+        assert not dispatch.short_decode_shape(kw)
