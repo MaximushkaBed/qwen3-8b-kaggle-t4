@@ -1,0 +1,31 @@
+{
+  "status": "CANCEL_ACKNOWLEDGED",
+  "time_limit_s": 365,
+  "events": [
+    {
+      "stream_name": "stdout",
+      "time": 371.753539298,
+      "data": "(Worker_TP0 pid=165) WARNING 12-01 10:49:43 [utils.py:345] Attempted to load weight embed_tokens.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 371.909033975,
+      "data": "(Worker_TP1 pid=164) WARNING 12-01 10:49:44 [utils.py:345] Attempted to load weight embed_tokens.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 371.941540103,
+      "data": "(Worker_TP0 pid=165) WARNING 12-01 10:49:43 [utils.py:345] Attempted to load weight embed_tokens.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"
+    },
+    {
+      "stream_name": "stdout",
+      "time": 371.941542661,
+      "data": "(Worker_TP1 pid=164) WARNING 12-01 10:49:44 [utils.py:345] Attempted to load weight embed_tokens.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"
+    },
+    {
+      "stream_name": "stderr",
+      "time": 375.19263107,
+      "data": "The message was: Cell execution timed out.\n"
+    }
+  ]
+}

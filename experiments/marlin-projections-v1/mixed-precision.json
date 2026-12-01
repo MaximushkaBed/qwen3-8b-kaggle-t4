@@ -1,0 +1,36 @@
+{
+  "models": {
+    "8": [
+      "JunHowie/Qwen3-8B-GPTQ-Int8",
+      "e131f54dea2ba1f99bbee218f75548ed00646cb9"
+    ],
+    "4": [
+      "JunHowie/Qwen3-8B-GPTQ-Int4",
+      "f08c8ea5f60e1fe34ff4a45edb58e8ca958560c3"
+    ]
+  },
+  "passages": 12,
+  "positions": 329,
+  "results": {
+    "w8": {
+      "top1_matches": 329,
+      "mean_kl_vs_w8": 0.0,
+      "next_token_nll": 2.0087446369298685
+    },
+    "w4_gate_up": {
+      "top1_matches": 298,
+      "mean_kl_vs_w8": 0.04001511166885631,
+      "next_token_nll": 2.0032158129845707
+    },
+    "w4_mlp": {
+      "top1_matches": 286,
+      "mean_kl_vs_w8": 0.07344977036797892,
+      "next_token_nll": 1.99125533408307
+    },
+    "w4": {
+      "top1_matches": 289,
+      "mean_kl_vs_w8": 0.09146544907955413,
+      "next_token_nll": 1.9885658391703227
+    }
+  }
+}
