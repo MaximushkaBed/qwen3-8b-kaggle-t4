@@ -1,0 +1,18 @@
+{
+  "id": "wefffwe/qwen3-t4-mixed-gptq-serving",
+  "title": "Qwen3 T4 Mixed GPTQ Serving",
+  "language": "python",
+  "code_file": "trial.ipynb",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "gefghfhrgbnrtbrtbrt/devops-contest-inference-2xt4",
+    "wefffwe/qwen3-inference-source"
+  ],
+  "kernel_sources": [
+    "wefffwe/qwen3-mixed-gptq-target"
+  ]
+}
