@@ -1,0 +1,56 @@
+[
+  {
+    "mode": "single",
+    "probe": 8,
+    "first_difference": 21,
+    "plain_and_speculative": [
+      6049,
+      33866
+    ],
+    "plain_controls": {
+      "native-decode-v1/gptq8-tp/greedy-tokens.json": 6049,
+      "native-decode-v1/gptq8-tp-tensor-attention/greedy-tokens.json": 6049,
+      "short-decode-v1/gptq8-tp-short-decode-tensor-attention/greedy-tokens.json": 6049,
+      "short-decode-v1/gptq8-tp-tensor-attention/greedy-tokens.json": 6049,
+      "gptq8-clean-v1/plain/greedy-tokens.json": 6049,
+      "short-decode-clean-v1/gptq8-tp-short-decode-tensor-attention/greedy-tokens.json": 6049,
+      "short-decode-clean-v1/gptq8-tp-short-decode-tensor-attention/greedy-batch.json": 6049
+    }
+  },
+  {
+    "mode": "single",
+    "probe": 9,
+    "first_difference": 34,
+    "plain_and_speculative": [
+      51729,
+      58517
+    ],
+    "plain_controls": {
+      "native-decode-v1/gptq8-tp/greedy-tokens.json": 58517,
+      "native-decode-v1/gptq8-tp-tensor-attention/greedy-tokens.json": 58517,
+      "short-decode-v1/gptq8-tp-short-decode-tensor-attention/greedy-tokens.json": 51729,
+      "short-decode-v1/gptq8-tp-tensor-attention/greedy-tokens.json": 58517,
+      "gptq8-clean-v1/plain/greedy-tokens.json": 51729,
+      "short-decode-clean-v1/gptq8-tp-short-decode-tensor-attention/greedy-tokens.json": 51729,
+      "short-decode-clean-v1/gptq8-tp-short-decode-tensor-attention/greedy-batch.json": 58517
+    }
+  },
+  {
+    "mode": "batch",
+    "probe": 12,
+    "first_difference": 7,
+    "plain_and_speculative": [
+      2585,
+      6771
+    ],
+    "plain_controls": {
+      "native-decode-v1/gptq8-tp/greedy-tokens.json": 6771,
+      "native-decode-v1/gptq8-tp-tensor-attention/greedy-tokens.json": 6771,
+      "short-decode-v1/gptq8-tp-short-decode-tensor-attention/greedy-tokens.json": 6771,
+      "short-decode-v1/gptq8-tp-tensor-attention/greedy-tokens.json": 6771,
+      "gptq8-clean-v1/plain/greedy-tokens.json": 6771,
+      "short-decode-clean-v1/gptq8-tp-short-decode-tensor-attention/greedy-tokens.json": 6771,
+      "short-decode-clean-v1/gptq8-tp-short-decode-tensor-attention/greedy-batch.json": 2585
+    }
+  }
+]

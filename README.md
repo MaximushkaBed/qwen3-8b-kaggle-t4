@@ -11,6 +11,8 @@ The paired score was +135.3 against the organizer baseline on the same cards. Th
 
 Under 32 clients, the native short-decode kernel raised throughput from 105.75 to 134.75 good requests/min on the same pair. During the burst it rose from 93.50 to 109.00. Both configurations completed 64/64 long documents within 207 seconds. Each GPU averaged at least 99.09% utilization across the required scenarios in both runs of the new kernel. [Scorer and kernel replay](experiments/short-decode-v1) · [Clean-run artifacts](experiments/short-decode-clean-v1)
 
+For two of the three first-divergence positions in the clean repeat, plain GPTQ8 itself produced both alternatives at the exact same prompt and preceding output IDs across captures. For sequential probe 8, all seven available plain captures with that prefix selected token 6049, while EAGLE3 selected 33866. The clean one-token plain replay also selected 6049. The server uses standard target verification, and this particular observed difference is still under investigation. [Matched controls](experiments/short-decode-clean-v1/prefix-controls.json) · [One-token replay](experiments/short-decode-clean-v1/gptq8-tp-eagle3-short-decode-tensor-attention/plain-one-token-replay.json)
+
 ## Start in a clean notebook
 
 Select **GPU T4 ×2**, enable internet and attach the [contest kit](https://www.kaggle.com/datasets/gefghfhrgbnrtbrtbrt/devops-contest-inference-2xt4). The private notebook mounts the source Git bundle. The same command uses the pinned GitHub revision when the bundle is absent and the repository is accessible. It downloads vLLM from PyPI and the GPTQ8 target and EAGLE3 head from Hugging Face. Run the command in a Bash cell and keep the server running for the measurement cells.
