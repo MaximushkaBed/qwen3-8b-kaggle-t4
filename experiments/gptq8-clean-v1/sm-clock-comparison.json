@@ -1,0 +1,39 @@
+{
+  "method": "Median nvidia-smi SM clock (MHz) per GPU during the organizer scenario windows. The ordered pair is GPU 0, GPU 1. Each run used a separate Kaggle session.",
+  "first_run": {
+    "S3": [
+      1095.0,
+      1095.0
+    ],
+    "S1": [
+      1200.0,
+      1200.0
+    ],
+    "S2": [
+      945.0,
+      960.0
+    ],
+    "S4": [
+      1155.0,
+      1162.5
+    ]
+  },
+  "clean_repeat": {
+    "S3": [
+      1065.0,
+      930.0
+    ],
+    "S1": [
+      1200.0,
+      1065.0
+    ],
+    "S2": [
+      945.0,
+      840.0
+    ],
+    "S4": [
+      1110.0,
+      1020.0
+    ]
+  }
+}
