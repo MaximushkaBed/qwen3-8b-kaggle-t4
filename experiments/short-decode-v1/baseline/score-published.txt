@@ -1,0 +1,11 @@
+     requests   good  good/min  errors   TTFT p50/p95, s   TPOT p50/p95, ms  E2E p50, s
+S1        253    221     55.25       0     0.55/3.13           128/137             33.8
+S2         64     34      3.40       0   146.05/262.59        1107/1442           192.1
+S3         16     15      3.00       0     0.21/0.28            37/41              19.2
+S4        131    110     55.00       0     0.42/0.90           147/166             39.6
+S1: 55.25 good/min vs 54.50 for the baseline -> x1.01
+S2: 3.40 good/min vs 3.30 for the baseline -> x1.03
+S3: 3.00 good/min vs 2.20 for the baseline -> x1.36
+S4: 55.00 good/min vs 55.00 for the baseline -> x1.00
+errors E = 0.0%; quality: 75.7% vs 75.3% for the baseline -> passes
+SCORE: +7.7 (pass threshold +20)

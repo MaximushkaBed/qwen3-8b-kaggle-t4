@@ -9,6 +9,17 @@ The server runs Qwen3-8B GPTQ8 across two T4s using vLLM tensor parallelism. A n
 
 The contest pass mark is +20. The first run also scored **+108.6** against the organizer baseline measured on the same pair. The lowest mean utilization across required scenarios and individual GPUs was 98.6% in the first run and 99.09% in the repeat. [First run and paired baseline](experiments/native-decode-v1) · [Clean repeat and GPU samples](experiments/gptq8-clean-v1)
 
+### Native attention for batched decoding
+
+The highest full score is **+153.4** against the published baseline and **+135.3** against the organizer baseline on the same cards. In this trial both GPTQ8 servers used the same target, EAGLE3 head, and long-prompt kernel. The experimental profile also used native attention for batches of 8–64 short decode requests. The one-command launch below uses the configuration already measured from a clean start. A private clean repeat is testing startup and simultaneous greedy probes for the faster profile. [Paired Kaggle run](https://www.kaggle.com/code/wefffwe/qwen3-t4-short-decode-pair/versions/1) · [Clean repeat](https://www.kaggle.com/code/wefffwe/qwen3-t4-short-decode-clean/versions/1)
+
+| Short decode on the same cards | S1 good/min | S2 within 207 s | S3 good/min | S4 good/min | Quality | Requests, errors | Score vs published |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Stock vLLM | 105.75 | 64/64 | 10.20 | 93.50 | 224/300 | 763, 0 | +124.9 |
+| Native SM75 | 134.75 | 64/64 | 10.40 | 109.00 | 225/300 | 909, 0 | **+153.4** |
+
+Both TP workers logged native short decode. Mean utilization on each card reached at least 99.09% in S1, S2 and S4. The native server matched 14 of 16 sequential greedy probes from the corresponding plain target. At the first divergence on probe 9, the plain-target prefix trace assigned −1.12721 to the plain output token and −1.09596 to the speculative output token. The two alternatives on probe 12 tied at −1.96668. [Paired scorer outputs and token traces](experiments/short-decode-v1)
+
 ## Start in a clean notebook
 
 Select **GPU T4 ×2**, enable internet and attach the [contest kit](https://www.kaggle.com/datasets/gefghfhrgbnrtbrtbrt/devops-contest-inference-2xt4). The private notebook mounts the source Git bundle. The same command uses the pinned GitHub revision when the bundle is absent and the repository is accessible. It downloads vLLM from PyPI and the GPTQ8 target and EAGLE3 head from Hugging Face. Run the command in a Bash cell and keep the server running for the measurement cells.

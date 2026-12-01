@@ -1,0 +1,86 @@
+{
+  "padded_replay": [
+    {
+      "lengths": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "valid_rows": 32,
+      "max_abs": 0.00024431943893432617
+    },
+    {
+      "lengths": [
+        1,
+        4,
+        0,
+        3,
+        2,
+        1,
+        0,
+        0
+      ],
+      "valid_rows": 11,
+      "max_abs": 0.00023031234741210938
+    }
+  ],
+  "profiles": {
+    "gptq8-tp-eagle3-tensor-attention": {
+      "mismatches": [
+        {
+          "probe": 8,
+          "endpoint": "completions",
+          "first_different_token": 6,
+          "generated_ids": [
+            52651,
+            52517
+          ],
+          "plain_prefill_logprobs": [
+            -0.7880319356918335,
+            -0.8505319356918335
+          ]
+        }
+      ],
+      "short_launches": []
+    },
+    "gptq8-tp-eagle3-short-decode-tensor-attention": {
+      "mismatches": [
+        {
+          "probe": 9,
+          "endpoint": "chat/completions",
+          "first_different_token": 34,
+          "generated_ids": [
+            51729,
+            58517
+          ],
+          "plain_prefill_logprobs": [
+            -1.1272138357162476,
+            -1.0959638357162476
+          ]
+        },
+        {
+          "probe": 12,
+          "endpoint": "completions",
+          "first_different_token": 7,
+          "generated_ids": [
+            6771,
+            2585
+          ],
+          "plain_prefill_logprobs": [
+            -1.9666751623153687,
+            -1.9666751623153687
+          ]
+        }
+      ],
+      "short_launches": [
+        "(Worker_TP0 pid=5616) INFO 12-01 05:42:06 [dispatch.py:283] t4_short_decode: first native launch pid=5616",
+        "(Worker_TP1 pid=5617) INFO 12-01 05:42:06 [dispatch.py:283] t4_short_decode: first native launch pid=5617"
+      ]
+    }
+  }
+}
