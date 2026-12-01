@@ -36,7 +36,7 @@ def build(paths, dest, variant):
     grouped = defaultdict(list)
     for name in indices[8]:
         b = selection(variant,name)
-        grouped[paths[b]/indices[b][name]].append(name)
+        grouped[b, indices[b][name]].append(name)
     chosen = sum(selection(variant,n)==4 and n.endswith('.qweight') for n in indices[8])
     cfg = json.loads((paths[8]/'config.json').read_text())
     layers = cfg['num_hidden_layers']
@@ -50,7 +50,11 @@ def build(paths, dest, variant):
         stage.mkdir()
         mapping = {}
         total = 0
-        for i,(source,names) in enumerate(sorted(grouped.items()),1):
+        # Shard numbering is independent of cache and mount directory names.
+        ordered = sorted(grouped, key=lambda item: (-item[0], item[1]))
+        for i, (bits, filename) in enumerate(ordered, 1):
+            source = paths[bits]/filename
+            names = grouped[bits, filename]
             shard = f'model-{i:05d}-of-{len(grouped):05d}.safetensors'
             with safe_open(source,framework='pt',device='cpu') as reader:
                 tensors = {n:reader.get_tensor(n) for n in names}
