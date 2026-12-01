@@ -14,17 +14,21 @@ CAPTURES = ROOT / 'experiments/short-decode-clean-v1'
 read = lambda p: json.loads(p.read_text())
 
 
-def dequantize(qweight, qzeros, scales, groups):
-    # The pinned legacy GPTQ checkpoint stores four input-channel bytes per
-    # int32 and (zero_point - 1) on the packed output axis.
-    inputs, outputs = qweight.shape[0] * 4, qweight.shape[1]
-    if (scales.shape != (inputs // 128, outputs) or qzeros.shape != (inputs // 128, outputs // 4)
+def dequantize(qweight, qzeros, scales, groups, bits=8):
+    # Legacy symmetric GPTQ stores (zero point - 1) on the packed output axis.
+    if bits not in (4, 8):
+        raise ValueError('Expected a 4- or 8-bit symmetric checkpoint')
+    packed = 32 // bits
+    zero = 1 << (bits - 1)
+    packed_zero = sum((zero - 1) << i for i in range(0, 32, bits))
+    inputs, outputs = qweight.shape[0] * packed, qweight.shape[1]
+    if (scales.shape != (inputs // 128, outputs) or qzeros.shape != (inputs // 128, outputs // packed)
             or not torch.equal(groups, torch.arange(inputs, dtype=groups.dtype) // 128)
-            or not (qzeros == 0x7f7f7f7f).all()):
+            or not (qzeros == packed_zero).all()):
         raise ValueError('Unsupported GPTQ grouping or zero points')
-    shifts = torch.tensor([0, 8, 16, 24], dtype=torch.int32)
-    codes = ((qweight[:, None, :] >> shifts[None, :, None]) & 255).reshape(inputs, outputs)
-    weights = (codes.float().reshape(-1, 128, outputs) - 128) * scales.float()[:, None, :]
+    shifts = torch.arange(0, 32, bits, dtype=torch.int32)
+    codes = ((qweight[:, None, :] >> shifts[None, :, None]) & (2 * zero - 1)).reshape(inputs, outputs)
+    weights = (codes.float().reshape(-1, 128, outputs) - zero) * scales.float()[:, None, :]
     return weights.reshape(inputs, outputs).T.contiguous()
 
 
