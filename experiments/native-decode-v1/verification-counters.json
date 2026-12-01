@@ -1,0 +1,102 @@
+{
+  "fp16-tp-eagle3-tensor-attention": {
+    "S3": {
+      "start": {
+        "spec_decode_num_drafts_total": 16809,
+        "spec_decode_num_accepted_tokens_total": 26617,
+        "num_preemptions_total": 0
+      },
+      "end": {
+        "spec_decode_num_drafts_total": 23410,
+        "spec_decode_num_accepted_tokens_total": 36918,
+        "num_preemptions_total": 0
+      }
+    },
+    "S1": {
+      "start": {
+        "spec_decode_num_drafts_total": 23410,
+        "spec_decode_num_accepted_tokens_total": 36918,
+        "num_preemptions_total": 0
+      },
+      "end": {
+        "spec_decode_num_drafts_total": 67137,
+        "spec_decode_num_accepted_tokens_total": 115022,
+        "num_preemptions_total": 0
+      }
+    },
+    "S2": {
+      "start": {
+        "spec_decode_num_drafts_total": 67137,
+        "spec_decode_num_accepted_tokens_total": 115022,
+        "num_preemptions_total": 0
+      },
+      "end": {
+        "spec_decode_num_drafts_total": 68895,
+        "spec_decode_num_accepted_tokens_total": 116759,
+        "num_preemptions_total": 0
+      }
+    },
+    "S4": {
+      "start": {
+        "spec_decode_num_drafts_total": 68895,
+        "spec_decode_num_accepted_tokens_total": 116759,
+        "num_preemptions_total": 0
+      },
+      "end": {
+        "spec_decode_num_drafts_total": 91526,
+        "spec_decode_num_accepted_tokens_total": 153964,
+        "num_preemptions_total": 8
+      }
+    }
+  },
+  "gptq8-tp-eagle3-tensor-attention": {
+    "S3": {
+      "start": {
+        "spec_decode_num_drafts_total": 16810,
+        "spec_decode_num_accepted_tokens_total": 26682,
+        "num_preemptions_total": 0
+      },
+      "end": {
+        "spec_decode_num_drafts_total": 27098,
+        "spec_decode_num_accepted_tokens_total": 42513,
+        "num_preemptions_total": 0
+      }
+    },
+    "S1": {
+      "start": {
+        "spec_decode_num_drafts_total": 27098,
+        "spec_decode_num_accepted_tokens_total": 42513,
+        "num_preemptions_total": 0
+      },
+      "end": {
+        "spec_decode_num_drafts_total": 70631,
+        "spec_decode_num_accepted_tokens_total": 119237,
+        "num_preemptions_total": 0
+      }
+    },
+    "S2": {
+      "start": {
+        "spec_decode_num_drafts_total": 70631,
+        "spec_decode_num_accepted_tokens_total": 119237,
+        "num_preemptions_total": 0
+      },
+      "end": {
+        "spec_decode_num_drafts_total": 72392,
+        "spec_decode_num_accepted_tokens_total": 120967,
+        "num_preemptions_total": 0
+      }
+    },
+    "S4": {
+      "start": {
+        "spec_decode_num_drafts_total": 72392,
+        "spec_decode_num_accepted_tokens_total": 120967,
+        "num_preemptions_total": 0
+      },
+      "end": {
+        "spec_decode_num_drafts_total": 94857,
+        "spec_decode_num_accepted_tokens_total": 157646,
+        "num_preemptions_total": 0
+      }
+    }
+  }
+}
