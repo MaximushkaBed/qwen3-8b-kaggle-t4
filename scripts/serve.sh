@@ -29,7 +29,7 @@ case "$profile" in
         repo=Qwen/Qwen3-8B-AWQ
         revision=4da05a8edb55c6046cce958586c33b61da07bb79
         ;;
-    gptq8-tp|gptq8-tp-tensor-attention|gptq8-tp-eagle3-tensor-attention|gptq8-tp-short-decode-tensor-attention|gptq8-tp-eagle3-short-decode-tensor-attention|gptq8-replicas|gptq8-replicas-eagle3)
+    gptq8-tp|gptq8-tp-tensor-attention|gptq8-tp-eagle3-tensor-attention|gptq8-tp-short-decode-tensor-attention|gptq8-tp-eagle3-short-decode-tensor-attention|gptq8-tp-eagle3-grouped-single-short-decode-tensor-attention|gptq8-tp-grouped-single-short-decode-tensor-attention|gptq8-replicas|gptq8-replicas-eagle3)
         repo=JunHowie/Qwen3-8B-GPTQ-Int8
         revision=e131f54dea2ba1f99bbee218f75548ed00646cb9
         ;;
@@ -124,6 +124,10 @@ esac
 if [[ "$profile" == *-short-decode-tensor-attention ]]; then
     export QWEN_T4_SHORT_DECODE=1
     export VLLM_CACHE_ROOT="${VLLM_CACHE_ROOT:-${XDG_CACHE_HOME:-$HOME/.cache}/vllm}/tg1-short-decode"
+fi
+if [[ "$profile" == *-grouped-single-short-decode-tensor-attention ]]; then
+    export QWEN_T4_GROUPED_SINGLE=1
+    export VLLM_CACHE_ROOT="$VLLM_CACHE_ROOT/grouped-single-s8-n64"
 fi
 if [[ -n "$plugin" ]]; then
     install_plugin "$plugin"

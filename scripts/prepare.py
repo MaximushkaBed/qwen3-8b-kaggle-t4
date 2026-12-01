@@ -2,13 +2,25 @@
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 from weights import download, find_mirror, resolve_attention_awq
 
 WHEEL_MANIFEST_SHA256 = "ca996c61bc78b78d38dd2d7c773ae9f4fdad77042f2384128c0dbbffbe406d1f"
+
+
+def install_with_uv(workdir):
+    # Count the installer bootstrap in cold preparation. Select the same Python
+    # that the notebook will use for vLLM and keep uv's cache worker-local.
+    installer = workdir / "uv-bootstrap"
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-deps",
+                    "--target", installer, "uv==0.12.0"], stdout=sys.stderr, check=True)
+    subprocess.run([installer / "bin/uv", "pip", "install", "--python", sys.executable,
+                    "--cache-dir", workdir / "uv-cache", "vllm==0.34.0"], stdout=sys.stderr, check=True)
 
 
 def install_runtime(manifest):
@@ -20,6 +32,13 @@ def install_runtime(manifest):
                                stdout=sys.stderr)
         if local.returncode == 0:
             return
+    if os.environ.get("QWEN_PUBLIC_INSTALLER") == "uv":
+        try:
+            with tempfile.TemporaryDirectory(prefix="qwen-uv-") as directory:
+                install_with_uv(Path(directory))
+            return
+        except (OSError, subprocess.CalledProcessError) as exc:
+            print(f"uv installation failed, trying pip: {exc}", file=sys.stderr, flush=True)
     subprocess.run([*pip, requirement], stdout=sys.stderr, check=True)
 
 

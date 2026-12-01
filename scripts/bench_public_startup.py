@@ -12,7 +12,7 @@ import tempfile
 import time
 import venv
 
-from prepare import install_runtime
+from prepare import install_runtime, install_with_uv
 
 HERE = Path(__file__).resolve().parent
 MANIFESTS = ("gptq8-files.json", "eagle3-files.json")
@@ -48,16 +48,6 @@ def isolated_fetch(workdir):
                     "huggingface_hub==2.5.0", "hf-xet==1.7.0"],
                    env=env, check=True)
     return child_fetch(python, env)
-
-
-def install_with_uv(workdir):
-    # Count the installer bootstrap in cold preparation. Select the same Python
-    # that the notebook will use for vLLM and keep uv's cache worker-local.
-    installer = workdir / "uv-bootstrap"
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-deps",
-                    "--target", installer, "uv==0.12.0"], check=True)
-    subprocess.run([installer / "bin/uv", "pip", "install", "--python", sys.executable,
-                    "--cache-dir", workdir / "uv-cache", "vllm==0.34.0"], check=True)
 
 
 def child_fetch(python, env):

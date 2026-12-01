@@ -1,0 +1,22 @@
+{
+  "mode": "serial",
+  "seconds_to_prepare": 504.377,
+  "install_seconds": 439.257,
+  "fetch_seconds": 65.12,
+  "overlap_seconds": 0,
+  "verify_seconds": 35.924,
+  "verified_bytes": {
+    "JunHowie/Qwen3-8B-GPTQ-Int8": 9619912417,
+    "RedHatAI/Qwen3-8B-speculator.eagle3": 2044138842
+  },
+  "runtime_versions": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0",
+    "triton": "3.8.0",
+    "transformers": "5.20.2",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0",
+    "huggingface_hub": "2.5.0",
+    "hf-xet": "1.7.0"
+  }
+}

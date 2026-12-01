@@ -236,6 +236,7 @@ def make_wrapper(fallback, resolve_fallback=None):
     observed = 0
     threshold = min_query_len()
     enable_short = os.environ.get("QWEN_T4_SHORT_DECODE") == "1"
+    enable_single = os.environ.get("QWEN_T4_GROUPED_SINGLE") == "1"
 
     def record(kwargs, decision):
         nonlocal observed
@@ -257,7 +258,10 @@ def make_wrapper(fallback, resolve_fallback=None):
                 target = newer
         try:
             short = enable_short and short_decode_shape(kwargs)
-            reason = call_reason(args, kwargs, short)
+            single = (enable_single and kwargs.get("max_seqlen_q") in (1, 4)
+                      and kwargs["seqused_k"].shape[0] == 1 and kwargs["q"].shape[0] <= 4
+                      and kwargs["q"].shape[1:] == (16, HEAD_SIZE) and kwargs["k"].shape[1:3] == (64, 4))
+            reason = call_reason(args, kwargs, short or single)
         except Exception:  # a guard bug must never break attention
             reason = "guard_error"
         if reason is None:
@@ -269,14 +273,23 @@ def make_wrapper(fallback, resolve_fallback=None):
             record(kwargs, "stock:" + reason)
             return target(*args, **kwargs)
         try:
-            run_kernel(kwargs["q"], kwargs["k"], kwargs["v"], kwargs["out"],
-                       kwargs["cu_seqlens_q"], kwargs["seqused_k"], kwargs["block_table"],
-                       kwargs["softmax_scale"], "tg1_n32" if short else variant())
+            if single:
+                from .grouped import run_single
+                run_single(kwargs["q"], kwargs["k"], kwargs["v"], kwargs["out"], kwargs["cu_seqlens_q"],
+                           kwargs["seqused_k"], kwargs["block_table"], kwargs["softmax_scale"])
+            else:
+                run_kernel(kwargs["q"], kwargs["k"], kwargs["v"], kwargs["out"],
+                           kwargs["cu_seqlens_q"], kwargs["seqused_k"], kwargs["block_table"],
+                           kwargs["softmax_scale"], "tg1_n32" if short else variant())
         except Exception as exc:  # load/launch failure: nothing was written
             _disabled[index] = repr(exc)
             logger.warning("t4_tensor_attention disabled on cuda:%d: %r", index, exc)
             record(kwargs, "stock:launch_error")
             return target(*args, **kwargs)
+        if single:
+            COUNTS["grouped_single"] += 1
+            if COUNTS["grouped_single"] == 1:
+                logger.info("t4_grouped_single: first launch pid=%d", os.getpid())
         if short:
             COUNTS["short_decode"] += 1
             if COUNTS["short_decode"] == 1:
@@ -284,7 +297,7 @@ def make_wrapper(fallback, resolve_fallback=None):
         record(kwargs, "candidate")
         if COUNTS["candidate"] == 1:
             logger.info("t4_tensor_attention: first candidate launch (variant=%s, "
-                        "max_seqlen_q=%d)", "tg1_n32" if short else variant(), kwargs["max_seqlen_q"])
+                        "max_seqlen_q=%d)", "grouped-s8-n64" if single else ("tg1_n32" if short else variant()), kwargs["max_seqlen_q"])
         return None  # stock unified_attention also returns None
 
     setattr(unified_attention, MARKER, True)
