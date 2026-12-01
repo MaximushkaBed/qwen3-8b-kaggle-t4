@@ -1,0 +1,16 @@
+{
+  "id": "wefffwe/qwen3-gptq-mixed-projection-precision",
+  "title": "Qwen3 GPTQ Mixed Projection Precision",
+  "code_file": "trial.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_internet": true,
+  "enable_gpu": false,
+  "dataset_sources": [
+    "wefffwe/qwen3-inference-source"
+  ],
+  "kernel_sources": [
+    "wefffwe/qwen3-gptq8-weight-cache"
+  ]
+}
