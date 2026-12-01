@@ -1,0 +1,18 @@
+{
+  "probes": 16,
+  "mismatches": [
+    {
+      "probe": 12,
+      "endpoint": "completions",
+      "first_different_token": 1,
+      "generated_ids": [
+        25073,
+        4226
+      ],
+      "plain_prefill_logprobs": [
+        -1.0356760025024414,
+        -1.0044260025024414
+      ]
+    }
+  ]
+}

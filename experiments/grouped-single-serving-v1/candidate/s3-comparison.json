@@ -1,0 +1,38 @@
+{
+  "candidate": {
+    "requests": 51,
+    "ok_in_window": 50,
+    "good": 50,
+    "window_s": 300.0,
+    "goodput_per_min": 10.0,
+    "errors": 0,
+    "statuses": {
+      "ok": 51
+    },
+    "ttft_p50": 0.2206,
+    "ttft_p95": 0.2921,
+    "tpot_p50": 0.01093,
+    "tpot_p95": 0.0134,
+    "e2e_p50": 5.8069,
+    "e2e_p95": 7.0517,
+    "out_tok_per_s": 85.33333333333333
+  },
+  "control": {
+    "requests": 52,
+    "ok_in_window": 51,
+    "good": 51,
+    "window_s": 300.0,
+    "goodput_per_min": 10.200000000000001,
+    "errors": 0,
+    "statuses": {
+      "ok": 52
+    },
+    "ttft_p50": 0.2149,
+    "ttft_p95": 0.2928,
+    "tpot_p50": 0.01103,
+    "tpot_p95": 0.01333,
+    "e2e_p50": 5.8265,
+    "e2e_p95": 7.0459,
+    "out_tok_per_s": 87.04
+  }
+}
