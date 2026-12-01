@@ -1,6 +1,7 @@
 """Assemble one fixed Qwen3 target from the pinned GPTQ4 and GPTQ8 releases."""
 import argparse
 from collections import defaultdict
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -68,7 +69,18 @@ def build(paths, dest, variant):
             (stage/name).write_text(json.dumps(value,indent=2)+'\n')
         report = dict(variant=variant, models=MODELS, tensors=len(mapping), tensor_bytes=total,
                       four_bit_matrices=chosen, override=quant['dynamic'])
+        (stage/'README.md').write_text(
+            f"# Qwen3-8B mixed GPTQ target ({variant})\n\n"
+            "The target uses fixed 4-bit MLP projections and 8-bit projections elsewhere. "
+            "The sources file records the projection rule, checkpoint revisions and packed size. "
+            "Both source releases derive from Qwen/Qwen3-8B and carry the Apache-2.0 license.\n\n"
+            + ''.join(f"- https://huggingface.co/{repo}/tree/{revision}\n" for repo,revision in MODELS.values()))
         (stage/'sources.json').write_text(json.dumps(report,indent=2)+'\n')
+        files = {}
+        for path in sorted(stage.iterdir()):
+            with path.open('rb') as stream:
+                files[path.name] = dict(bytes=path.stat().st_size, sha256=hashlib.file_digest(stream,'sha256').hexdigest())
+        (stage/'manifest.json').write_text(json.dumps(files,indent=2)+'\n')
         stage.rename(dest)
     return report
 
