@@ -50,6 +50,16 @@ def isolated_fetch(workdir):
     return child_fetch(python, env)
 
 
+def install_with_uv(workdir):
+    # Count the installer bootstrap in cold preparation. Select the same Python
+    # that the notebook will use for vLLM and keep uv's cache worker-local.
+    installer = workdir / "uv-bootstrap"
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-deps",
+                    "--target", installer, "uv==0.12.0"], check=True)
+    subprocess.run([installer / "bin/uv", "pip", "install", "--python", sys.executable,
+                    "--cache-dir", workdir / "uv-cache", "vllm==0.34.0"], check=True)
+
+
 def child_fetch(python, env):
     output = subprocess.check_output([python, HERE / "bench_public_startup.py", "--fetch"], env=env, text=True)
     return json.loads(output)
@@ -87,7 +97,10 @@ def measure(mode):
                 _, install_span = timed(install_runtime, None)
                 paths, fetch_span = download.result()
         else:
-            _, install_span = timed(install_runtime, None)
+            if mode == "uv":
+                _, install_span = timed(install_with_uv, temp)
+            else:
+                _, install_span = timed(install_runtime, None)
             paths, fetch_span = timed(child_fetch, sys.executable, os.environ)
         prepared = time.monotonic() - start
         verified, verify_span = timed(verify, paths)
@@ -98,13 +111,14 @@ def measure(mode):
                                                - max(install_span[0], fetch_span[0])), 3),
                     verify_seconds=elapsed(verify_span), verified_bytes=verified,
                     runtime_versions={k: importlib.metadata.version(k)
-                                      for k in ("vllm", "huggingface_hub", "hf-xet")})
+                                      for k in ("vllm", "torch", "triton", "transformers", "tokenizers",
+                                                "safetensors", "huggingface_hub", "hf-xet")})
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fetch", action="store_true")
-    parser.add_argument("--mode", choices=("serial", "overlap"))
+    parser.add_argument("--mode", choices=("serial", "overlap", "uv"))
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     if args.fetch:
