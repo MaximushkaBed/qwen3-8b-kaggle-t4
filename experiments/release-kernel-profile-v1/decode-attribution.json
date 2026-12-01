@@ -1,0 +1,375 @@
+{
+  "method": "Warmed, authored prompts. Per-worker shares sum CUDA kernel durations, including overlaps.",
+  "1": [
+    {
+      "file": "clients-1_rank0.1796115987567818091.pt.trace.json.gz",
+      "kernel_duration_us_sum": 469820.83400000667,
+      "kernel_time_share": {
+        "other": 0.029798623191750567,
+        "communication": 0.16003768577022975,
+        "matrix_multiply": 0.7895227502831449,
+        "attention": 0.020640940754874795
+      },
+      "top_kernels_us": [
+        [
+          "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, true, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+          242441.6180000004
+        ],
+        [
+          "ncclDevKernel_AllReduce_Sum_f16_RING_LL(ncclDevKernelArgsStorage<4096ul>)",
+          71900.07700000024
+        ],
+        [
+          "void cutlass::Kernel2<cutlass_75_wmma_tensorop_f16_s161616gemm_f16_16x16_128x2_tn_align8>(cutlass_75_wmma_tensorop_f16_s161616gemm_f16_16x16_128x2_tn_align8::Params)",
+          66444.78600000001
+        ],
+        [
+          "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>)",
+          52970.63100000001
+        ],
+        [
+          "kernel_unified_attention",
+          9697.544000000004
+        ],
+        [
+          "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>)",
+          3288.962000000001
+        ],
+        [
+          "triton_red_fused_fused_add_rms_norm_marlin_gemm_2",
+          2491.1510000000058
+        ],
+        [
+          "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 6, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>)",
+          2439.596
+        ],
+        [
+          "reduce_segments",
+          2395.5649999999937
+        ],
+        [
+          "triton_red_fused_fused_add_rms_norm_marlin_gemm_0",
+          2285.384999999995
+        ],
+        [
+          "triton_per_fused_add_cat_index_select_mul_rms_norm_split_split_with_sizes_sub_unsqueeze_view_3",
+          2196.9129999999955
+        ],
+        [
+          "triton_per_fused_add_cat_index_select_mul_rms_norm_split_split_with_sizes_sub_unsqueeze_view_4",
+          1961.966999999995
+        ],
+        [
+          "reshape_and_cache_kernel_flash",
+          1777.7450000000065
+        ],
+        [
+          "triton_poi_fused_marlin_gemm_mul_silu_slice_1",
+          1567.1840000000027
+        ],
+        [
+          "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::Half, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<c10::Half, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4>)",
+          571.3859999999999
+        ],
+        [
+          "memcpy32_post",
+          420.7309999999997
+        ],
+        [
+          "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_put_kernel_impl<at::native::OpaqueType<2> >(at::TensorIterator&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_put_kernel_impl<at::native::OpaqueType<2> >(at::TensorIterator&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_put_kernel_impl<at::native::OpaqueType<2> >(at::TensorIterator&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_put_kernel_impl<at::native::OpaqueType<2> >(at::TensorIterator&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})",
+          356.2189999999999
+        ],
+        [
+          "triton_red_fused_fused_add_rms_norm_2",
+          282.90899999999993
+        ],
+        [
+          "triton_red_fused_add_fused_add_rms_norm_marlin_gemm_2",
+          245.11799999999994
+        ],
+        [
+          "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})",
+          232.829
+        ]
+      ]
+    },
+    {
+      "file": "clients-1_rank1.1796115987559513402.pt.trace.json.gz",
+      "kernel_duration_us_sum": 429346.08000000194,
+      "kernel_time_share": {
+        "other": 0.03221573375026512,
+        "communication": 0.08329487018956792,
+        "matrix_multiply": 0.8621750639949949,
+        "attention": 0.022314332065172148
+      },
+      "top_kernels_us": [
+        [
+          "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, true, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+          242208.83100000018
+        ],
+        [
+          "void cutlass::Kernel2<cutlass_75_wmma_tensorop_f16_s161616gemm_f16_16x16_128x2_tn_align8>(cutlass_75_wmma_tensorop_f16_s161616gemm_f16_16x16_128x2_tn_align8::Params)",
+          66419.42500000003
+        ],
+        [
+          "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>)",
+          52714.39699999999
+        ],
+        [
+          "ncclDevKernel_AllReduce_Sum_f16_RING_LL(ncclDevKernelArgsStorage<4096ul>)",
+          32495.710999999992
+        ],
+        [
+          "kernel_unified_attention",
+          9580.571000000009
+        ],
+        [
+          "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>)",
+          3266.6150000000007
+        ],
+        [
+          "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 6, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>)",
+          2413.4449999999997
+        ],
+        [
+          "reduce_segments",
+          2344.8639999999946
+        ],
+        [
+          "triton_red_fused_fused_add_rms_norm_marlin_gemm_0",
+          2264.8709999999937
+        ],
+        [
+          "triton_red_fused_fused_add_rms_norm_marlin_gemm_2",
+          2262.950000000003
+        ],
+        [
+          "triton_per_fused_add_cat_index_select_mul_rms_norm_split_split_with_sizes_sub_unsqueeze_view_3",
+          2180.687999999995
+        ],
+        [
+          "triton_per_fused_add_cat_index_select_mul_rms_norm_split_split_with_sizes_sub_unsqueeze_view_4",
+          1940.6799999999944
+        ],
+        [
+          "reshape_and_cache_kernel_flash",
+          1767.2160000000067
+        ],
+        [
+          "triton_poi_fused_marlin_gemm_mul_silu_slice_1",
+          1598.2550000000033
+        ],
+        [
+          "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::Half, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<c10::Half, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4>)",
+          564.3800000000002
+        ],
+        [
+          "memcpy32_post",
+          413.7240000000001
+        ],
+        [
+          "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_put_kernel_impl<at::native::OpaqueType<2> >(at::TensorIterator&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_put_kernel_impl<at::native::OpaqueType<2> >(at::TensorIterator&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_put_kernel_impl<at::native::OpaqueType<2> >(at::TensorIterator&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_put_kernel_impl<at::native::OpaqueType<2> >(at::TensorIterator&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})",
+          349.3420000000001
+        ],
+        [
+          "triton_red_fused_fused_add_rms_norm_2",
+          276.95899999999995
+        ],
+        [
+          "triton_red_fused_add_fused_add_rms_norm_marlin_gemm_2",
+          241.02399999999997
+        ],
+        [
+          "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})",
+          233.08499999999995
+        ]
+      ]
+    }
+  ],
+  "32": [
+    {
+      "file": "clients-32_rank0.1796115996749174283.pt.trace.json.gz",
+      "kernel_duration_us_sum": 2638290.2259999667,
+      "kernel_time_share": {
+        "other": 0.03390472402106402,
+        "communication": 0.22368401481543831,
+        "matrix_multiply": 0.7233950322037044,
+        "attention": 0.019016228959793272
+      },
+      "top_kernels_us": [
+        [
+          "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+          1109667.1989999984
+        ],
+        [
+          "ncclDevKernel_AllReduce_Sum_f16_RING_LL(ncclDevKernelArgsStorage<4096ul>)",
+          488378.5449999985
+        ],
+        [
+          "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, true, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+          159980.7369999999
+        ],
+        [
+          "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_tn",
+          125401.83099999995
+        ],
+        [
+          "turing_fp16_s1688gemm_fp16_128x64_sliced1x2_ldg8_f2f_tn",
+          123908.98000000001
+        ],
+        [
+          "void cutlass::Kernel2<cutlass_75_wmma_tensorop_f16_s161616gemm_f16_16x16_128x2_tn_align8>(cutlass_75_wmma_tensorop_f16_s161616gemm_f16_16x16_128x2_tn_align8::Params)",
+          106962.85000000002
+        ],
+        [
+          "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>)",
+          101764.80500000004
+        ],
+        [
+          "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 3, 16, 4, false, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+          100327.84500000004
+        ],
+        [
+          "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, false, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+          61990.648000000016
+        ],
+        [
+          "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 2, 16, 4, false, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+          34871.231000000014
+        ],
+        [
+          "t4_paged_prefill_fwd",
+          29920.477000000046
+        ],
+        [
+          "turing_fp16_s1688gemm_fp16_256x64_sliced1x2_ldg8_f2f_tn",
+          29370.699
+        ],
+        [
+          "kernel_unified_attention",
+          20249.85400000001
+        ],
+        [
+          "triton_red_fused_fused_add_rms_norm_marlin_gemm_2",
+          18385.00299999993
+        ],
+        [
+          "triton_poi_fused_marlin_gemm_mul_silu_slice_1",
+          16583.037999999993
+        ],
+        [
+          "triton_red_fused_fused_add_rms_norm_marlin_gemm_0",
+          13565.963999999996
+        ],
+        [
+          "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()() const::{lambda(c10::Half)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()() const::{lambda(c10::Half)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()() const::{lambda(c10::Half)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()() const::{lambda(c10::Half)#1} const&)::{lambda(int)#1})",
+          12460.831000000006
+        ],
+        [
+          "triton_per_fused_add_cat_index_select_mul_rms_norm_split_split_with_sizes_sub_unsqueeze_view_3",
+          8552.72700000002
+        ],
+        [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::masked_fill_kernel(at::TensorIterator&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#11}::operator()() const::{lambda(c10::Half, bool)#1}, std::array<char*, 3ul>, false>(int, at::native::(anonymous namespace)::masked_fill_kernel(at::TensorIterator&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#11}::operator()() const::{lambda(c10::Half, bool)#1}, std::array<char*, 3ul>)",
+          8112.890000000001
+        ],
+        [
+          "reshape_and_cache_kernel_flash",
+          6642.368999999992
+        ]
+      ]
+    },
+    {
+      "file": "clients-32_rank1.1796115996476406048.pt.trace.json.gz",
+      "kernel_duration_us_sum": 2638886.524,
+      "kernel_time_share": {
+        "other": 0.033597390108920454,
+        "communication": 0.23102624779632253,
+        "matrix_multiply": 0.7165734171599409,
+        "attention": 0.018802944934815973
+      },
+      "top_kernels_us": [
+        [
+          "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+          1096512.8200000015
+        ],
+        [
+          "ncclDevKernel_AllReduce_Sum_f16_RING_LL(ncclDevKernelArgsStorage<4096ul>)",
+          508998.3310000004
+        ],
+        [
+          "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, true, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+          159922.10700000005
+        ],
+        [
+          "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_tn",
+          125850.43700000006
+        ],
+        [
+          "turing_fp16_s1688gemm_fp16_128x64_sliced1x2_ldg8_f2f_tn",
+          123638.27400000003
+        ],
+        [
+          "void cutlass::Kernel2<cutlass_75_wmma_tensorop_f16_s161616gemm_f16_16x16_128x2_tn_align8>(cutlass_75_wmma_tensorop_f16_s161616gemm_f16_16x16_128x2_tn_align8::Params)",
+          106725.13799999999
+        ],
+        [
+          "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>)",
+          100653.72100000003
+        ],
+        [
+          "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 3, 16, 4, false, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+          97808.46099999998
+        ],
+        [
+          "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, false, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+          61874.43100000003
+        ],
+        [
+          "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 2, 16, 4, false, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+          34680.321999999986
+        ],
+        [
+          "turing_fp16_s1688gemm_fp16_256x64_sliced1x2_ldg8_f2f_tn",
+          29417.949999999997
+        ],
+        [
+          "t4_paged_prefill_fwd",
+          29393.201999999994
+        ],
+        [
+          "kernel_unified_attention",
+          20225.63600000001
+        ],
+        [
+          "triton_red_fused_fused_add_rms_norm_marlin_gemm_2",
+          18442.33400000001
+        ],
+        [
+          "triton_poi_fused_marlin_gemm_mul_silu_slice_1",
+          15035.325000000066
+        ],
+        [
+          "triton_red_fused_fused_add_rms_norm_marlin_gemm_0",
+          13555.612999999978
+        ],
+        [
+          "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()() const::{lambda(c10::Half)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()() const::{lambda(c10::Half)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()() const::{lambda(c10::Half)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()() const::{lambda(c10::Half)#1} const&)::{lambda(int)#1})",
+          12355.103000000008
+        ],
+        [
+          "triton_per_fused_add_cat_index_select_mul_rms_norm_split_split_with_sizes_sub_unsqueeze_view_3",
+          8379.476999999975
+        ],
+        [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::masked_fill_kernel(at::TensorIterator&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#11}::operator()() const::{lambda(c10::Half, bool)#1}, std::array<char*, 3ul>, false>(int, at::native::(anonymous namespace)::masked_fill_kernel(at::TensorIterator&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#11}::operator()() const::{lambda(c10::Half, bool)#1}, std::array<char*, 3ul>)",
+          8127.271000000001
+        ],
+        [
+          "reshape_and_cache_kernel_flash",
+          6515.280000000045
+        ]
+      ]
+    }
+  ]
+}

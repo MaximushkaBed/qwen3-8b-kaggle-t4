@@ -1,0 +1,250 @@
+[
+  {
+    "clients": 1,
+    "worker": "clients-1_rank0",
+    "gpu_events": 10796,
+    "marlin_share": 0.5160299425972251,
+    "kernel_families": {
+      "other": 0.029798623191750567,
+      "communication": 0.16003768577022975,
+      "matrix_multiply": 0.7895227502831449,
+      "attention": 0.020640940754874795
+    },
+    "marlin_launches": [
+      {
+        "name": "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, true, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "grid": [
+          40,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "calls": 2448,
+        "duration_us": 242441.6180000004,
+        "fraction_of_kernel_time": 0.5160299425972251
+      }
+    ]
+  },
+  {
+    "clients": 1,
+    "worker": "clients-1_rank1",
+    "gpu_events": 10796,
+    "marlin_share": 0.5641342550513101,
+    "kernel_families": {
+      "other": 0.03221573375026512,
+      "communication": 0.08329487018956792,
+      "matrix_multiply": 0.8621750639949949,
+      "attention": 0.022314332065172148
+    },
+    "marlin_launches": [
+      {
+        "name": "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, true, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "grid": [
+          40,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "calls": 2448,
+        "duration_us": 242208.83100000018,
+        "fraction_of_kernel_time": 0.5641342550513101
+      }
+    ]
+  },
+  {
+    "clients": 32,
+    "worker": "clients-32_rank0",
+    "gpu_events": 28766,
+    "marlin_share": 0.5559804018316514,
+    "kernel_families": {
+      "other": 0.03390472402106402,
+      "communication": 0.22368401481543831,
+      "matrix_multiply": 0.7233950322037044,
+      "attention": 0.019016228959793272
+    },
+    "marlin_launches": [
+      {
+        "name": "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "grid": [
+          40,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "calls": 4752,
+        "duration_us": 1109667.1989999984,
+        "fraction_of_kernel_time": 0.420600883126646
+      },
+      {
+        "name": "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, true, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "grid": [
+          40,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "calls": 1584,
+        "duration_us": 159980.7369999999,
+        "fraction_of_kernel_time": 0.06063803573367744
+      },
+      {
+        "name": "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 3, 16, 4, false, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "grid": [
+          40,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "calls": 720,
+        "duration_us": 100327.84500000004,
+        "fraction_of_kernel_time": 0.03802759984905468
+      },
+      {
+        "name": "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, false, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "grid": [
+          40,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "calls": 576,
+        "duration_us": 61990.648000000016,
+        "fraction_of_kernel_time": 0.023496523388174057
+      },
+      {
+        "name": "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 2, 16, 4, false, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "grid": [
+          40,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "calls": 288,
+        "duration_us": 34871.231000000014,
+        "fraction_of_kernel_time": 0.013217359734099253
+      }
+    ]
+  },
+  {
+    "clients": 32,
+    "worker": "clients-32_rank1",
+    "gpu_events": 28766,
+    "marlin_share": 0.5497766303345605,
+    "kernel_families": {
+      "other": 0.033597390108920454,
+      "communication": 0.23102624779632253,
+      "matrix_multiply": 0.7165734171599409,
+      "attention": 0.018802944934815973
+    },
+    "marlin_launches": [
+      {
+        "name": "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "grid": [
+          40,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "calls": 4752,
+        "duration_us": 1096512.8200000015,
+        "fraction_of_kernel_time": 0.41552101995576424
+      },
+      {
+        "name": "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, true, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "grid": [
+          40,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "calls": 1584,
+        "duration_us": 159922.10700000005,
+        "fraction_of_kernel_time": 0.06060211590970254
+      },
+      {
+        "name": "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 3, 16, 4, false, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "grid": [
+          40,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "calls": 720,
+        "duration_us": 97808.46099999998,
+        "fraction_of_kernel_time": 0.03706429212111129
+      },
+      {
+        "name": "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, false, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "grid": [
+          40,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "calls": 576,
+        "duration_us": 61874.43100000003,
+        "fraction_of_kernel_time": 0.023447173812616743
+      },
+      {
+        "name": "void marlin::Marlin<1125899906910725l, 1125899923621888l, 1125899906910725l, 1125899906910725l, 256, 2, 16, 4, false, 2, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "grid": [
+          40,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "calls": 288,
+        "duration_us": 34680.321999999986,
+        "fraction_of_kernel_time": 0.013142028535365693
+      }
+    ]
+  }
+]
