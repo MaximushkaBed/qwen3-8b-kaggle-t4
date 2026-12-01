@@ -1,0 +1,82 @@
+"""Assemble one fixed Qwen3 target from the pinned GPTQ4 and GPTQ8 releases."""
+import argparse
+from collections import defaultdict
+import json
+from pathlib import Path
+import shutil
+from tempfile import TemporaryDirectory
+
+from mixed_gptq import MODELS, bits_for
+from weights import resolve
+
+INDEX = 'model.safetensors.index.json'
+SUFFIXES = {'qweight', 'qzeros', 'scales', 'g_idx'}
+
+
+def selection(variant, key):
+    parts = key.split('.')
+    if len(parts) == 6 and parts[:2] == ['model','layers'] and parts[-1] in SUFFIXES:
+        return bits_for(variant, '.'.join(parts[3:5]) + '.weight')
+    return 8
+
+
+def override(variant):
+    projections = ('gate_proj','up_proj','gate_up_proj') if variant == 'w4_gate_up' else (
+        'gate_proj','up_proj','gate_up_proj','down_proj')
+    return {r'+:^model\.layers\.\d+\.mlp\.(?:' + '|'.join(projections) + ')$': {'bits':4}}
+
+
+def build(paths, dest, variant):
+    from safetensors import safe_open
+    from safetensors.torch import save_file
+    indices = {b:json.loads((p/INDEX).read_text())['weight_map'] for b,p in paths.items()}
+    if indices[4].keys() != indices[8].keys():
+        raise ValueError('The two checkpoints have different parameter names')
+    grouped = defaultdict(list)
+    for name in indices[8]:
+        b = selection(variant,name)
+        grouped[paths[b]/indices[b][name]].append(name)
+    chosen = sum(selection(variant,n)==4 and n.endswith('.qweight') for n in indices[8])
+    cfg = json.loads((paths[8]/'config.json').read_text())
+    layers = cfg['num_hidden_layers']
+    if chosen != layers * (2 if variant=='w4_gate_up' else 3):
+        raise ValueError('Wrong count of selected MLP matrices')
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    if dest.exists():
+        raise FileExistsError(dest)
+    with TemporaryDirectory(dir=dest.parent) as temp:
+        stage = Path(temp)/'model'
+        stage.mkdir()
+        mapping = {}
+        total = 0
+        for i,(source,names) in enumerate(sorted(grouped.items()),1):
+            shard = f'model-{i:05d}-of-{len(grouped):05d}.safetensors'
+            with safe_open(source,framework='pt',device='cpu') as reader:
+                tensors = {n:reader.get_tensor(n) for n in names}
+                save_file(tensors,stage/shard,metadata={'format':'pt'})
+                total += sum(t.nbytes for t in tensors.values())
+                mapping.update(dict.fromkeys(names,shard))
+                del tensors
+        for name in ('added_tokens.json','chat_template.jinja','generation_config.json','merges.txt',
+                     'special_tokens_map.json','tokenizer.json','tokenizer_config.json','vocab.json'):
+            shutil.copyfile(paths[8]/name,stage/name)
+        shutil.copyfile(Path(__file__).resolve().parents[1]/'third_party/qwen/LICENSE',stage/'LICENSE')
+        quant = cfg['quantization_config']
+        quant['dynamic'] = override(variant)
+        for name,value in [('config.json',cfg),('quantize_config.json',quant),
+                           (INDEX,dict(metadata={'total_size':total},weight_map=mapping))]:
+            (stage/name).write_text(json.dumps(value,indent=2)+'\n')
+        report = dict(variant=variant, models=MODELS, tensors=len(mapping), tensor_bytes=total,
+                      four_bit_matrices=chosen, override=quant['dynamic'])
+        (stage/'sources.json').write_text(json.dumps(report,indent=2)+'\n')
+        stage.rename(dest)
+    return report
+
+
+if __name__=='__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--variant',choices=('w4_gate_up','w4_mlp'),required=True)
+    parser.add_argument('--out',type=Path,required=True)
+    args = parser.parse_args()
+    paths = {bits:Path(resolve(*m)) for bits,m in MODELS.items()}
+    print(json.dumps(build(paths,args.out,args.variant)),flush=True)
