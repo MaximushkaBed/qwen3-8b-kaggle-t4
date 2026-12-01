@@ -1,0 +1,62 @@
+{
+  "S3": {
+    "drafts": 10239,
+    "accepted_by_position": [
+      7232,
+      5156,
+      3491
+    ],
+    "acceptance_per_draft": [
+      0.7063189764625452,
+      0.503564801250122,
+      0.34095126477195037
+    ],
+    "cached_prompt_tokens": 0,
+    "preemptions": 0
+  },
+  "S1": {
+    "drafts": 49883,
+    "accepted_by_position": [
+      38203,
+      29593,
+      21928
+    ],
+    "acceptance_per_draft": [
+      0.7658520938997253,
+      0.5932482007898482,
+      0.439588637411543
+    ],
+    "cached_prompt_tokens": 318400,
+    "preemptions": 0
+  },
+  "S2": {
+    "drafts": 1759,
+    "accepted_by_position": [
+      997,
+      536,
+      195
+    ],
+    "acceptance_per_draft": [
+      0.5667993177942012,
+      0.30471859010801594,
+      0.11085844229675952
+    ],
+    "cached_prompt_tokens": 10560,
+    "preemptions": 0
+  },
+  "S4": {
+    "drafts": 23940,
+    "accepted_by_position": [
+      17595,
+      12901,
+      8874
+    ],
+    "acceptance_per_draft": [
+      0.7349624060150376,
+      0.5388888888888889,
+      0.3706766917293233
+    ],
+    "cached_prompt_tokens": 52992,
+    "preemptions": 0
+  }
+}
