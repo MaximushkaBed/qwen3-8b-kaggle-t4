@@ -1,5 +1,6 @@
 """Compare greedy token IDs from two runs of the same target and tokenizer."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import math
 from pathlib import Path
@@ -29,37 +30,46 @@ def long_prompts():
     )
 
 
-def capture(include_long=False, model="qwen3-8b"):
-    samples = []
-    for index, prompt in enumerate(PROMPTS + (long_prompts() if include_long else ())):
-        for endpoint in ("completions", "chat/completions"):
-            body = dict(model=model, temperature=0, max_tokens=64,
-                        stream=False, return_token_ids=True, ignore_eos=index % 2 == 0)
-            if endpoint == "completions":
-                body["prompt"] = prompt
-            else:
-                body["messages"] = [{"role": "user", "content": prompt}]
-                body["chat_template_kwargs"] = {"enable_thinking": False}
-            with probe("/v1/" + endpoint, body) as response:
-                reply = json.load(response)
-            choice = reply["choices"][0]
-            tokens = choice["token_ids"]
-            if (not isinstance(tokens, list) or not 0 < len(tokens) <= body["max_tokens"]
-                    or not all(type(t) is int for t in tokens)):
-                raise ValueError(f"Invalid generated token IDs for {endpoint}: {tokens}")
-            if body["ignore_eos"] and len(tokens) != body["max_tokens"]:
-                raise ValueError(f"Truncated fixed-length response for {endpoint}")
-            usage = {key: reply["usage"][key] for key in ("prompt_tokens", "completion_tokens", "total_tokens")}
-            check_usage(usage, len(tokens))
-            if index >= len(PROMPTS) and usage["prompt_tokens"] < 65:
-                raise ValueError("Long attention probe did not reach the 65-token threshold")
-            prompt_ids = (reply if endpoint == "chat/completions" else choice)["prompt_token_ids"]
-            if (not isinstance(prompt_ids, list) or len(prompt_ids) != usage["prompt_tokens"]
-                    or not all(type(t) is int for t in prompt_ids)):
-                raise ValueError(f"Invalid input token IDs for {endpoint}")
-            samples.append(dict(endpoint=endpoint, request=body, usage=usage, prompt_token_ids=prompt_ids,
-                                token_ids=tokens, finish=choice["finish_reason"]))
-    return samples
+def capture_one(index, prompt, endpoint, model):
+    body = dict(model=model, temperature=0, max_tokens=64,
+                stream=False, return_token_ids=True, ignore_eos=index % 2 == 0)
+    if endpoint == "completions":
+        body["prompt"] = prompt
+    else:
+        body["messages"] = [{"role": "user", "content": prompt}]
+        body["chat_template_kwargs"] = {"enable_thinking": False}
+    with probe("/v1/" + endpoint, body) as response:
+        reply = json.load(response)
+    choice = reply["choices"][0]
+    tokens = choice["token_ids"]
+    if (not isinstance(tokens, list) or not 0 < len(tokens) <= body["max_tokens"]
+            or not all(type(t) is int for t in tokens)):
+        raise ValueError(f"Invalid generated token IDs for {endpoint}: {tokens}")
+    if body["ignore_eos"] and len(tokens) != body["max_tokens"]:
+        raise ValueError(f"Truncated fixed-length response for {endpoint}")
+    usage = {key: reply["usage"][key] for key in ("prompt_tokens", "completion_tokens", "total_tokens")}
+    check_usage(usage, len(tokens))
+    if index >= len(PROMPTS) and usage["prompt_tokens"] < 65:
+        raise ValueError("Long attention probe did not reach the 65-token threshold")
+    prompt_ids = (reply if endpoint == "chat/completions" else choice)["prompt_token_ids"]
+    if (not isinstance(prompt_ids, list) or len(prompt_ids) != usage["prompt_tokens"]
+            or not all(type(t) is int for t in prompt_ids)):
+        raise ValueError(f"Invalid input token IDs for {endpoint}")
+    return dict(endpoint=endpoint, request=body, usage=usage, prompt_token_ids=prompt_ids,
+                token_ids=tokens, finish=choice["finish_reason"])
+
+
+def capture(include_long=False, model="qwen3-8b", clients=1):
+    if clients < 1:
+        raise ValueError("clients must be positive")
+    prompts = PROMPTS + (long_prompts() if include_long else ())
+    cases = [(index, prompt, endpoint, model) for index, prompt in enumerate(prompts)
+             for endpoint in ("completions", "chat/completions")]
+    if clients == 1:
+        return [capture_one(*case) for case in cases]
+    with ThreadPoolExecutor(max_workers=min(clients, len(cases))) as pool:
+        futures = [pool.submit(capture_one, *case) for case in cases]
+        return [future.result() for future in futures]
 
 
 def completion_trace(samples):
@@ -177,8 +187,9 @@ if __name__ == "__main__":
                         help="Record trace collection errors separately from the strict token comparison")
     parser.add_argument("--report-only", action="store_true", help="Record cross-kernel differences without failing on them")
     parser.add_argument("--long-prompts", action="store_true", help="Add original documents to both API probes")
+    parser.add_argument("--clients", type=int, default=1, help="Maximum concurrent probe requests")
     args = parser.parse_args()
-    samples = capture(args.long_prompts, args.model)
+    samples = capture(args.long_prompts, args.model, args.clients)
     args.out.write_text(json.dumps(samples, ensure_ascii=False, indent=2) + "\n")
     differences = []
     if args.reference:
