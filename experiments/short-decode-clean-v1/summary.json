@@ -1,0 +1,10 @@
+{
+  "gptq8-tp-eagle3-short-decode-tensor-attention": {
+    "quality": 224,
+    "score": "SCORE: +148.4 (pass threshold +20)",
+    "requests": 885,
+    "cache_tokens": [
+      "83,968"
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "fp16-tp-matched": {
+    "quality": 226,
+    "score": "SCORE: +4.9 (pass threshold +20)",
+    "requests": 465,
+    "cache_tokens": [
+      "65,536"
+    ]
+  },
+  "fp16-tp-eagle3-tensor-attention": {
+    "quality": 227,
+    "score": "SCORE: +110.3 (pass threshold +20)",
+    "requests": 770,
+    "cache_tokens": [
+      "39,936"
+    ]
+  },
+  "fp16-tp-tensor-attention": {
+    "quality": 226,
+    "score": "SCORE: +35.5 (pass threshold +20)",
+    "requests": 498,
+    "cache_tokens": [
+      "65,536"
+    ]
+  },
+  "fp16-tp-eagle3-embedshared-tensor-attention": {
+    "quality": 227,
+    "score": "SCORE: +110.0 (pass threshold +20)",
+    "requests": 768,
+    "cache_tokens": [
+      "48,128"
+    ]
+  },
+  "fp16-tp-eagle3-embedexact-tensor-attention": {
+    "quality": 227,
+    "score": "SCORE: +110.3 (pass threshold +20)",
+    "requests": 769,
+    "cache_tokens": [
+      "46,080"
+    ],
+    "table_storage_per_rank": [
+      [
+        622329856,
+        102773376
+      ],
+      [
+        622329856,
+        100855552
+      ]
+    ]
+  },
+  "baseline": {
+    "quality": 226,
+    "score": "SCORE: +6.8 (pass threshold +20)",
+    "requests": 464,
+    "cache_tokens": [
+      "58,368"
+    ]
+  }
+}

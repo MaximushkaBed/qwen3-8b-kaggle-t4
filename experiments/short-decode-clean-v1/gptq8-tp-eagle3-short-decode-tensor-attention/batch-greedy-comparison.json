@@ -1,0 +1,59 @@
+{
+  "probes": 16,
+  "speculative_vs_plain": [
+    {
+      "probe": 12,
+      "endpoint": "completions",
+      "first_different_token": 7,
+      "generated_ids": [
+        2585,
+        6771
+      ],
+      "plain_prefill_logprobs": [
+        -1.9716426134109497,
+        -1.9560176134109497
+      ]
+    }
+  ],
+  "plain_batch_vs_single": [
+    {
+      "probe": 9,
+      "endpoint": "chat/completions",
+      "first_different_token": 34,
+      "generated_ids": [
+        51729,
+        58517
+      ],
+      "plain_prefill_logprobs": [
+        -1.1066046953201294,
+        -1.1066046953201294
+      ]
+    },
+    {
+      "probe": 10,
+      "endpoint": "completions",
+      "first_different_token": 19,
+      "generated_ids": [
+        4244,
+        4718
+      ],
+      "plain_prefill_logprobs": [
+        -0.7847536206245422,
+        -0.7691286206245422
+      ]
+    },
+    {
+      "probe": 12,
+      "endpoint": "completions",
+      "first_different_token": 7,
+      "generated_ids": [
+        6771,
+        2585
+      ],
+      "plain_prefill_logprobs": [
+        -1.9560176134109497,
+        -1.9716426134109497
+      ]
+    }
+  ]
+}
