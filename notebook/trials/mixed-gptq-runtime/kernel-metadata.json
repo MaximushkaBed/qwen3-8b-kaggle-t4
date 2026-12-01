@@ -1,0 +1,18 @@
+{
+  "id": "wefffwe/qwen3-mixed-gptq-two-rank-check",
+  "title": "Qwen3 Mixed GPTQ Two Rank Check",
+  "language": "python",
+  "code_file": "trial.ipynb",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "wefffwe/qwen3-inference-source"
+  ],
+  "kernel_sources": [
+    "wefffwe/qwen3-mixed-gptq-target",
+    "wefffwe/qwen3-eagle3-weight-cache"
+  ]
+}
