@@ -6,8 +6,11 @@ The notebook serves `qwen3-8b` on port 8000. vLLM shards the GPTQ8 target across
 |---|---:|---:|---:|---:|---:|---:|
 | Paired comparison | 134.75 | 64/64 | 10.40 | 109.00 | 225/300 | +153.4 |
 | Independent clean repeat | 130.00 | 64/64 | 10.20 | 107.00 | 224/300 | +148.4 |
+| Main notebook, version 8 | 131.50 | 64/64 | 10.00 | 106.00 | 226/300 | +147.9 |
 
 The paired score was +135.3 against the organizer baseline on the same cards. The clean repeat reached health in 833.1 seconds including checkout, public weights, package installation and warmup. Both runs had zero request errors. Against the same plain GPTQ8 target, 14/16 sequential probes matched in both runs and 15/16 concurrent probes matched in the clean repeat. [Paired measurements](https://www.kaggle.com/code/wefffwe/qwen3-t4-short-decode-pair/versions/1) · [Clean repeat](https://www.kaggle.com/code/wefffwe/qwen3-t4-short-decode-clean/versions/1)
+
+The main notebook's version 8 reached health in 637.0 seconds. All 887 load requests returned successfully. Quality equaled the published reference, and each T4 averaged at least 99.09% utilization in S1, S2 and S4. Thirteen of 16 sequential greedy outputs matched the archived plain GPTQ8 control. At the first difference for probes 9 and 10, separate plain T4 runs produced both choices on the same prefix. For probe 12, the plain-target prefill gave the two alternatives equal log probabilities. Probe 8 matched the plain control in this version. [Executed private notebook](https://www.kaggle.com/code/wefffwe/qwen3-8b-inference-on-two-t4s/versions/8) · [Official score](experiments/release-v8/score-published.txt) · [Matched prefixes and plain-target scores](experiments/release-v8/prefix-controls.json)
 
 Under 32 clients, the native short-decode kernel raised throughput from 105.75 to 134.75 good requests/min on the same pair. During the burst it rose from 93.50 to 109.00. Both configurations completed 64/64 long documents within 207 seconds. Each GPU averaged at least 99.09% utilization across the required scenarios in both runs of the new kernel. [Scorer and kernel replay](experiments/short-decode-v1) · [Clean-run artifacts](experiments/short-decode-clean-v1)
 
