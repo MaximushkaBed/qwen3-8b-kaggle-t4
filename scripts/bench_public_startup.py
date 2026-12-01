@@ -40,11 +40,12 @@ def isolated_fetch(workdir):
     # The runtime installer replaces site-packages while the downloads are in flight.
     # A separate interpreter keeps the Hub client and its dependencies stable.
     downloader = workdir / "downloader"
-    venv.EnvBuilder(with_pip=True).create(downloader)
+    venv.EnvBuilder(with_pip=False).create(downloader)
     python = downloader / "bin/python"
     env = dict(os.environ)
     env.pop("PYTHONPATH", None)
-    subprocess.run([python, "-m", "pip", "install", "-q", "huggingface_hub==2.5.0", "hf-xet==1.7.0"],
+    subprocess.run([sys.executable, "-m", "pip", "--python", python, "install", "-q",
+                    "huggingface_hub==2.5.0", "hf-xet==1.7.0"],
                    env=env, check=True)
     return child_fetch(python, env)
 

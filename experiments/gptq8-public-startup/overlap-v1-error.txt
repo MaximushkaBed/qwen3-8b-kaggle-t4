@@ -1,0 +1,34 @@
+    paths, fetch_span = download.result()
+                        ~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 453, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/tmp/gptq-startup-source/scripts/bench_public_startup.py", line 35, in timed
+    value = call(*args)
+  File "/tmp/gptq-startup-source/scripts/bench_public_startup.py", line 43, in isolated_fetch
+    venv.EnvBuilder(with_pip=True).create(downloader)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3.13/venv/__init__.py", line 82, in create
+    self._setup_pip(context)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.13/venv/__init__.py", line 446, in _setup_pip
+    self._call_new_python(context, '-m', 'ensurepip', '--upgrade',
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          '--default-pip', stderr=subprocess.STDOUT)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/venv/__init__.py", line 442, in _call_new_python
+    subprocess.check_output(args, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/tmp/gptq-boot-czch815_/downloader/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.

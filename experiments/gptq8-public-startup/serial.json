@@ -1,0 +1,17 @@
+{
+  "mode": "serial",
+  "seconds_to_prepare": 363.402,
+  "install_seconds": 287.588,
+  "fetch_seconds": 75.813,
+  "overlap_seconds": 0,
+  "verify_seconds": 45.039,
+  "verified_bytes": {
+    "JunHowie/Qwen3-8B-GPTQ-Int8": 9619912417,
+    "RedHatAI/Qwen3-8B-speculator.eagle3": 2044138842
+  },
+  "runtime_versions": {
+    "vllm": "0.34.0",
+    "huggingface_hub": "2.5.0",
+    "hf-xet": "1.7.0"
+  }
+}
