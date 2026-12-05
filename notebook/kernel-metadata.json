@@ -4,7 +4,7 @@
  "language": "python",
  "code_file": "inference.ipynb",
  "kernel_type": "notebook",
- "is_private": true,
+ "is_private": false,
  "enable_gpu": true,
  "enable_internet": true,
  "machine_shape": "NvidiaTeslaT4",
