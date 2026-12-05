@@ -1,0 +1,288 @@
+{
+  "notebook": "https://www.kaggle.com/code/vladimir0804/qwen3-t4-mixed-gptq-serving/versions/1",
+  "profiles": {
+    "mixed-gate-tp-eagle3-short-decode-tensor-attention": {
+      "session": "1003a1f7-9cca-4a98-9000-5b6faaa28a49",
+      "source_commit": "f171b9d319024a7437d5c9a10c35a3cf8bd5de4c",
+      "ready_seconds": 863.28323957,
+      "accuracy": 0.73,
+      "correct": 219,
+      "n": 300,
+      "scores": {
+        "score-published.txt": 155.7,
+        "score-same-session.txt": 153.7
+      },
+      "scenarios": {
+        "S3": {
+          "requests": 56,
+          "good": 55,
+          "good_per_min": 11.0,
+          "errors": 0
+        },
+        "S1": {
+          "requests": 569,
+          "good": 537,
+          "good_per_min": 134.25,
+          "errors": 0
+        },
+        "S2": {
+          "requests": 64,
+          "good": 64,
+          "good_per_min": 6.4,
+          "errors": 0
+        },
+        "S4": {
+          "requests": 222,
+          "good": 218,
+          "good_per_min": 109.0,
+          "errors": 1
+        }
+      },
+      "failed_requests": [
+        {
+          "scenario": "S4",
+          "start": 86.0483,
+          "first": null,
+          "last": null,
+          "end": 86.0585,
+          "ttft": null,
+          "tpot": null,
+          "e2e": 0.0102,
+          "want": 110,
+          "usage": null,
+          "nchar": 0,
+          "status": "error",
+          "retries": 0,
+          "err": "ClientOSError(104, 'Connection reset by peer')"
+        }
+      ],
+      "gpu": {
+        "S3": {
+          "0": {
+            "mean_util": 99.86642599277978,
+            "samples": 277
+          },
+          "1": {
+            "mean_util": 99.84115523465704,
+            "samples": 277
+          }
+        },
+        "S1": {
+          "0": {
+            "mean_util": 99.54954954954955,
+            "samples": 222
+          },
+          "1": {
+            "mean_util": 99.54954954954955,
+            "samples": 222
+          }
+        },
+        "S2": {
+          "0": {
+            "mean_util": 100,
+            "samples": 114
+          },
+          "1": {
+            "mean_util": 100,
+            "samples": 114
+          }
+        },
+        "S4": {
+          "0": {
+            "mean_util": 99.09009009009009,
+            "samples": 111
+          },
+          "1": {
+            "mean_util": 99.09009009009009,
+            "samples": 111
+          }
+        }
+      },
+      "greedy-comparison.json": {
+        "probes": 16,
+        "mismatches": [
+          {
+            "probe": 2,
+            "endpoint": "completions",
+            "first_different_token": 11,
+            "generated_ids": [
+              448,
+              13
+            ],
+            "plain_prefill_logprobs": [
+              -0.7098768353462219,
+              -0.7098768353462219
+            ]
+          }
+        ],
+        "strict_match": false
+      },
+      "batch-greedy-comparison.json": {
+        "probes": 16,
+        "speculative_vs_plain": [],
+        "plain_batch_vs_single": []
+      }
+    },
+    "baseline": {
+      "session": "1003a1f7-9cca-4a98-9000-5b6faaa28a49",
+      "source_commit": "f171b9d319024a7437d5c9a10c35a3cf8bd5de4c",
+      "ready_seconds": 292.5032205570001,
+      "accuracy": 0.7533333333333333,
+      "correct": 226,
+      "n": 300,
+      "scores": {
+        "score-published.txt": 0.8
+      },
+      "scenarios": {
+        "S3": {
+          "requests": 14,
+          "good": 13,
+          "good_per_min": 2.6,
+          "errors": 0
+        },
+        "S1": {
+          "requests": 246,
+          "good": 214,
+          "good_per_min": 53.5,
+          "errors": 0
+        },
+        "S2": {
+          "requests": 64,
+          "good": 31,
+          "good_per_min": 3.1,
+          "errors": 0
+        },
+        "S4": {
+          "requests": 126,
+          "good": 108,
+          "good_per_min": 54.0,
+          "errors": 0
+        }
+      },
+      "failed_requests": [],
+      "gpu": {
+        "S3": {
+          "0": {
+            "mean_util": 99.93795620437956,
+            "samples": 274
+          },
+          "1": {
+            "mean_util": 99.93430656934306,
+            "samples": 274
+          }
+        },
+        "S1": {
+          "0": {
+            "mean_util": 100,
+            "samples": 223
+          },
+          "1": {
+            "mean_util": 100,
+            "samples": 223
+          }
+        },
+        "S2": {
+          "0": {
+            "mean_util": 99.63503649635037,
+            "samples": 274
+          },
+          "1": {
+            "mean_util": 99.84671532846716,
+            "samples": 274
+          }
+        },
+        "S4": {
+          "0": {
+            "mean_util": 99.09909909909909,
+            "samples": 111
+          },
+          "1": {
+            "mean_util": 99.09909909909909,
+            "samples": 111
+          }
+        }
+      }
+    },
+    "gptq8-tp-eagle3-short-decode-tensor-attention": {
+      "session": "1003a1f7-9cca-4a98-9000-5b6faaa28a49",
+      "source_commit": "f171b9d319024a7437d5c9a10c35a3cf8bd5de4c",
+      "ready_seconds": 268.5311232009999,
+      "accuracy": 0.7433333333333333,
+      "correct": 223,
+      "n": 300,
+      "scores": {
+        "score-published.txt": 146.0,
+        "score-same-session.txt": 144.1
+      },
+      "scenarios": {
+        "S3": {
+          "requests": 51,
+          "good": 50,
+          "good_per_min": 10.0,
+          "errors": 0
+        },
+        "S1": {
+          "requests": 549,
+          "good": 517,
+          "good_per_min": 129.25,
+          "errors": 0
+        },
+        "S2": {
+          "requests": 64,
+          "good": 64,
+          "good_per_min": 6.4,
+          "errors": 0
+        },
+        "S4": {
+          "requests": 212,
+          "good": 210,
+          "good_per_min": 105.0,
+          "errors": 0
+        }
+      },
+      "failed_requests": [],
+      "gpu": {
+        "S3": {
+          "0": {
+            "mean_util": 99.75,
+            "samples": 276
+          },
+          "1": {
+            "mean_util": 99.97463768115942,
+            "samples": 276
+          }
+        },
+        "S1": {
+          "0": {
+            "mean_util": 100,
+            "samples": 221
+          },
+          "1": {
+            "mean_util": 100,
+            "samples": 221
+          }
+        },
+        "S2": {
+          "0": {
+            "mean_util": 99.77310924369748,
+            "samples": 119
+          },
+          "1": {
+            "mean_util": 100,
+            "samples": 119
+          }
+        },
+        "S4": {
+          "0": {
+            "mean_util": 99.0909090909091,
+            "samples": 110
+          },
+          "1": {
+            "mean_util": 99.0909090909091,
+            "samples": 110
+          }
+        }
+      }
+    }
+  }
+}

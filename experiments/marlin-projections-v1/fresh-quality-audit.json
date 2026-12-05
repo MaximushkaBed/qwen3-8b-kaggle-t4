@@ -1,0 +1,54 @@
+{
+  "notebook": "https://www.kaggle.com/code/vladimir0804/qwen3-fresh-quality-audit/versions/1",
+  "plan_sha256": "fc31361ab4cc988d134cf557a372227b973593c4e9410d7b553212baa38b7dee",
+  "profiles": {
+    "gptq8-tp-eagle3-short-decode-tensor-attention": {
+      "questions": {
+        "total": 72,
+        "errors": 0,
+        "strict": 9,
+        "conservative_normalized": 9,
+        "hit_length_cap": 31
+      },
+      "science": {
+        "total": 144,
+        "errors": 0,
+        "strict": 24,
+        "conservative_normalized": 121,
+        "hit_length_cap": 6
+      }
+    },
+    "baseline": {
+      "questions": {
+        "total": 72,
+        "errors": 0,
+        "strict": 10,
+        "conservative_normalized": 10,
+        "hit_length_cap": 32
+      },
+      "science": {
+        "total": 144,
+        "errors": 0,
+        "strict": 21,
+        "conservative_normalized": 122,
+        "hit_length_cap": 5
+      }
+    },
+    "mixed-gate-tp-restored-eagle3-short-decode-tensor-attention": {
+      "questions": {
+        "total": 72,
+        "errors": 0,
+        "strict": 8,
+        "conservative_normalized": 8,
+        "hit_length_cap": 31
+      },
+      "science": {
+        "total": 144,
+        "errors": 0,
+        "strict": 15,
+        "conservative_normalized": 119,
+        "hit_length_cap": 7
+      }
+    }
+  }
+}

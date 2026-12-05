@@ -9,10 +9,10 @@ from mixed_gptq import bits_for
 
 class MixedTargetInspection:
     def inspect_mixed_projections(self):
-        from collections import Counter
+        from collections import defaultdict
         from vllm.distributed import get_tensor_model_parallel_rank
 
-        counts = Counter()
+        groups = defaultdict(list)
         for name, module in self.get_model().named_modules():
             parts = name.split('.')
             if len(parts) < 2 or parts[-2] not in ('mlp', 'self_attn'):
@@ -21,23 +21,32 @@ class MixedTargetInspection:
             if projection not in ('qkv_proj', 'o_proj', 'gate_up_proj', 'down_proj'):
                 continue
             method = module.quant_method
-            counts[(projection, method.quant_type.size_bits, type(method.kernel).__name__)] += 1
+            index = int(parts[parts.index('layers') + 1])
+            groups[(projection, method.quant_type.size_bits, type(method.kernel).__name__)].append(index)
         return dict(rank=get_tensor_model_parallel_rank(),
-                    projections=[dict(name=k[0],bits=k[1],kernel=k[2],layers=v) for k,v in sorted(counts.items())])
+                    projections=[dict(name=k[0],bits=k[1],kernel=k[2],layers=len(ids),layer_ids=sorted(ids))
+                                 for k,ids in sorted(groups.items())])
 
 
 def check_ranks(reports, variant):
-    expected_names = {'qkv_proj','o_proj','gate_up_proj','down_proj'}
+    projections = {'qkv_proj':'self_attn.q_proj.weight', 'o_proj':'self_attn.o_proj.weight',
+                   'gate_up_proj':'mlp.gate_proj.weight', 'down_proj':'mlp.down_proj.weight'}
+    expected = {}
+    for name, weight in projections.items():
+        for i in range(36):
+            expected.setdefault((name,bits_for(variant,weight,i)), []).append(i)
     if sorted(r['rank'] for r in reports) != [0,1]:
         raise ValueError('Both TP2 ranks must report their loaded kernels')
     for r in reports:
         rows = r['projections']
-        if len(rows) != 4 or {row['name'] for row in rows} != expected_names:
-            raise ValueError(f'Expected four target projections: {rows}')
+        if len(rows) != len(expected) or {(row['name'],row['bits']) for row in rows} != expected.keys():
+            raise ValueError(f'Unexpected set of runtime projections: {rows}')
         for row in rows:
-            projected = {'gate_up_proj':'mlp.gate_proj.weight','down_proj':'mlp.down_proj.weight'}.get(
-                row['name'], 'self_attn.o_proj.weight')
-            if (row['layers'],row['bits'],row['kernel']) != (36,bits_for(variant,projected),'MarlinLinearKernel'):
+            ids = expected[row['name'],row['bits']]
+            if (row['layers'],row['kernel']) != (len(ids),'MarlinLinearKernel'):
+                raise ValueError(f'Unexpected runtime projection: {row}')
+            # Older reports omit layer indices and only support uniform precision per projection.
+            if row.get('layer_ids', list(range(36))) != ids:
                 raise ValueError(f'Unexpected runtime projection: {row}')
 
 

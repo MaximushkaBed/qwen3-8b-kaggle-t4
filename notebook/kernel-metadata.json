@@ -1,16 +1,15 @@
 {
-  "id": "wefffwe/qwen3-8b-inference-on-two-t4s",
-  "title": "Qwen3 8B Inference on Two T4s",
-  "language": "python",
-  "code_file": "inference.ipynb",
-  "kernel_type": "notebook",
-  "is_private": true,
-  "enable_gpu": true,
-  "enable_internet": true,
-  "machine_shape": "NvidiaTeslaT4",
-  "dataset_sources": [
-    "gefghfhrgbnrtbrtbrt/devops-contest-inference-2xt4",
-    "wefffwe/qwen3-inference-source"
-  ],
-  "kernel_sources": []
+ "id": "leonteva11/qwen3-8b-inference-on-two-t4s",
+ "title": "Qwen3 8B Inference on Two T4s",
+ "language": "python",
+ "code_file": "inference.ipynb",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "gefghfhrgbnrtbrtbrt/devops-contest-inference-2xt4"
+ ],
+ "kernel_sources": []
 }

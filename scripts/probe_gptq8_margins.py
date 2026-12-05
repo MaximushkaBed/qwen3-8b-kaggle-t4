@@ -1,4 +1,4 @@
-"""Replay archived greedy disagreements with the same symmetric GPTQ8 checkpoint on CPU."""
+"""Replay greedy disagreements on CPU with the pinned symmetric GPTQ target."""
 import argparse
 from contextlib import ExitStack
 import hashlib
@@ -112,17 +112,22 @@ def check_forward(dtype=torch.float32):
 
 
 @torch.inference_mode()
-def main(out, arithmetic):
+def main(out, arithmetic, target='gptq8', cases_path=None):
     from safetensors import safe_open
     from transformers import AutoConfig
     from transformers.models.qwen3.modeling_qwen3 import Qwen3RMSNorm
     from weights import resolve
+    from mixed_gptq import bits_for
 
     torch.set_num_threads(min(4, len(os.sched_getaffinity(0))))
     torch.set_float32_matmul_precision('highest')
     dtype = torch.float32 if arithmetic == 'fp32' else torch.float16
     check_forward(dtype)
-    manifest = read(ROOT/'scripts/gptq8-files.json')
+    if target == 'restored' and cases_path is None:
+        raise ValueError('Provide captured prefixes for the restored target')
+    filename = 'restored-gate-files.json' if target == 'restored' else 'gptq8-files.json'
+    variant = 'w8_first12' if target == 'restored' else 'w8'
+    manifest = read(ROOT/'scripts'/filename)
     folder = Path(resolve(manifest['repo'], manifest['revision']))
     config = AutoConfig.from_pretrained(folder)
     quant = read(folder/'config.json')['quantization_config']
@@ -130,7 +135,7 @@ def main(out, arithmetic):
     config._attn_implementation = 'eager'
     assert all(kind=='full_attention' for kind in config.layer_types)
     files = read(folder/'model.safetensors.index.json')['weight_map']
-    cases = prefixes()
+    cases = read(cases_path) if cases_path is not None else prefixes()
     with ExitStack() as stack:
         shards = {name: stack.enter_context(safe_open(folder/name, framework='pt', device='cpu')) for name in set(files.values())}
         def tensor(key):
@@ -143,7 +148,8 @@ def main(out, arithmetic):
                     weights[name] = tensor(key).to(dtype)
                 else:
                     prefix = key.removesuffix('weight')
-                    weights[name] = dequantize(*(tensor(prefix+s) for s in ('qweight','qzeros','scales','g_idx'))).to(dtype)
+                    bits = bits_for(variant, name, index)
+                    weights[name] = dequantize(*(tensor(prefix+s) for s in ('qweight','qzeros','scales','g_idx')), bits=bits).to(dtype)
             return weights
         emb = tensor('model.embed_tokens.weight')
         hidden = [emb[torch.tensor(c['ids'])][None].to(dtype) for c in cases]
@@ -173,7 +179,9 @@ def main(out, arithmetic):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--target', choices=('gptq8', 'restored'), default='gptq8')
+    parser.add_argument('--cases', type=Path, help='JSON list of exact token prefixes and their two alternatives')
     parser.add_argument('--arithmetic', choices=('fp32', 'fp16', 'fp16-tp2'), default='fp32',
                         help='CPU arithmetic; tp2 adds two FP16 row-parallel partial outputs')
     args = parser.parse_args()
-    main(args.out, args.arithmetic)
+    main(args.out, args.arithmetic, args.target, args.cases)

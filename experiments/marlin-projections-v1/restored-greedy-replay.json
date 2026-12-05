@@ -1,0 +1,95 @@
+{
+  "fp32": {
+    "repo": "vladimir0804/qwen3-gptq-layer-restoration",
+    "revision": "1a39516f96257a9d7ea37f33053912ef2fb1e0a092651f73af63da756615ed4d",
+    "method": "FP32 dequantization and eager CPU forward",
+    "arithmetic": "fp32",
+    "cases": [
+      {
+        "probe": 7,
+        "step": 0,
+        "alternatives": [
+          3862,
+          641
+        ],
+        "prefix_length": 38,
+        "prefix_sha256": "3329a2dbd207a6c3e88d1b48ae4a551dc86b1316c0406ef1f178e720f4126c3f",
+        "top_ids": [
+          641,
+          3862,
+          32,
+          44,
+          84344
+        ],
+        "top_logits": [
+          41.40365982055664,
+          41.34005355834961,
+          35.905052185058594,
+          32.72115707397461,
+          30.347164154052734
+        ],
+        "alternative_logits": [
+          41.34005355834961,
+          41.40365982055664
+        ]
+      }
+    ]
+  },
+  "fp16-tp2": {
+    "repo": "vladimir0804/qwen3-gptq-layer-restoration",
+    "revision": "1a39516f96257a9d7ea37f33053912ef2fb1e0a092651f73af63da756615ed4d",
+    "method": "FP32 dequantization and eager CPU forward",
+    "arithmetic": "fp16-tp2",
+    "cases": [
+      {
+        "probe": 7,
+        "step": 0,
+        "alternatives": [
+          3862,
+          641
+        ],
+        "fp32_readout": {
+          "top_ids": [
+            641,
+            3862,
+            32,
+            44,
+            84344
+          ],
+          "top_logits": [
+            41.41255187988281,
+            41.332275390625,
+            35.880470275878906,
+            32.694515228271484,
+            30.336088180541992
+          ],
+          "alternative_logits": [
+            41.332275390625,
+            41.41255187988281
+          ]
+        },
+        "prefix_length": 38,
+        "prefix_sha256": "3329a2dbd207a6c3e88d1b48ae4a551dc86b1316c0406ef1f178e720f4126c3f",
+        "top_ids": [
+          641,
+          3862,
+          32,
+          44,
+          84344
+        ],
+        "top_logits": [
+          41.40625,
+          41.34375,
+          35.875,
+          32.6875,
+          30.34375
+        ],
+        "alternative_logits": [
+          41.34375,
+          41.40625
+        ]
+      }
+    ]
+  },
+  "version": "https://www.kaggle.com/code/vladimir0804/qwen3-restored-greedy-replay/versions/1"
+}

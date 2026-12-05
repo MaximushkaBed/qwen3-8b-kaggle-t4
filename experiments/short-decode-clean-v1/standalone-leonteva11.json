@@ -1,0 +1,66 @@
+{
+  "notebook": "leonteva11/qwen3-8b-inference-on-two-t4s/1",
+  "run": {
+    "profile": "gptq8-tp-eagle3-short-decode-tensor-attention",
+    "session": "16f99dc0-4f6d-46a3-8d25-deb49ae3cb7e",
+    "ready_seconds": 701.012652807,
+    "commit": "2fc054ca037d4d16fb64742597f46214612d3c76",
+    "score_published": 151.6,
+    "public_correct": 226,
+    "public_n": 300,
+    "scenarios": {
+      "S1": {
+        "good": 535,
+        "requests": 567,
+        "errors": 0,
+        "statuses": {
+          "ok": 567
+        },
+        "goodput_per_min": 133.75
+      },
+      "S2": {
+        "good": 64,
+        "requests": 64,
+        "errors": 0,
+        "statuses": {
+          "ok": 64
+        },
+        "goodput_per_min": 6.4
+      },
+      "S3": {
+        "good": 51,
+        "requests": 52,
+        "errors": 0,
+        "statuses": {
+          "ok": 52
+        },
+        "goodput_per_min": 10.200000000000001
+      },
+      "S4": {
+        "good": 217,
+        "requests": 220,
+        "errors": 0,
+        "statuses": {
+          "ok": 220
+        },
+        "goodput_per_min": 108.5
+      }
+    },
+    "minimum_required_gpu_percent": {
+      "0": 99.0909090909091,
+      "1": 99.0909090909091
+    },
+    "streaming": {
+      "/v1/completions": {
+        "events": 19,
+        "tokens": 32,
+        "span_s": 0.4564275189999307
+      },
+      "/v1/chat/completions": {
+        "events": 10,
+        "tokens": 32,
+        "span_s": 0.22859590600000956
+      }
+    }
+  }
+}

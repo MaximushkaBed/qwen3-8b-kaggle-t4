@@ -20,3 +20,7 @@ def register():
         dispatch.install()
     except Exception as exc:  # never break vLLM start-up
         logger.warning("t4_tensor_attention not installed: %r", exc)
+
+    if os.environ.get("QWEN_T4_FUSED_SWIGLU") == "1":
+        from . import swiglu
+        swiglu.install()

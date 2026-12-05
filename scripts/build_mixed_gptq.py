@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 
-from mixed_gptq import MODELS, bits_for
+from mixed_gptq import MODELS, RESTORED_LAYERS, bits_for
 from weights import resolve
 
 INDEX = 'model.safetensors.index.json'
@@ -17,17 +17,24 @@ SUFFIXES = {'qweight', 'qzeros', 'scales', 'g_idx'}
 def selection(variant, key):
     parts = key.split('.')
     if len(parts) == 6 and parts[:2] == ['model','layers'] and parts[-1] in SUFFIXES:
-        return bits_for(variant, '.'.join(parts[3:5]) + '.weight')
+        return bits_for(variant, '.'.join(parts[3:5]) + '.weight', int(parts[2]))
     return 8
 
 
 def override(variant):
-    projections = ('gate_proj','up_proj','gate_up_proj') if variant == 'w4_gate_up' else (
-        'gate_proj','up_proj','gate_up_proj','down_proj')
-    return {r'+:^model\.layers\.\d+\.mlp\.(?:' + '|'.join(projections) + ')$': {'bits':4}}
+    projections = ['gate_proj', 'up_proj', 'gate_up_proj']
+    layers = r'\d+'
+    if variant == 'w4_mlp':
+        projections.append('down_proj')
+    elif variant in RESTORED_LAYERS:
+        quantized = [str(i) for i in range(36) if bits_for(variant, 'mlp.gate_proj.weight', i) == 4]
+        layers = '(?:' + '|'.join(quantized) + ')'
+    elif variant != 'w4_gate_up':
+        raise ValueError(f'Unsupported mixed checkpoint variant: {variant}')
+    return {rf'+:^model\.layers\.{layers}\.mlp\.(?:' + '|'.join(projections) + ')$': {'bits':4}}
 
 
-def build(paths, dest, variant):
+def build(paths, dest, variant, *, expected_files=None):
     from safetensors import safe_open
     from safetensors.torch import save_file
     indices = {b:json.loads((p/INDEX).read_text())['weight_map'] for b,p in paths.items()}
@@ -40,7 +47,11 @@ def build(paths, dest, variant):
     chosen = sum(selection(variant,n)==4 and n.endswith('.qweight') for n in indices[8])
     cfg = json.loads((paths[8]/'config.json').read_text())
     layers = cfg['num_hidden_layers']
-    if chosen != layers * (2 if variant=='w4_gate_up' else 3):
+    if variant in RESTORED_LAYERS and layers != 36:
+        raise ValueError('Layer restoration requires the 36-layer Qwen3-8B checkpoint')
+    expected = sum(bits_for(variant, name, i) == 4 for i in range(layers)
+                   for name in ('mlp.gate_proj.weight', 'mlp.up_proj.weight', 'mlp.down_proj.weight'))
+    if chosen != expected:
         raise ValueError('Wrong count of selected MLP matrices')
     dest.parent.mkdir(parents=True,exist_ok=True)
     if dest.exists():
@@ -84,14 +95,21 @@ def build(paths, dest, variant):
         for path in sorted(stage.iterdir()):
             with path.open('rb') as stream:
                 files[path.name] = dict(bytes=path.stat().st_size, sha256=hashlib.file_digest(stream,'sha256').hexdigest())
-        (stage/'manifest.json').write_text(json.dumps(files,indent=2)+'\n')
+        manifest_bytes = (json.dumps(files,indent=2)+'\n').encode()
+        (stage/'manifest.json').write_bytes(manifest_bytes)
+        if expected_files is not None:
+            # The restored target also pins the manifest itself, which cannot list its own digest.
+            if 'manifest.json' in expected_files:
+                files['manifest.json'] = dict(bytes=len(manifest_bytes), sha256=hashlib.sha256(manifest_bytes).hexdigest())
+            if files != expected_files:
+                raise ValueError('Rebuilt checkpoint does not match the pinned mixed GPTQ weights')
         stage.rename(dest)
     return report
 
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--variant',choices=('w4_gate_up','w4_mlp'),required=True)
+    parser.add_argument('--variant',choices=('w4_gate_up','w4_mlp', *RESTORED_LAYERS),required=True)
     parser.add_argument('--out',type=Path,required=True)
     args = parser.parse_args()
     paths = {bits:Path(resolve(*m)) for bits,m in MODELS.items()}

@@ -1,0 +1,75 @@
+{
+  "models": {
+    "8": [
+      "JunHowie/Qwen3-8B-GPTQ-Int8",
+      "e131f54dea2ba1f99bbee218f75548ed00646cb9"
+    ],
+    "4": [
+      "JunHowie/Qwen3-8B-GPTQ-Int4",
+      "f08c8ea5f60e1fe34ff4a45edb58e8ca958560c3"
+    ]
+  },
+  "passages": 12,
+  "positions": 329,
+  "results": {
+    "w8": {
+      "top1_matches": 329,
+      "mean_kl_vs_w8": 0.0,
+      "next_token_nll": 2.0087446369298685
+    },
+    "w4_gate_up": {
+      "top1_matches": 298,
+      "mean_kl_vs_w8": 0.04001511166885631,
+      "next_token_nll": 2.0032158129845707
+    },
+    "w8_first12": {
+      "top1_matches": 307,
+      "mean_kl_vs_w8": 0.02647001860170741,
+      "next_token_nll": 2.0230624827932804
+    },
+    "w8_middle12": {
+      "top1_matches": 305,
+      "mean_kl_vs_w8": 0.02661603281563176,
+      "next_token_nll": 2.0052006846140946
+    },
+    "w8_last12": {
+      "top1_matches": 309,
+      "mean_kl_vs_w8": 0.02758176919174774,
+      "next_token_nll": 1.9815728555696714
+    }
+  },
+  "selection": {
+    "variant": "w8_first12",
+    "rule": "Lowest mean KL with at least the original mixed target top-1 agreement",
+    "manifest_sha256": "1a39516f96257a9d7ea37f33053912ef2fb1e0a092651f73af63da756615ed4d"
+  },
+  "checkpoint": {
+    "variant": "w8_first12",
+    "models": {
+      "8": [
+        "JunHowie/Qwen3-8B-GPTQ-Int8",
+        "e131f54dea2ba1f99bbee218f75548ed00646cb9"
+      ],
+      "4": [
+        "JunHowie/Qwen3-8B-GPTQ-Int4",
+        "f08c8ea5f60e1fe34ff4a45edb58e8ca958560c3"
+      ]
+    },
+    "tensors": 1155,
+    "tensor_bytes": 8386406400,
+    "four_bit_matrices": 48,
+    "override": {
+      "+:^model\\.layers\\.(?:12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35)\\.mlp\\.(?:gate_proj|up_proj|gate_up_proj)$": {
+        "bits": 4
+      }
+    }
+  },
+  "notebook": "https://www.kaggle.com/code/vladimir0804/qwen3-gptq-layer-restoration/versions/1",
+  "public_cold_preparation": {
+    "revision": "1a39516f96257a9d7ea37f33053912ef2fb1e0a092651f73af63da756615ed4d",
+    "file_count": 20,
+    "seconds": 325.96010899000004,
+    "variant": "w8_first12",
+    "notebook": "https://www.kaggle.com/code/vladimir0804/qwen3-restored-target-cold-preparation/versions/1"
+  }
+}

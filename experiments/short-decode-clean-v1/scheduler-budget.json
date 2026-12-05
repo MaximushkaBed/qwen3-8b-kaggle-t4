@@ -1,0 +1,224 @@
+{
+  "notebook": "leonteva11/qwen3-gptq8-scheduler-budget/1",
+  "runs": {
+    "gptq8-tp-eagle3-batch4096-short-decode-tensor-attention": {
+      "profile": "gptq8-tp-eagle3-batch4096-short-decode-tensor-attention",
+      "session": "63b7c83e-220e-4e03-b4d4-c9439d4582e8",
+      "ready_seconds": 509.3918954740001,
+      "commit": "6762a0232964635114b08d8f9f8f1e53ac4a7a1d",
+      "score_published": 147.8,
+      "public_correct": 224,
+      "public_n": 300,
+      "scenarios": {
+        "S1": {
+          "good": 524,
+          "requests": 556,
+          "errors": 0,
+          "statuses": {
+            "ok": 556
+          },
+          "goodput_per_min": 131.0
+        },
+        "S2": {
+          "good": 64,
+          "requests": 64,
+          "errors": 0,
+          "statuses": {
+            "ok": 64
+          },
+          "goodput_per_min": 6.4
+        },
+        "S3": {
+          "good": 50,
+          "requests": 51,
+          "errors": 0,
+          "statuses": {
+            "ok": 51
+          },
+          "goodput_per_min": 10.0
+        },
+        "S4": {
+          "good": 213,
+          "requests": 215,
+          "errors": 0,
+          "statuses": {
+            "ok": 215
+          },
+          "goodput_per_min": 106.5
+        }
+      },
+      "minimum_required_gpu_percent": {
+        "0": 99.09909909909909,
+        "1": 99.09909909909909
+      },
+      "streaming": {
+        "/v1/completions": {
+          "events": 19,
+          "tokens": 32,
+          "span_s": 0.46002390399996784
+        },
+        "/v1/chat/completions": {
+          "events": 10,
+          "tokens": 32,
+          "span_s": 0.23042209999994157
+        }
+      },
+      "transfer_correct": 807,
+      "transfer_errors": 0,
+      "plan_sha256": "77bcbd6d6f87e66954e9869333cf0f80a29ba0e4dde2d7fbf8a39d2bb7ba8e7b",
+      "transfer_by_source": {
+        "gsm8k": 383,
+        "mbpp": 243,
+        "triviaqa": 181
+      },
+      "score_same_session": 156.3,
+      "independent_quality_delta_pp": -0.5,
+      "scheduler_token_budget": 4096
+    },
+    "gptq8-tp-eagle3-short-decode-tensor-attention": {
+      "profile": "gptq8-tp-eagle3-short-decode-tensor-attention",
+      "session": "63b7c83e-220e-4e03-b4d4-c9439d4582e8",
+      "ready_seconds": 226.55989662700017,
+      "commit": "6762a0232964635114b08d8f9f8f1e53ac4a7a1d",
+      "score_published": 147.1,
+      "public_correct": 226,
+      "public_n": 300,
+      "scenarios": {
+        "S1": {
+          "good": 521,
+          "requests": 553,
+          "errors": 0,
+          "statuses": {
+            "ok": 553
+          },
+          "goodput_per_min": 130.25
+        },
+        "S2": {
+          "good": 64,
+          "requests": 64,
+          "errors": 0,
+          "statuses": {
+            "ok": 64
+          },
+          "goodput_per_min": 6.4
+        },
+        "S3": {
+          "good": 50,
+          "requests": 51,
+          "errors": 0,
+          "statuses": {
+            "ok": 51
+          },
+          "goodput_per_min": 10.0
+        },
+        "S4": {
+          "good": 212,
+          "requests": 214,
+          "errors": 0,
+          "statuses": {
+            "ok": 214
+          },
+          "goodput_per_min": 106.0
+        }
+      },
+      "minimum_required_gpu_percent": {
+        "0": 98.89189189189189,
+        "1": 98.76576576576576
+      },
+      "streaming": {
+        "/v1/completions": {
+          "events": 19,
+          "tokens": 32,
+          "span_s": 0.4799202570002308
+        },
+        "/v1/chat/completions": {
+          "events": 10,
+          "tokens": 32,
+          "span_s": 0.23839006600019275
+        }
+      },
+      "transfer_correct": 807,
+      "transfer_errors": 0,
+      "plan_sha256": "77bcbd6d6f87e66954e9869333cf0f80a29ba0e4dde2d7fbf8a39d2bb7ba8e7b",
+      "transfer_by_source": {
+        "gsm8k": 382,
+        "mbpp": 243,
+        "triviaqa": 182
+      },
+      "score_same_session": 155.5,
+      "independent_quality_delta_pp": -0.5,
+      "scheduler_token_budget": 2048
+    },
+    "baseline": {
+      "profile": "baseline",
+      "session": "63b7c83e-220e-4e03-b4d4-c9439d4582e8",
+      "ready_seconds": 306.1752809660002,
+      "commit": "6762a0232964635114b08d8f9f8f1e53ac4a7a1d",
+      "score_published": 0.0,
+      "public_correct": 227,
+      "public_n": 300,
+      "scenarios": {
+        "S1": {
+          "good": 216,
+          "requests": 248,
+          "errors": 0,
+          "statuses": {
+            "ok": 248
+          },
+          "goodput_per_min": 54.0
+        },
+        "S2": {
+          "good": 32,
+          "requests": 64,
+          "errors": 0,
+          "statuses": {
+            "ok": 64
+          },
+          "goodput_per_min": 3.2
+        },
+        "S3": {
+          "good": 10,
+          "requests": 11,
+          "errors": 0,
+          "statuses": {
+            "ok": 11
+          },
+          "goodput_per_min": 2.0
+        },
+        "S4": {
+          "good": 108,
+          "requests": 126,
+          "errors": 0,
+          "statuses": {
+            "ok": 126
+          },
+          "goodput_per_min": 54.0
+        }
+      },
+      "minimum_required_gpu_percent": {
+        "0": 99.09909909909909,
+        "1": 99.09909909909909
+      },
+      "streaming": {
+        "/v1/completions": {
+          "events": 32,
+          "tokens": 32,
+          "span_s": 1.4600831410002684
+        },
+        "/v1/chat/completions": {
+          "events": 32,
+          "tokens": 32,
+          "span_s": 1.7967459330002384
+        }
+      },
+      "transfer_correct": 812,
+      "transfer_errors": 0,
+      "plan_sha256": "77bcbd6d6f87e66954e9869333cf0f80a29ba0e4dde2d7fbf8a39d2bb7ba8e7b",
+      "transfer_by_source": {
+        "gsm8k": 384,
+        "mbpp": 245,
+        "triviaqa": 183
+      }
+    }
+  }
+}

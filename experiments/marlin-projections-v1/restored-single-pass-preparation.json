@@ -1,0 +1,8 @@
+{
+  "revision": "1a39516f96257a9d7ea37f33053912ef2fb1e0a092651f73af63da756615ed4d",
+  "files": 20,
+  "bytes": 8402530472,
+  "cold_preparation_seconds": 318.432893276,
+  "independent_second_read_seconds": 45.71887627399997,
+  "notebook": "https://www.kaggle.com/code/vladimir0804/qwen3-single-pass-preparation/versions/1"
+}

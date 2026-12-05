@@ -1,0 +1,176 @@
+{
+  "notebook": "https://www.kaggle.com/code/vladimir0804/qwen3-native-dual-replicas/versions/1",
+  "profiles": {
+    "restored-replicas-eagle3-short-decode-tensor-attention": {
+      "ready_seconds": 593.178826313,
+      "session": "7de3a854-f37e-481c-93cb-afd488776627",
+      "commit": "5d06c67a4103ef2b9e7529099849755bab287fe7",
+      "quality_correct": 215,
+      "quality_total": 300,
+      "score_vs_published": 0.0,
+      "gpu": {
+        "S3": {
+          "0": {
+            "mean_util": 51.98916967509025,
+            "samples": 277
+          },
+          "1": {
+            "mean_util": 47.90974729241877,
+            "samples": 277
+          }
+        },
+        "S1": {
+          "0": {
+            "mean_util": 100,
+            "samples": 224
+          },
+          "1": {
+            "mean_util": 100,
+            "samples": 224
+          }
+        },
+        "S2": {
+          "0": {
+            "mean_util": 100,
+            "samples": 112
+          },
+          "1": {
+            "mean_util": 99.10714285714286,
+            "samples": 112
+          }
+        },
+        "S4": {
+          "0": {
+            "mean_util": 97.32142857142857,
+            "samples": 112
+          },
+          "1": {
+            "mean_util": 99.10714285714286,
+            "samples": 112
+          }
+        }
+      },
+      "scenarios": {
+        "S3": {
+          "requests": 31,
+          "good": 30,
+          "good_per_min": 6.0,
+          "errors": 0
+        },
+        "S1": {
+          "requests": 663,
+          "good": 631,
+          "good_per_min": 157.75,
+          "errors": 0
+        },
+        "S2": {
+          "requests": 64,
+          "good": 64,
+          "good_per_min": 6.4,
+          "errors": 0
+        },
+        "S4": {
+          "requests": 224,
+          "good": 169,
+          "good_per_min": 84.5,
+          "errors": 1
+        }
+      },
+      "failed_requests": [
+        {
+          "scenario": "S4",
+          "start": 91.8765,
+          "first": null,
+          "last": null,
+          "end": 91.8791,
+          "ttft": null,
+          "tpot": null,
+          "e2e": 0.0026,
+          "want": 508,
+          "usage": null,
+          "nchar": 0,
+          "status": "http502",
+          "retries": 0,
+          "err": "Inference worker unavailable"
+        }
+      ]
+    },
+    "mixed-gate-tp-restored-eagle3-short-decode-tensor-attention": {
+      "ready_seconds": 354.5240413780002,
+      "session": "7de3a854-f37e-481c-93cb-afd488776627",
+      "commit": "5d06c67a4103ef2b9e7529099849755bab287fe7",
+      "quality_correct": 221,
+      "quality_total": 300,
+      "score_vs_published": 164.2,
+      "gpu": {
+        "S3": {
+          "0": {
+            "mean_util": 99.5179856115108,
+            "samples": 278
+          },
+          "1": {
+            "mean_util": 99.53956834532374,
+            "samples": 278
+          }
+        },
+        "S1": {
+          "0": {
+            "mean_util": 100,
+            "samples": 223
+          },
+          "1": {
+            "mean_util": 100,
+            "samples": 223
+          }
+        },
+        "S2": {
+          "0": {
+            "mean_util": 100,
+            "samples": 105
+          },
+          "1": {
+            "mean_util": 100,
+            "samples": 105
+          }
+        },
+        "S4": {
+          "0": {
+            "mean_util": 98.21428571428571,
+            "samples": 112
+          },
+          "1": {
+            "mean_util": 98.21428571428571,
+            "samples": 112
+          }
+        }
+      },
+      "scenarios": {
+        "S3": {
+          "requests": 54,
+          "good": 53,
+          "good_per_min": 10.6,
+          "errors": 0
+        },
+        "S1": {
+          "requests": 609,
+          "good": 577,
+          "good_per_min": 144.25,
+          "errors": 0
+        },
+        "S2": {
+          "requests": 64,
+          "good": 64,
+          "good_per_min": 6.4,
+          "errors": 0
+        },
+        "S4": {
+          "requests": 238,
+          "good": 234,
+          "good_per_min": 117.0,
+          "errors": 0
+        }
+      },
+      "failed_requests": []
+    }
+  }
+}

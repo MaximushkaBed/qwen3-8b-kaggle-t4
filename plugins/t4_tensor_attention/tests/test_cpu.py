@@ -192,3 +192,7 @@ def test_short_decode_selects_measured_shapes_only():
         assert dispatch.short_decode_shape(kw) is expected
         kw["k"] = SimpleNamespace(shape=(100, 16, 4, 128))
         assert not dispatch.short_decode_shape(kw)
+        kw["q"] = SimpleNamespace(shape=(batch * query, 32, 128))
+        kw["k"] = SimpleNamespace(shape=(100, 64, 8, 128))
+        assert dispatch.short_decode_shape(kw, replica=True) is expected
+        assert not dispatch.short_decode_shape(kw)

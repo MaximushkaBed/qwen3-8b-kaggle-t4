@@ -11,10 +11,10 @@ import torch
 from bench_t4_tensor_attention import dispatch, reference, stock_function, testing
 
 
-def inputs(batch, query, context, device):
+def inputs(batch, query, context, device, kv_heads=4):
     # Deterministic ragged histories, including partial last cache pages.
     specs = [(query, context - (i * 13 % (context // 4))) for i in range(batch)]
-    return testing.make_paged_case(specs, num_kv_heads=4, block_size=64, layout="nhd",
+    return testing.make_paged_case(specs, num_kv_heads=kv_heads, block_size=64, layout="nhd",
                                    device=device, seed=9031)
 
 
@@ -67,8 +67,8 @@ def check_replays(case, variants):
     return worst
 
 
-def run_case(stock, batch, query, context):
-    case = inputs(batch, query, context, "cuda")
+def run_case(stock, batch, query, context, kv_heads=4):
+    case = inputs(batch, query, context, "cuda", kv_heads)
     variants = {}
     keepalive = []  # graph replay uses the original scratch and descale pointers
     for segments in (0, 4, 8, 16, 32):
@@ -102,10 +102,9 @@ def run_case(stock, batch, query, context):
         rng.shuffle(order)
         for name in order:
             samples[name].append(replay_us(variants[name][0]))
-    # TP2 has four KV heads/rank, so stock's default threshold is 128/4=32.
-    baseline = "split16" if batch <= 32 else "unsplit"
+    baseline = "split16" if batch <= 128 // kv_heads else "unsplit"
     times = {k: statistics.median(v) for k, v in samples.items()}
-    return dict(batch=batch, query=query, context=context, stock_default=baseline,
+    return dict(batch=batch, query=query, context=context, kv_heads=kv_heads, stock_default=baseline,
                 median_us=times, samples_us=samples, max_abs=errors,
                 best_speedup=times[baseline] / min(times.values()))
 
@@ -129,6 +128,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--cpu-check", action="store_true")
+    parser.add_argument("--kv-heads", type=int, choices=(4, 8), default=4)
     args = parser.parse_args()
     if args.cpu_check:
         cpu_check()
@@ -145,7 +145,7 @@ if __name__ == "__main__":
                       gpu=torch.cuda.get_device_name(), rows=[])
         for batch, ctx in [(1, 512), (1, 2048), (8, 512), (32, 512), (32, 1024), (64, 384)]:
             for query in (1, 4):
-                row = run_case(stock, batch, query, ctx)
+                row = run_case(stock, batch, query, ctx, args.kv_heads)
                 result["rows"].append(row)
                 args.out.write_text(json.dumps(result, indent=2) + "\n")
                 print(batch, query, ctx, row["median_us"], flush=True)

@@ -1,0 +1,155 @@
+{
+  "profile": "mixed-gate-tp-restored-eagle3-short-decode-tensor-attention",
+  "sessions": {
+    "eff0be88-68da-4d64-ac76-bc689effb573": {
+      "S1": {
+        "requests": 612,
+        "finished_in_window": 580,
+        "good_in_window": 580,
+        "drafts": 55476,
+        "accepted_by_position": [
+          42000,
+          31823,
+          23031
+        ],
+        "preemptions": 0
+      },
+      "S2": {
+        "requests": 64,
+        "finished_in_window": 64,
+        "good_in_window": 64,
+        "drafts": 1742,
+        "accepted_by_position": [
+          1006,
+          560,
+          205
+        ],
+        "preemptions": 0
+      },
+      "S3": {
+        "requests": 54,
+        "finished_in_window": 53,
+        "good_in_window": 53,
+        "drafts": 11018,
+        "accepted_by_position": [
+          7713,
+          5395,
+          3526
+        ],
+        "preemptions": 0
+      },
+      "S4": {
+        "requests": 237,
+        "finished_in_window": 233,
+        "good_in_window": 233,
+        "drafts": 27210,
+        "accepted_by_position": [
+          19696,
+          14234,
+          9643
+        ],
+        "preemptions": 0
+      }
+    },
+    "92e7c16c-f37e-4ef9-94a6-1009c6bea31f": {
+      "S1": {
+        "requests": 541,
+        "finished_in_window": 509,
+        "good_in_window": 509,
+        "drafts": 48934,
+        "accepted_by_position": [
+          37090,
+          28222,
+          20488
+        ],
+        "preemptions": 0
+      },
+      "S2": {
+        "requests": 64,
+        "finished_in_window": 64,
+        "good_in_window": 64,
+        "drafts": 1735,
+        "accepted_by_position": [
+          1009,
+          557,
+          206
+        ],
+        "preemptions": 0
+      },
+      "S3": {
+        "requests": 52,
+        "finished_in_window": 51,
+        "good_in_window": 51,
+        "drafts": 10627,
+        "accepted_by_position": [
+          7417,
+          5206,
+          3387
+        ],
+        "preemptions": 0
+      },
+      "S4": {
+        "requests": 213,
+        "finished_in_window": 209,
+        "good_in_window": 209,
+        "drafts": 23946,
+        "accepted_by_position": [
+          17508,
+          12782,
+          8750
+        ],
+        "preemptions": 0
+      }
+    },
+    "7de3a854-f37e-481c-93cb-afd488776627": {
+      "S1": {
+        "requests": 609,
+        "finished_in_window": 577,
+        "good_in_window": 577,
+        "drafts": 55058,
+        "accepted_by_position": [
+          41770,
+          31736,
+          23005
+        ],
+        "preemptions": 0
+      },
+      "S2": {
+        "requests": 64,
+        "finished_in_window": 64,
+        "good_in_window": 64,
+        "drafts": 1745,
+        "accepted_by_position": [
+          1006,
+          546,
+          205
+        ],
+        "preemptions": 0
+      },
+      "S3": {
+        "requests": 54,
+        "finished_in_window": 53,
+        "good_in_window": 53,
+        "drafts": 10990,
+        "accepted_by_position": [
+          7693,
+          5429,
+          3550
+        ],
+        "preemptions": 0
+      },
+      "S4": {
+        "requests": 238,
+        "finished_in_window": 234,
+        "good_in_window": 234,
+        "drafts": 27202,
+        "accepted_by_position": [
+          19706,
+          14302,
+          9663
+        ],
+        "preemptions": 0
+      }
+    }
+  }
+}

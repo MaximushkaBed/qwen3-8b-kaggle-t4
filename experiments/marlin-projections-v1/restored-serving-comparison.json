@@ -1,0 +1,362 @@
+{
+  "notebook": "https://www.kaggle.com/code/vladimir0804/qwen3-restored-layers-serving/versions/1",
+  "profiles": {
+    "mixed-gate-tp-restored-eagle3-short-decode-tensor-attention": {
+      "session": "92e7c16c-f37e-4ef9-94a6-1009c6bea31f",
+      "source_commit": "7b5aff7afa7f35b8284f21cf2eaed37c1b88485d",
+      "ready_seconds": 468.688968234,
+      "accuracy": 0.7366666666666667,
+      "correct": 221,
+      "n": 300,
+      "scores": {
+        "score-published.txt": 145.4,
+        "score-same-session.txt": 172.0
+      },
+      "scenarios": {
+        "S3": {
+          "requests": 52,
+          "good": 51,
+          "good_per_min": 10.2,
+          "errors": 0
+        },
+        "S1": {
+          "requests": 541,
+          "good": 509,
+          "good_per_min": 127.25,
+          "errors": 0
+        },
+        "S2": {
+          "requests": 64,
+          "good": 64,
+          "good_per_min": 6.4,
+          "errors": 0
+        },
+        "S4": {
+          "requests": 213,
+          "good": 209,
+          "good_per_min": 104.5,
+          "errors": 0
+        }
+      },
+      "failed_requests": [],
+      "gpu": {
+        "S3": {
+          "0": {
+            "mean_util": 99.83393501805054,
+            "samples": 277
+          },
+          "1": {
+            "mean_util": 99.71841155234657,
+            "samples": 277
+          }
+        },
+        "S1": {
+          "0": {
+            "mean_util": 99.54954954954955,
+            "samples": 222
+          },
+          "1": {
+            "mean_util": 99.54954954954955,
+            "samples": 222
+          }
+        },
+        "S2": {
+          "0": {
+            "mean_util": 99.54237288135593,
+            "samples": 118
+          },
+          "1": {
+            "mean_util": 100,
+            "samples": 118
+          }
+        },
+        "S4": {
+          "0": {
+            "mean_util": 99.09909909909909,
+            "samples": 111
+          },
+          "1": {
+            "mean_util": 99.09909909909909,
+            "samples": 111
+          }
+        }
+      },
+      "greedy-comparison.json": {
+        "probes": 16,
+        "mismatches": [
+          {
+            "probe": 4,
+            "endpoint": "completions",
+            "first_different_token": 7,
+            "generated_ids": [
+              17,
+              18
+            ],
+            "plain_prefill_logprobs": [
+              -1.3797515630722046,
+              -1.3641265630722046
+            ]
+          },
+          {
+            "probe": 7,
+            "endpoint": "chat/completions",
+            "first_different_token": 0,
+            "usage": [
+              {
+                "prompt_tokens": 38,
+                "completion_tokens": 11,
+                "total_tokens": 49
+              },
+              {
+                "prompt_tokens": 38,
+                "completion_tokens": 13,
+                "total_tokens": 51
+              }
+            ],
+            "generated_ids": [
+              3862,
+              641
+            ],
+            "plain_prefill_logprobs": [
+              -0.6647315621376038,
+              -0.7272315621376038
+            ]
+          }
+        ],
+        "strict_match": false
+      },
+      "batch-greedy-comparison.json": {
+        "probes": 16,
+        "speculative_vs_plain": [
+          {
+            "probe": 7,
+            "endpoint": "chat/completions",
+            "first_different_token": 0,
+            "usage": [
+              {
+                "prompt_tokens": 38,
+                "completion_tokens": 11,
+                "total_tokens": 49
+              },
+              {
+                "prompt_tokens": 38,
+                "completion_tokens": 13,
+                "total_tokens": 51
+              }
+            ],
+            "generated_ids": [
+              3862,
+              641
+            ],
+            "plain_prefill_logprobs": [
+              -0.6647315621376038,
+              -0.7272315621376038
+            ]
+          },
+          {
+            "probe": 13,
+            "endpoint": "chat/completions",
+            "first_different_token": 4,
+            "generated_ids": [
+              1447,
+              3897
+            ],
+            "plain_prefill_logprobs": [
+              -0.955930233001709,
+              -0.955930233001709
+            ]
+          }
+        ],
+        "plain_batch_vs_single": [
+          {
+            "probe": 2,
+            "endpoint": "completions",
+            "first_different_token": 11,
+            "generated_ids": [
+              13,
+              448
+            ],
+            "plain_prefill_logprobs": [
+              -0.6808596253395081,
+              -0.7121096253395081
+            ]
+          },
+          {
+            "probe": 13,
+            "endpoint": "chat/completions",
+            "first_different_token": 4,
+            "generated_ids": [
+              3897,
+              1447
+            ],
+            "plain_prefill_logprobs": [
+              -0.955930233001709,
+              -0.955930233001709
+            ]
+          }
+        ]
+      }
+    },
+    "baseline": {
+      "session": "92e7c16c-f37e-4ef9-94a6-1009c6bea31f",
+      "source_commit": "7b5aff7afa7f35b8284f21cf2eaed37c1b88485d",
+      "ready_seconds": 300.17558566499997,
+      "accuracy": 0.7533333333333333,
+      "correct": 226,
+      "n": 300,
+      "scores": {
+        "score-published.txt": 0.0
+      },
+      "scenarios": {
+        "S3": {
+          "requests": 10,
+          "good": 9,
+          "good_per_min": 1.8,
+          "errors": 0
+        },
+        "S1": {
+          "requests": 236,
+          "good": 204,
+          "good_per_min": 51.0,
+          "errors": 0
+        },
+        "S2": {
+          "requests": 64,
+          "good": 29,
+          "good_per_min": 2.9,
+          "errors": 0
+        },
+        "S4": {
+          "requests": 123,
+          "good": 106,
+          "good_per_min": 53.0,
+          "errors": 0
+        }
+      },
+      "failed_requests": [],
+      "gpu": {
+        "S3": {
+          "0": {
+            "mean_util": 99.94945848375451,
+            "samples": 277
+          },
+          "1": {
+            "mean_util": 99.93862815884476,
+            "samples": 277
+          }
+        },
+        "S1": {
+          "0": {
+            "mean_util": 100,
+            "samples": 223
+          },
+          "1": {
+            "mean_util": 100,
+            "samples": 223
+          }
+        },
+        "S2": {
+          "0": {
+            "mean_util": 100,
+            "samples": 283
+          },
+          "1": {
+            "mean_util": 100,
+            "samples": 283
+          }
+        },
+        "S4": {
+          "0": {
+            "mean_util": 99.09909909909909,
+            "samples": 111
+          },
+          "1": {
+            "mean_util": 99.09909909909909,
+            "samples": 111
+          }
+        }
+      }
+    },
+    "gptq8-tp-eagle3-short-decode-tensor-attention": {
+      "session": "92e7c16c-f37e-4ef9-94a6-1009c6bea31f",
+      "source_commit": "7b5aff7afa7f35b8284f21cf2eaed37c1b88485d",
+      "ready_seconds": 318.3472902980002,
+      "accuracy": 0.75,
+      "correct": 225,
+      "n": 300,
+      "scores": {
+        "score-published.txt": 139.7,
+        "score-same-session.txt": 165.7
+      },
+      "scenarios": {
+        "S3": {
+          "requests": 49,
+          "good": 48,
+          "good_per_min": 9.6,
+          "errors": 0
+        },
+        "S1": {
+          "requests": 533,
+          "good": 501,
+          "good_per_min": 125.25,
+          "errors": 0
+        },
+        "S2": {
+          "requests": 64,
+          "good": 64,
+          "good_per_min": 6.4,
+          "errors": 0
+        },
+        "S4": {
+          "requests": 205,
+          "good": 203,
+          "good_per_min": 101.5,
+          "errors": 0
+        }
+      },
+      "failed_requests": [],
+      "gpu": {
+        "S3": {
+          "0": {
+            "mean_util": 99.7572463768116,
+            "samples": 276
+          },
+          "1": {
+            "mean_util": 99.8804347826087,
+            "samples": 276
+          }
+        },
+        "S1": {
+          "0": {
+            "mean_util": 100,
+            "samples": 221
+          },
+          "1": {
+            "mean_util": 100,
+            "samples": 221
+          }
+        },
+        "S2": {
+          "0": {
+            "mean_util": 100,
+            "samples": 125
+          },
+          "1": {
+            "mean_util": 100,
+            "samples": 125
+          }
+        },
+        "S4": {
+          "0": {
+            "mean_util": 98.1981981981982,
+            "samples": 111
+          },
+          "1": {
+            "mean_util": 98.1981981981982,
+            "samples": 111
+          }
+        }
+      }
+    }
+  }
+}

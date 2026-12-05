@@ -17,6 +17,15 @@ def matches(folder, files):
 
 
 def find_mirror(repo, revision):
+    if Path(repo).is_absolute():
+        folder = Path(repo)
+        manifest = (folder / 'manifest.json').read_bytes()
+        if hashlib.sha256(manifest).hexdigest() != revision:
+            raise ValueError('Mounted checkpoint manifest differs from the pinned revision')
+        files = json.loads(manifest)
+        if not files or not matches(folder, files):
+            raise ValueError('Mounted checkpoint files differ from the pinned manifest')
+        return str(folder), list(files)
     root = Path("/kaggle/input")
     mirrors = {
         "moe30b-files.json": (),
@@ -32,6 +41,8 @@ def find_mirror(repo, revision):
         "mixed-gate-files.json": (root / "notebooks/wefffwe/qwen3-mixed-gptq-target/w4_gate_up",
                                   root / "qwen3-mixed-gptq-target/w4_gate_up",
                                   root / "datasets/wefffwe/qwen3-mixed-gptq-target/w4_gate_up"),
+        "restored-gate-files.json": (root / "notebooks/vladimir0804/qwen3-gptq-layer-restoration/restored-target",
+                                     root / "qwen3-gptq-layer-restoration/restored-target"),
         "w8a8-files.json": (root / "notebooks/wefffwe/qwen3-w8a8-weight-cache/w8a8",
                             root / "qwen3-w8a8-weight-cache/w8a8"),
     }
@@ -49,18 +60,21 @@ def find_mirror(repo, revision):
 
 
 def download(repo, revision, patterns):
-    if repo == "wefffwe/qwen3-mixed-gptq-target":
+    mixed_targets = {
+        "wefffwe/qwen3-mixed-gptq-target": ("mixed-gate-files.json", "w4_gate_up"),
+        "vladimir0804/qwen3-gptq-layer-restoration": ("restored-gate-files.json", "w8_first12"),
+    }
+    if repo in mixed_targets:
         from tempfile import mkdtemp
         from build_mixed_gptq import build
         from mixed_gptq import MODELS
-        manifest = json.loads(Path(__file__).with_name("mixed-gate-files.json").read_text())
+        filename, variant = mixed_targets[repo]
+        manifest = json.loads(Path(__file__).with_name(filename).read_text())
         if revision != manifest["revision"]:
             raise ValueError("Unknown mixed GPTQ checkpoint revision")
         sources = {bits: Path(resolve(*model)) for bits, model in MODELS.items()}
-        folder = Path(mkdtemp(prefix="qwen-mixed-gptq-")) / "w4_gate_up"
-        build(sources, folder, "w4_gate_up")
-        if not matches(folder, manifest["files"]):
-            raise ValueError("Rebuilt checkpoint does not match the pinned mixed GPTQ weights")
+        folder = Path(mkdtemp(prefix="qwen-mixed-gptq-")) / variant
+        build(sources, folder, variant, expected_files=manifest["files"])
         return str(folder)
     from huggingface_hub import snapshot_download
     local = {"Qwen/Qwen3-8B": "/tmp/models/Qwen3-8B",

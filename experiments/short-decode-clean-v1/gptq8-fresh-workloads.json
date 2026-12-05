@@ -1,0 +1,452 @@
+{
+  "notebook": "leonteva11/qwen3-gptq8-fresh-workloads/1",
+  "plan": {
+    "seeds": [
+      487009936,
+      880018336,
+      1970433963
+    ],
+    "sha256": "7ff26df1933e832717a9591ff129aeffa8ea23afbf28c91b249813c6d5214e7c"
+  },
+  "session": "a9c84fc1-4d2b-46b8-96b9-6a1cdb2ca52d",
+  "profiles": {
+    "gptq8-tp-eagle3-short-decode-tensor-attention": {
+      "ready_seconds": 635.282187226,
+      "workload": {
+        "single": {
+          "requests": 9,
+          "ok": 9,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            25.14257769200003,
+            27.785101795999935,
+            26.41327917999979
+          ],
+          "input_range": [
+            209,
+            628
+          ],
+          "output_range": [
+            431,
+            646
+          ],
+          "exact_length": 9,
+          "incremental_streams": 9
+        },
+        "chat": {
+          "requests": 96,
+          "ok": 96,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            56.295873865999965,
+            56.42204500599996,
+            55.12448505599991
+          ],
+          "input_range": [
+            515,
+            2994
+          ],
+          "output_range": [
+            92,
+            429
+          ],
+          "exact_length": 96,
+          "incremental_streams": 72,
+          "gpu_0_mean_util": 100.0,
+          "gpu_1_mean_util": 100.0
+        },
+        "documents": {
+          "requests": 192,
+          "ok": 192,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            142.8194810330001,
+            141.327426931,
+            138.2274767729998
+          ],
+          "input_range": [
+            2848,
+            4617
+          ],
+          "output_range": [
+            25,
+            96
+          ],
+          "exact_length": 192,
+          "incremental_streams": 144,
+          "gpu_0_mean_util": 100.0,
+          "gpu_1_mean_util": 100.0,
+          "within_207s": 192
+        },
+        "burst": {
+          "requests": 240,
+          "ok": 240,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            143.40954266899985,
+            136.8811060129999,
+            134.06127756900037
+          ],
+          "input_range": [
+            188,
+            2612
+          ],
+          "output_range": [
+            92,
+            530
+          ],
+          "exact_length": 240,
+          "incremental_streams": 180,
+          "gpu_0_mean_util": 99.79895561357702,
+          "gpu_1_mean_util": 99.81723237597912
+        },
+        "questions": {
+          "requests": 72,
+          "ok": 72,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            2.9002504699999463,
+            1.640793062999819,
+            1.702548299
+          ],
+          "input_range": [
+            32,
+            54
+          ],
+          "output_range": [
+            2,
+            32
+          ],
+          "correct": 13
+        },
+        "science": {
+          "requests": 144,
+          "ok": 144,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            2.6342364459999317,
+            2.8225571959999343,
+            3.0108799949998684
+          ],
+          "input_range": [
+            44,
+            180
+          ],
+          "output_range": [
+            2,
+            24
+          ],
+          "correct": 22
+        }
+      },
+      "context_limit": {
+        "context_tokens": 16384,
+        "at_limit": {
+          "route": "completions",
+          "stream": false,
+          "want": 16,
+          "prompt_tokens": 16368,
+          "completion_tokens": 16,
+          "ok": true,
+          "seconds": 11.105849263999971
+        },
+        "oversized_status": 400,
+        "oversized_body": "{\"error\":{\"message\":\"This model's maximum context length is 16384 tokens. However, your prompt contains at least 16385 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=16385)\",\"type\":\"BadRequestError\",\"param\":\"input_tokens\",\"code\":400}}",
+        "following_request": {
+          "route": "completions",
+          "stream": false,
+          "want": 16,
+          "prompt_tokens": 64,
+          "completion_tokens": 16,
+          "ok": true,
+          "seconds": 1.7714196150000134
+        },
+        "passed": true
+      }
+    },
+    "baseline": {
+      "ready_seconds": 312.8662126040001,
+      "workload": {
+        "single": {
+          "requests": 9,
+          "ok": 9,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            75.8304264200001,
+            59.05408463799995,
+            72.81098964800003
+          ],
+          "input_range": [
+            209,
+            628
+          ],
+          "output_range": [
+            431,
+            646
+          ],
+          "exact_length": 9,
+          "incremental_streams": 9
+        },
+        "chat": {
+          "requests": 96,
+          "ok": 96,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            108.0026217149998,
+            112.11158595500001,
+            107.27535323599977
+          ],
+          "input_range": [
+            515,
+            2994
+          ],
+          "output_range": [
+            92,
+            429
+          ],
+          "exact_length": 96,
+          "incremental_streams": 72,
+          "gpu_0_mean_util": 99.83333333333333,
+          "gpu_1_mean_util": 99.90849673202614
+        },
+        "documents": {
+          "requests": 192,
+          "ok": 192,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            332.7582821130004,
+            330.3388668380003,
+            318.38302321499987
+          ],
+          "input_range": [
+            2848,
+            4617
+          ],
+          "output_range": [
+            25,
+            96
+          ],
+          "exact_length": 192,
+          "incremental_streams": 144,
+          "gpu_0_mean_util": 99.9772234273319,
+          "gpu_1_mean_util": 99.9945770065076,
+          "within_207s": 92
+        },
+        "burst": {
+          "requests": 240,
+          "ok": 240,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            251.3794753950001,
+            249.49436719699997,
+            228.47797276599977
+          ],
+          "input_range": [
+            188,
+            2612
+          ],
+          "output_range": [
+            92,
+            530
+          ],
+          "exact_length": 240,
+          "incremental_streams": 180,
+          "gpu_0_mean_util": 99.93676470588235,
+          "gpu_1_mean_util": 99.98088235294118
+        },
+        "questions": {
+          "requests": 72,
+          "ok": 72,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            1.9994334479997633,
+            2.043412108999746,
+            2.050992567999856
+          ],
+          "input_range": [
+            32,
+            54
+          ],
+          "output_range": [
+            2,
+            32
+          ],
+          "correct": 13
+        },
+        "science": {
+          "requests": 144,
+          "ok": 144,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            2.845491264999964,
+            2.992162826999902,
+            3.0293829989996084
+          ],
+          "input_range": [
+            44,
+            180
+          ],
+          "output_range": [
+            2,
+            24
+          ],
+          "correct": 17
+        }
+      }
+    },
+    "gptq8-tp-eagle3-batch4096-short-decode-tensor-attention": {
+      "ready_seconds": 296.80378916100017,
+      "workload": {
+        "single": {
+          "requests": 9,
+          "ok": 9,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            23.002893646000302,
+            21.17368575099954,
+            26.8729624460002
+          ],
+          "input_range": [
+            209,
+            628
+          ],
+          "output_range": [
+            431,
+            646
+          ],
+          "exact_length": 9,
+          "incremental_streams": 9
+        },
+        "chat": {
+          "requests": 96,
+          "ok": 96,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            57.593059756,
+            57.332634258000326,
+            55.6196414570004
+          ],
+          "input_range": [
+            515,
+            2994
+          ],
+          "output_range": [
+            92,
+            429
+          ],
+          "exact_length": 96,
+          "incremental_streams": 72,
+          "gpu_0_mean_util": 99.9746835443038,
+          "gpu_1_mean_util": 99.79746835443038
+        },
+        "documents": {
+          "requests": 192,
+          "ok": 192,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            145.72679352600062,
+            144.75381583200033,
+            141.6681966140004
+          ],
+          "input_range": [
+            2848,
+            4617
+          ],
+          "output_range": [
+            25,
+            96
+          ],
+          "exact_length": 192,
+          "incremental_streams": 144,
+          "gpu_0_mean_util": 100.0,
+          "gpu_1_mean_util": 100.0,
+          "within_207s": 192
+        },
+        "burst": {
+          "requests": 240,
+          "ok": 240,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            146.26180803100033,
+            139.66885830899992,
+            135.13755949400002
+          ],
+          "input_range": [
+            188,
+            2612
+          ],
+          "output_range": [
+            92,
+            530
+          ],
+          "exact_length": 240,
+          "incremental_streams": 180,
+          "gpu_0_mean_util": 99.9228791773779,
+          "gpu_1_mean_util": 99.92544987146529
+        },
+        "questions": {
+          "requests": 72,
+          "ok": 72,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            1.6657863090003957,
+            1.6510244819992295,
+            1.6243821499992919
+          ],
+          "input_range": [
+            32,
+            54
+          ],
+          "output_range": [
+            2,
+            32
+          ],
+          "correct": 13
+        },
+        "science": {
+          "requests": 144,
+          "ok": 144,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            2.685019597000064,
+            2.7805450229998314,
+            3.0053412540000863
+          ],
+          "input_range": [
+            44,
+            180
+          ],
+          "output_range": [
+            2,
+            24
+          ],
+          "correct": 21
+        }
+      },
+      "context_limit": {
+        "context_tokens": 16384,
+        "at_limit": {
+          "route": "completions",
+          "stream": false,
+          "want": 16,
+          "prompt_tokens": 16368,
+          "completion_tokens": 16,
+          "ok": true,
+          "seconds": 10.878792132999479
+        },
+        "oversized_status": 400,
+        "oversized_body": "{\"error\":{\"message\":\"This model's maximum context length is 16384 tokens. However, your prompt contains at least 16385 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=16385)\",\"type\":\"BadRequestError\",\"param\":\"input_tokens\",\"code\":400}}",
+        "following_request": {
+          "route": "completions",
+          "stream": false,
+          "want": 16,
+          "prompt_tokens": 64,
+          "completion_tokens": 16,
+          "ok": true,
+          "seconds": 1.8706411419998403
+        },
+        "passed": true
+      }
+    }
+  }
+}

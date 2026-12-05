@@ -1,0 +1,584 @@
+{
+  "notebook": "leonteva11/qwen3-low-drift-gate-serving/1",
+  "runs": {
+    "mixed-gate-tp-low-drift-12-eagle3-short-decode-tensor-attention": {
+      "profile": "mixed-gate-tp-low-drift-12-eagle3-short-decode-tensor-attention",
+      "session": "c2895eae-57c1-42ca-baad-17a2bcb214de",
+      "ready_seconds": 569.238216455,
+      "commit": "42cd8e39ad98953831c0ab2c37d1ebd67178f9a0",
+      "score_published": 150.6,
+      "public_correct": 226,
+      "public_n": 300,
+      "scenarios": {
+        "S1": {
+          "good": 526,
+          "requests": 558,
+          "errors": 0,
+          "statuses": {
+            "ok": 558
+          },
+          "goodput_per_min": 131.5
+        },
+        "S2": {
+          "good": 64,
+          "requests": 64,
+          "errors": 0,
+          "statuses": {
+            "ok": 64
+          },
+          "goodput_per_min": 6.4
+        },
+        "S3": {
+          "good": 52,
+          "requests": 53,
+          "errors": 0,
+          "statuses": {
+            "ok": 53
+          },
+          "goodput_per_min": 10.4
+        },
+        "S4": {
+          "good": 215,
+          "requests": 218,
+          "errors": 0,
+          "statuses": {
+            "ok": 218
+          },
+          "goodput_per_min": 107.5
+        }
+      },
+      "minimum_required_gpu_percent": {
+        "0": 99.09909909909909,
+        "1": 99.09909909909909
+      },
+      "streaming": {
+        "/v1/completions": {
+          "events": 19,
+          "tokens": 32,
+          "span_s": 0.4419075130000465
+        },
+        "/v1/chat/completions": {
+          "events": 10,
+          "tokens": 32,
+          "span_s": 0.22280989599994427
+        }
+      },
+      "transfer_correct": 807,
+      "transfer_errors": 0,
+      "plan_sha256": "77bcbd6d6f87e66954e9869333cf0f80a29ba0e4dde2d7fbf8a39d2bb7ba8e7b",
+      "transfer_by_source": {
+        "gsm8k": 381,
+        "mbpp": 245,
+        "triviaqa": 181
+      },
+      "score_same_session": 150.3,
+      "independent_quality_delta_pp": -0.6,
+      "scheduler_token_budget": 2048,
+      "greedy_comparison": {
+        "probes": 16,
+        "identical": 7,
+        "differences": [
+          {
+            "probe": 2,
+            "endpoint": "completions",
+            "first_different_token": 12,
+            "generated_ids": [
+              1565,
+              264
+            ]
+          },
+          {
+            "probe": 4,
+            "endpoint": "completions",
+            "first_different_token": 57,
+            "generated_ids": [
+              220,
+              264
+            ]
+          },
+          {
+            "probe": 6,
+            "endpoint": "completions",
+            "first_different_token": 0,
+            "generated_ids": [
+              4710,
+              22933
+            ]
+          },
+          {
+            "probe": 8,
+            "endpoint": "completions",
+            "first_different_token": 12,
+            "generated_ids": [
+              56824,
+              646
+            ]
+          },
+          {
+            "probe": 9,
+            "endpoint": "chat/completions",
+            "first_different_token": 27,
+            "generated_ids": [
+              4116,
+              5749
+            ]
+          },
+          {
+            "probe": 10,
+            "endpoint": "completions",
+            "first_different_token": 19,
+            "generated_ids": [
+              4244,
+              4718
+            ]
+          },
+          {
+            "probe": 12,
+            "endpoint": "completions",
+            "first_different_token": 1,
+            "generated_ids": [
+              4226,
+              25073
+            ]
+          },
+          {
+            "probe": 14,
+            "endpoint": "completions",
+            "first_different_token": 0,
+            "generated_ids": [
+              2585,
+              2014
+            ]
+          },
+          {
+            "probe": 15,
+            "endpoint": "chat/completions",
+            "first_different_token": 4,
+            "usage": [
+              {
+                "prompt_tokens": 1232,
+                "completion_tokens": 31,
+                "total_tokens": 1263
+              },
+              {
+                "prompt_tokens": 1232,
+                "completion_tokens": 34,
+                "total_tokens": 1266
+              }
+            ],
+            "generated_ids": [
+              11,
+              1447
+            ]
+          }
+        ]
+      },
+      "gate_layers_at_four_bits": [
+        0,
+        1,
+        2,
+        3,
+        24,
+        25,
+        26,
+        27,
+        29,
+        30,
+        31,
+        34
+      ],
+      "disjoint_quality": {
+        "plan_sha256": "246fe6fedc5234d79dfa4683f83ead30dc6508d907c76634a0db6c758b681e5b",
+        "correct": 787,
+        "errors": 0,
+        "correct_by_source": {
+          "gsm8k": 379,
+          "mbpp": 227,
+          "triviaqa": 181
+        }
+      },
+      "paired_quality": {
+        "gptq8-tp-eagle3-short-decode-tensor-attention": {
+          "gsm8k": {
+            "n": 400,
+            "candidate_only": 3,
+            "reference_only": 5,
+            "both_correct": 378,
+            "both_wrong": 14
+          },
+          "cruxeval": {
+            "n": 300,
+            "candidate_only": 10,
+            "reference_only": 11,
+            "both_correct": 235,
+            "both_wrong": 44
+          },
+          "triviaqa": {
+            "n": 300,
+            "candidate_only": 6,
+            "reference_only": 6,
+            "both_correct": 175,
+            "both_wrong": 113
+          },
+          "all": {
+            "n": 1000,
+            "candidate_only": 19,
+            "reference_only": 22,
+            "both_correct": 788,
+            "both_wrong": 171
+          }
+        },
+        "baseline": {
+          "gsm8k": {
+            "n": 400,
+            "candidate_only": 1,
+            "reference_only": 4,
+            "both_correct": 380,
+            "both_wrong": 15
+          },
+          "cruxeval": {
+            "n": 300,
+            "candidate_only": 9,
+            "reference_only": 10,
+            "both_correct": 236,
+            "both_wrong": 45
+          },
+          "triviaqa": {
+            "n": 300,
+            "candidate_only": 4,
+            "reference_only": 6,
+            "both_correct": 177,
+            "both_wrong": 113
+          },
+          "all": {
+            "n": 1000,
+            "candidate_only": 14,
+            "reference_only": 20,
+            "both_correct": 793,
+            "both_wrong": 173
+          }
+        }
+      },
+      "speculative_decoding": {
+        "S1": {
+          "drafts": 50091,
+          "tokens_proposed": 150273,
+          "tokens_accepted": 89440,
+          "accepted_by_position": [
+            38288,
+            29512,
+            21640
+          ],
+          "preemptions": 0
+        },
+        "S2": {
+          "drafts": 1754,
+          "tokens_proposed": 5262,
+          "tokens_accepted": 1739,
+          "accepted_by_position": [
+            1015,
+            527,
+            197
+          ],
+          "preemptions": 0
+        },
+        "S3": {
+          "drafts": 10683,
+          "tokens_proposed": 32049,
+          "tokens_accepted": 16468,
+          "accepted_by_position": [
+            7495,
+            5366,
+            3607
+          ],
+          "preemptions": 0
+        },
+        "S4": {
+          "drafts": 24643,
+          "tokens_proposed": 73929,
+          "tokens_accepted": 40170,
+          "accepted_by_position": [
+            18012,
+            13171,
+            8987
+          ],
+          "preemptions": 0
+        }
+      },
+      "disjoint_paired_quality": {
+        "baseline": {
+          "all": {
+            "n": 1000,
+            "candidate_only": 25,
+            "reference_only": 21,
+            "both_correct": 762,
+            "both_wrong": 192
+          },
+          "gsm8k": {
+            "n": 400,
+            "candidate_only": 5,
+            "reference_only": 3,
+            "both_correct": 374,
+            "both_wrong": 18
+          },
+          "cruxeval": {
+            "n": 300,
+            "candidate_only": 14,
+            "reference_only": 10,
+            "both_correct": 213,
+            "both_wrong": 63
+          },
+          "triviaqa": {
+            "n": 300,
+            "candidate_only": 6,
+            "reference_only": 8,
+            "both_correct": 175,
+            "both_wrong": 111
+          }
+        },
+        "gptq8-tp-eagle3-short-decode-tensor-attention": {
+          "all": {
+            "n": 1000,
+            "candidate_only": 22,
+            "reference_only": 19,
+            "both_correct": 765,
+            "both_wrong": 194
+          },
+          "gsm8k": {
+            "n": 400,
+            "candidate_only": 2,
+            "reference_only": 2,
+            "both_correct": 377,
+            "both_wrong": 19
+          },
+          "cruxeval": {
+            "n": 300,
+            "candidate_only": 13,
+            "reference_only": 11,
+            "both_correct": 214,
+            "both_wrong": 62
+          },
+          "triviaqa": {
+            "n": 300,
+            "candidate_only": 7,
+            "reference_only": 6,
+            "both_correct": 174,
+            "both_wrong": 113
+          }
+        }
+      }
+    },
+    "baseline": {
+      "profile": "baseline",
+      "session": "c2895eae-57c1-42ca-baad-17a2bcb214de",
+      "ready_seconds": 302.45933197300064,
+      "commit": "42cd8e39ad98953831c0ab2c37d1ebd67178f9a0",
+      "score_published": 0.1,
+      "public_correct": 227,
+      "public_n": 300,
+      "scenarios": {
+        "S1": {
+          "good": 215,
+          "requests": 247,
+          "errors": 0,
+          "statuses": {
+            "ok": 247
+          },
+          "goodput_per_min": 53.75
+        },
+        "S2": {
+          "good": 32,
+          "requests": 64,
+          "errors": 0,
+          "statuses": {
+            "ok": 64
+          },
+          "goodput_per_min": 3.2
+        },
+        "S3": {
+          "good": 12,
+          "requests": 13,
+          "errors": 0,
+          "statuses": {
+            "ok": 13
+          },
+          "goodput_per_min": 2.4
+        },
+        "S4": {
+          "good": 108,
+          "requests": 126,
+          "errors": 0,
+          "statuses": {
+            "ok": 126
+          },
+          "goodput_per_min": 54.0
+        }
+      },
+      "minimum_required_gpu_percent": {
+        "0": 98.41964285714286,
+        "1": 98.45535714285714
+      },
+      "streaming": {
+        "/v1/completions": {
+          "events": 32,
+          "tokens": 32,
+          "span_s": 1.306512458000725
+        },
+        "/v1/chat/completions": {
+          "events": 32,
+          "tokens": 32,
+          "span_s": 1.36060368499966
+        }
+      },
+      "transfer_correct": 813,
+      "transfer_errors": 0,
+      "plan_sha256": "77bcbd6d6f87e66954e9869333cf0f80a29ba0e4dde2d7fbf8a39d2bb7ba8e7b",
+      "transfer_by_source": {
+        "gsm8k": 384,
+        "mbpp": 246,
+        "triviaqa": 183
+      },
+      "disjoint_quality": {
+        "plan_sha256": "246fe6fedc5234d79dfa4683f83ead30dc6508d907c76634a0db6c758b681e5b",
+        "correct": 783,
+        "errors": 0,
+        "correct_by_source": {
+          "gsm8k": 377,
+          "mbpp": 223,
+          "triviaqa": 183
+        }
+      }
+    },
+    "gptq8-tp-eagle3-short-decode-tensor-attention": {
+      "profile": "gptq8-tp-eagle3-short-decode-tensor-attention",
+      "session": "c2895eae-57c1-42ca-baad-17a2bcb214de",
+      "ready_seconds": 254.48713267400035,
+      "commit": "42cd8e39ad98953831c0ab2c37d1ebd67178f9a0",
+      "score_published": 146.2,
+      "public_correct": 225,
+      "public_n": 300,
+      "scenarios": {
+        "S1": {
+          "good": 519,
+          "requests": 551,
+          "errors": 0,
+          "statuses": {
+            "ok": 551
+          },
+          "goodput_per_min": 129.75
+        },
+        "S2": {
+          "good": 64,
+          "requests": 64,
+          "errors": 0,
+          "statuses": {
+            "ok": 64
+          },
+          "goodput_per_min": 6.4
+        },
+        "S3": {
+          "good": 50,
+          "requests": 51,
+          "errors": 0,
+          "statuses": {
+            "ok": 51
+          },
+          "goodput_per_min": 10.0
+        },
+        "S4": {
+          "good": 211,
+          "requests": 216,
+          "errors": 1,
+          "statuses": {
+            "ok": 215,
+            "error": 1
+          },
+          "goodput_per_min": 105.5
+        }
+      },
+      "minimum_required_gpu_percent": {
+        "0": 99.09909909909909,
+        "1": 99.09909909909909
+      },
+      "streaming": {
+        "/v1/completions": {
+          "events": 19,
+          "tokens": 32,
+          "span_s": 0.47828353000022616
+        },
+        "/v1/chat/completions": {
+          "events": 10,
+          "tokens": 32,
+          "span_s": 0.24193123700024444
+        }
+      },
+      "transfer_correct": 810,
+      "transfer_errors": 0,
+      "plan_sha256": "77bcbd6d6f87e66954e9869333cf0f80a29ba0e4dde2d7fbf8a39d2bb7ba8e7b",
+      "transfer_by_source": {
+        "gsm8k": 383,
+        "mbpp": 246,
+        "triviaqa": 181
+      },
+      "score_same_session": 146.0,
+      "independent_quality_delta_pp": -0.3,
+      "scheduler_token_budget": 2048,
+      "disjoint_quality": {
+        "plan_sha256": "246fe6fedc5234d79dfa4683f83ead30dc6508d907c76634a0db6c758b681e5b",
+        "correct": 784,
+        "errors": 0,
+        "correct_by_source": {
+          "gsm8k": 379,
+          "mbpp": 225,
+          "triviaqa": 180
+        }
+      },
+      "speculative_decoding": {
+        "S1": {
+          "drafts": 49415,
+          "tokens_proposed": 148245,
+          "tokens_accepted": 88383,
+          "accepted_by_position": [
+            37783,
+            29113,
+            21487
+          ],
+          "preemptions": 0
+        },
+        "S2": {
+          "drafts": 1758,
+          "tokens_proposed": 5274,
+          "tokens_accepted": 1733,
+          "accepted_by_position": [
+            1000,
+            538,
+            195
+          ],
+          "preemptions": 0
+        },
+        "S3": {
+          "drafts": 10314,
+          "tokens_proposed": 30942,
+          "tokens_accepted": 15814,
+          "accepted_by_position": [
+            7236,
+            5114,
+            3464
+          ],
+          "preemptions": 0
+        },
+        "S4": {
+          "drafts": 24024,
+          "tokens_proposed": 72072,
+          "tokens_accepted": 39508,
+          "accepted_by_position": [
+            17719,
+            12914,
+            8875
+          ],
+          "preemptions": 0
+        }
+      }
+    }
+  }
+}

@@ -67,9 +67,10 @@ def build(source, dest, vocab, width, tokenizer_path, ranking=None):
     tokenizer = AutoTokenizer.from_pretrained(tokenizer_path, local_files_only=True)
     priorities = None if ranking is None else json.loads(ranking.read_text())["ranked_target_ids"]
     rows = vocabulary_rows(ids, vocab, tokenizer.all_special_ids, priorities)
-    neurons = neuron_order(original)[:width].sort().values
     result = dict(original)
-    result.update(mlp_rows(original, neurons))
+    if width < original_width:
+        neurons = neuron_order(original)[:width].sort().values
+        result.update(mlp_rows(original, neurons))
     result["lm_head.weight"] = original["lm_head.weight"][rows]
     result["d2t"] = ids[rows] - torch.arange(vocab)
     result["t2d"] = torch.zeros_like(original["t2d"])

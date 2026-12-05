@@ -1,0 +1,401 @@
+{
+  "notebook": "https://www.kaggle.com/code/vladimir0804/qwen3-fresh-input-transfer/versions/1",
+  "plan": {
+    "seeds": [
+      1484226072,
+      113818318,
+      2027605790
+    ],
+    "sha256": "fc31361ab4cc988d134cf557a372227b973593c4e9410d7b553212baa38b7dee"
+  },
+  "session": "b783f5da-651e-48e5-a2d2-6f6a94956152",
+  "profiles": {
+    "mixed-gate-tp-restored-eagle3-short-decode-tensor-attention": {
+      "ready_seconds": 563.1685184629999,
+      "workload": {
+        "single": {
+          "requests": 9,
+          "ok": 9,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            21.45888674899993,
+            22.94683592199999,
+            18.09122423000008
+          ],
+          "input_range": [
+            205,
+            636
+          ],
+          "output_range": [
+            413,
+            649
+          ],
+          "exact_length": 9,
+          "incremental_streams": 9
+        },
+        "chat": {
+          "requests": 96,
+          "ok": 96,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            48.821884234000095,
+            56.0405499389999,
+            59.75273204900009
+          ],
+          "input_range": [
+            515,
+            2906
+          ],
+          "output_range": [
+            84,
+            430
+          ],
+          "exact_length": 96,
+          "incremental_streams": 72,
+          "gpu_0_mean_util": 100.0,
+          "gpu_1_mean_util": 100.0
+        },
+        "documents": {
+          "requests": 192,
+          "ok": 192,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            136.494563417,
+            135.852158808,
+            136.2654222419999
+          ],
+          "input_range": [
+            2825,
+            4624
+          ],
+          "output_range": [
+            24,
+            96
+          ],
+          "exact_length": 192,
+          "incremental_streams": 144,
+          "gpu_0_mean_util": 100.0,
+          "gpu_1_mean_util": 100.0
+        },
+        "burst": {
+          "requests": 240,
+          "ok": 240,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            123.21898055400027,
+            125.39482775200008,
+            137.04668103500012
+          ],
+          "input_range": [
+            197,
+            2613
+          ],
+          "output_range": [
+            91,
+            529
+          ],
+          "exact_length": 240,
+          "incremental_streams": 180,
+          "gpu_0_mean_util": 99.95518207282913,
+          "gpu_1_mean_util": 99.9327731092437
+        },
+        "questions": {
+          "requests": 72,
+          "ok": 72,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            4.7114921469999445,
+            1.7278156099998796,
+            1.659940984000059
+          ],
+          "input_range": [
+            32,
+            54
+          ],
+          "output_range": [
+            2,
+            32
+          ],
+          "correct": 8
+        },
+        "science": {
+          "requests": 144,
+          "ok": 144,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            2.7553674640000736,
+            2.6869134529999883,
+            2.6907005049999952
+          ],
+          "input_range": [
+            45,
+            165
+          ],
+          "output_range": [
+            2,
+            24
+          ],
+          "correct": 16
+        }
+      }
+    },
+    "baseline": {
+      "ready_seconds": 296.55957730499995,
+      "workload": {
+        "single": {
+          "requests": 9,
+          "ok": 9,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            54.36783224200008,
+            65.241215689,
+            55.85746064199975
+          ],
+          "input_range": [
+            205,
+            636
+          ],
+          "output_range": [
+            413,
+            649
+          ],
+          "exact_length": 9,
+          "incremental_streams": 9
+        },
+        "chat": {
+          "requests": 96,
+          "ok": 96,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            86.0601325460002,
+            106.06117549200007,
+            116.04888201999984
+          ],
+          "input_range": [
+            515,
+            2906
+          ],
+          "output_range": [
+            84,
+            430
+          ],
+          "exact_length": 96,
+          "incremental_streams": 72,
+          "gpu_0_mean_util": 99.86458333333333,
+          "gpu_1_mean_util": 99.94097222222223
+        },
+        "documents": {
+          "requests": 192,
+          "ok": 192,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            330.28379167799994,
+            323.4532950590001,
+            326.5220772309999
+          ],
+          "input_range": [
+            2825,
+            4624
+          ],
+          "output_range": [
+            24,
+            96
+          ],
+          "exact_length": 192,
+          "incremental_streams": 144,
+          "gpu_0_mean_util": 99.97611292073833,
+          "gpu_1_mean_util": 99.97394136807817
+        },
+        "burst": {
+          "requests": 240,
+          "ok": 240,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            228.88366796100036,
+            236.29345328700037,
+            246.74389253899972
+          ],
+          "input_range": [
+            197,
+            2613
+          ],
+          "output_range": [
+            91,
+            529
+          ],
+          "exact_length": 240,
+          "incremental_streams": 180,
+          "gpu_0_mean_util": 99.91101055806938,
+          "gpu_1_mean_util": 99.92156862745098
+        },
+        "questions": {
+          "requests": 72,
+          "ok": 72,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            1.9410824130000037,
+            1.992504924000059,
+            1.9933297679999669
+          ],
+          "input_range": [
+            32,
+            54
+          ],
+          "output_range": [
+            2,
+            32
+          ],
+          "correct": 10
+        },
+        "science": {
+          "requests": 144,
+          "ok": 144,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            2.851001688999986,
+            2.879550976000246,
+            2.837908494000658
+          ],
+          "input_range": [
+            45,
+            165
+          ],
+          "output_range": [
+            2,
+            24
+          ],
+          "correct": 22
+        }
+      }
+    },
+    "mixed-gate-tp-restored-eagle3-sharded-sampling-short-decode-tensor-attention": {
+      "ready_seconds": 294.5459686130007,
+      "workload": {
+        "single": {
+          "requests": 9,
+          "ok": 9,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            21.0660684329996,
+            21.375098224000794,
+            17.979652032999184
+          ],
+          "input_range": [
+            205,
+            636
+          ],
+          "output_range": [
+            413,
+            649
+          ],
+          "exact_length": 9,
+          "incremental_streams": 9
+        },
+        "chat": {
+          "requests": 96,
+          "ok": 96,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            48.371494787999836,
+            55.05602430700037,
+            58.91036867300045
+          ],
+          "input_range": [
+            515,
+            2906
+          ],
+          "output_range": [
+            84,
+            430
+          ],
+          "exact_length": 96,
+          "incremental_streams": 72,
+          "gpu_0_mean_util": 100.0,
+          "gpu_1_mean_util": 100.0
+        },
+        "documents": {
+          "requests": 192,
+          "ok": 192,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            135.82433858900004,
+            135.30744747300014,
+            136.34938728700035
+          ],
+          "input_range": [
+            2825,
+            4624
+          ],
+          "output_range": [
+            24,
+            96
+          ],
+          "exact_length": 192,
+          "incremental_streams": 144,
+          "gpu_0_mean_util": 99.89709762532982,
+          "gpu_1_mean_util": 99.89445910290237
+        },
+        "burst": {
+          "requests": 240,
+          "ok": 240,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            121.86688702500032,
+            123.95438374599962,
+            134.41866302900144
+          ],
+          "input_range": [
+            197,
+            2613
+          ],
+          "output_range": [
+            91,
+            529
+          ],
+          "exact_length": 240,
+          "incremental_streams": 180,
+          "gpu_0_mean_util": 99.85835694050992,
+          "gpu_1_mean_util": 99.93484419263456
+        },
+        "questions": {
+          "requests": 72,
+          "ok": 72,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            5.345198997999432,
+            1.650063424000109,
+            1.6607520570005363
+          ],
+          "input_range": [
+            32,
+            54
+          ],
+          "output_range": [
+            2,
+            32
+          ],
+          "correct": 8
+        },
+        "science": {
+          "requests": 144,
+          "ok": 144,
+          "errors": [],
+          "wall_seconds_by_seed": [
+            2.73766276599963,
+            2.636883518999639,
+            2.670625977000782
+          ],
+          "input_range": [
+            45,
+            165
+          ],
+          "output_range": [
+            2,
+            24
+          ],
+          "correct": 15
+        }
+      }
+    }
+  }
+}

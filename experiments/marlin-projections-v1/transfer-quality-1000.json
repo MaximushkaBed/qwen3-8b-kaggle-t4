@@ -1,0 +1,112 @@
+{
+  "version": "https://www.kaggle.com/code/vladimir0804/qwen3-independent-quality-1000/versions/1",
+  "plan": {
+    "seed": 1393034221,
+    "sha256": "77bcbd6d6f87e66954e9869333cf0f80a29ba0e4dde2d7fbf8a39d2bb7ba8e7b"
+  },
+  "session": "06d1e3e5-6b02-4598-9cf1-cc12acfb8daf",
+  "code_questions": "MBPP",
+  "profiles": {
+    "gptq8-tp-eagle3-short-decode-tensor-attention": {
+      "correct": 807,
+      "errors": 0,
+      "scores": {
+        "gsm8k": {
+          "correct": 383,
+          "n": 400,
+          "length_capped": 4
+        },
+        "cruxeval": {
+          "correct": 241,
+          "n": 300,
+          "length_capped": 17
+        },
+        "triviaqa": {
+          "correct": 183,
+          "n": 300,
+          "length_capped": 0
+        }
+      },
+      "paired": {
+        "gsm8k": {
+          "baseline_only": 2,
+          "candidate_only": 1
+        },
+        "cruxeval": {
+          "baseline_only": 9,
+          "candidate_only": 3
+        },
+        "triviaqa": {
+          "baseline_only": 0,
+          "candidate_only": 0
+        }
+      },
+      "delta_pp": -0.7,
+      "paired_stratified_bootstrap_95pct_pp": [
+        -1.5,
+        0.0
+      ]
+    },
+    "mixed-gate-tp-restored-eagle3-short-decode-tensor-attention": {
+      "correct": 783,
+      "errors": 0,
+      "scores": {
+        "gsm8k": {
+          "correct": 374,
+          "n": 400,
+          "length_capped": 2
+        },
+        "cruxeval": {
+          "correct": 228,
+          "n": 300,
+          "length_capped": 9
+        },
+        "triviaqa": {
+          "correct": 181,
+          "n": 300,
+          "length_capped": 0
+        }
+      },
+      "paired": {
+        "gsm8k": {
+          "baseline_only": 12,
+          "candidate_only": 2
+        },
+        "cruxeval": {
+          "baseline_only": 28,
+          "candidate_only": 9
+        },
+        "triviaqa": {
+          "baseline_only": 7,
+          "candidate_only": 5
+        }
+      },
+      "delta_pp": -3.1,
+      "paired_stratified_bootstrap_95pct_pp": [
+        -4.6,
+        -1.6
+      ]
+    },
+    "baseline": {
+      "correct": 814,
+      "errors": 0,
+      "scores": {
+        "gsm8k": {
+          "correct": 384,
+          "n": 400,
+          "length_capped": 3
+        },
+        "cruxeval": {
+          "correct": 247,
+          "n": 300,
+          "length_capped": 11
+        },
+        "triviaqa": {
+          "correct": 183,
+          "n": 300,
+          "length_capped": 0
+        }
+      }
+    }
+  }
+}

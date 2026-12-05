@@ -142,12 +142,13 @@ def tensor_reason(q, k, v, out, cu_seqlens_q, seqused_k, block_table) -> str | N
     return None
 
 
-def short_decode_shape(kwargs):
-    """Select the TP2 shapes timed under CUDA graph replay on T4."""
+def short_decode_shape(kwargs, replica=False):
+    """Select grouped short-query shapes for a TP rank or an unsharded worker."""
+    kv_heads = 8 if replica else 4
     return (kwargs.get("max_seqlen_q") in (1, 4)
             and 8 <= kwargs["seqused_k"].shape[0] <= 64
-            and kwargs["q"].shape[1:] == (16, HEAD_SIZE)
-            and kwargs["k"].shape[1:3] == (64, 4))
+            and kwargs["q"].shape[1:] == (4 * kv_heads, HEAD_SIZE)
+            and kwargs["k"].shape[1:3] == (64, kv_heads))
 
 
 def call_reason(args, kwargs, short_decode=False) -> str | None:
@@ -236,6 +237,7 @@ def make_wrapper(fallback, resolve_fallback=None):
     observed = 0
     threshold = min_query_len()
     enable_short = os.environ.get("QWEN_T4_SHORT_DECODE") == "1"
+    replica = os.environ.get("QWEN_T4_REPLICA_SHORT_DECODE") == "1"
     enable_single = os.environ.get("QWEN_T4_GROUPED_SINGLE") == "1"
 
     def record(kwargs, decision):
@@ -257,7 +259,7 @@ def make_wrapper(fallback, resolve_fallback=None):
             if newer is not None and not getattr(newer, MARKER, False):
                 target = newer
         try:
-            short = enable_short and short_decode_shape(kwargs)
+            short = enable_short and short_decode_shape(kwargs, replica=replica)
             single = (enable_single and kwargs.get("max_seqlen_q") in (1, 4)
                       and kwargs["seqused_k"].shape[0] == 1 and kwargs["q"].shape[0] <= 4
                       and kwargs["q"].shape[1:] == (16, HEAD_SIZE) and kwargs["k"].shape[1:3] == (64, 4))

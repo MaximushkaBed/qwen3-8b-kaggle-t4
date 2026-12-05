@@ -21,7 +21,7 @@ case "$profile" in
         cd "${KIT:?set KIT to the copied contest kit}"
         exec bash serve_baseline.sh
         ;;
-    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-nccl|fp16-tp-short-jobs|fp16-tp-batch1024|fp16-tp-long-admission|fp16-tp-dflash|fp16-tp-eagle3-feedback|fp16-tp-sharded-sampling|fp16-tp-eagle3-sharded-sampling|fp16-tp-qk-rope|fp16-tp-eagle3-qk-rope|fp16-tp-prefill-tile|fp16-tp-eagle3-prefill-tile|fp16-tp-tensor-attention|fp16-tp-eagle3-tensor-attention|fp16-tp-eagle3-k2-tensor-attention|fp16-tp-eagle3-k5-tensor-attention|fp16-tp-eagle3-profile|fp16-tp-prefill-graphs|fp16-tp-eagle3-prefill-graphs|fp16-tp-kv8|fp16-tp-eagle3-kv8|fp16-tp-eagle3-cache-window|fp16-tp-host-embeddings|fp16-tp-eagle3-host-embeddings|fp16-tp-eagle3|fp16-tp-eagle3-local-argmax|fp16-tp-eagle3-embedexact-tensor-attention|fp16-tp-eagle3-embedshared-tensor-attention|fp16-tp-eagle3-embedexact|fp16-tp-eagle3-embed4|fp16-tp-eagle3-embed8|fp16-tp-eagle3-embedshared|fp16-tp-eagle3-k5|fp16-tp-eagle3-short-jobs|fp16-tp-eagle3-dynamic|fp16-tp-eagle3-batch1024|pp2)
+    tp-prefix-off|tp-batch|tp-batch-small|tp-memory|tp-seqs|tp-chunk-off|fp16-tp-matched|fp16-tp-nccl|fp16-tp-short-jobs|fp16-tp-batch1024|fp16-tp-long-admission|fp16-tp-dflash|fp16-tp-eagle3-feedback|fp16-tp-sharded-sampling|fp16-tp-eagle3-sharded-sampling|fp16-tp-qk-rope|fp16-tp-eagle3-qk-rope|fp16-tp-prefill-tile|fp16-tp-eagle3-prefill-tile|fp16-tp-tensor-attention|fp16-tp-eagle3-tensor-attention|fp16-tp-eagle3-short-decode-tensor-attention|fp16-tp-eagle3-k2-tensor-attention|fp16-tp-eagle3-k5-tensor-attention|fp16-tp-eagle3-profile|fp16-tp-prefill-graphs|fp16-tp-eagle3-prefill-graphs|fp16-tp-kv8|fp16-tp-eagle3-kv8|fp16-tp-eagle3-cache-window|fp16-tp-host-embeddings|fp16-tp-eagle3-host-embeddings|fp16-tp-eagle3|fp16-tp-eagle3-local-argmax|fp16-tp-eagle3-embedexact-tensor-attention|fp16-tp-eagle3-embedshared-tensor-attention|fp16-tp-eagle3-embedexact|fp16-tp-eagle3-embed4|fp16-tp-eagle3-embed8|fp16-tp-eagle3-embedshared|fp16-tp-eagle3-k5|fp16-tp-eagle3-short-jobs|fp16-tp-eagle3-dynamic|fp16-tp-eagle3-batch1024|pp2)
         repo=Qwen/Qwen3-8B
         revision=b968826d9c46dd6066d109eabc6255188de91218
         ;;
@@ -29,13 +29,21 @@ case "$profile" in
         repo=Qwen/Qwen3-8B-AWQ
         revision=4da05a8edb55c6046cce958586c33b61da07bb79
         ;;
-    gptq8-tp|gptq8-tp-tensor-attention|gptq8-tp-eagle3-tensor-attention|gptq8-tp-short-decode-tensor-attention|gptq8-tp-eagle3-short-decode-tensor-attention|gptq8-tp-eagle3-grouped-single-short-decode-tensor-attention|gptq8-tp-grouped-single-short-decode-tensor-attention|gptq8-replicas|gptq8-replicas-eagle3)
+    gptq8-tp|gptq8-tp-tensor-attention|gptq8-tp-eagle3-tensor-attention|gptq8-tp-short-decode-tensor-attention|gptq8-tp-eagle3-short-decode-tensor-attention|mixed-gate-tp-low-drift-12-eagle3-short-decode-tensor-attention|gptq8-tp-eagle3-ranked-draft-short-decode-tensor-attention|gptq8-tp-eagle3-fused-swiglu-short-decode-tensor-attention|gptq8-tp-eagle3-batch4096-short-decode-tensor-attention|gptq8-tp-eagle3-grouped-single-short-decode-tensor-attention|gptq8-tp-grouped-single-short-decode-tensor-attention|gptq8-replicas|gptq8-replicas-eagle3)
         repo=JunHowie/Qwen3-8B-GPTQ-Int8
         revision=e131f54dea2ba1f99bbee218f75548ed00646cb9
         ;;
     mixed-gate-tp-short-decode-tensor-attention|mixed-gate-tp-eagle3-short-decode-tensor-attention)
         repo=wefffwe/qwen3-mixed-gptq-target
         revision=933ace0a25ad034ebc9eadb4d849f56c82d824d3d9bfd7f7ed6a8f8ca744f307
+        ;;
+    mixed-gate-tp-restored-short-decode-tensor-attention|mixed-gate-tp-restored-eagle3-short-decode-tensor-attention|mixed-gate-tp-restored-eagle3-sharded-sampling-short-decode-tensor-attention|restored-replicas-eagle3-short-decode-tensor-attention)
+        repo=${QWEN_RESTORED_TARGET:-vladimir0804/qwen3-gptq-layer-restoration}
+        revision=1a39516f96257a9d7ea37f33053912ef2fb1e0a092651f73af63da756615ed4d
+        if [[ -n "${QWEN_RESTORED_TARGET:-}" && "$repo" != /* ]]; then
+            echo "Expected an absolute checkpoint path" >&2
+            exit 2
+        fi
         ;;
     w8a8-tp|w8a8-replicas|w8a8-replicas-eagle3)
         repo=ramblingpolymath/Qwen3-8B-W8A8
@@ -56,6 +64,11 @@ esac
 checkpoints=$(python scripts/prepare.py "$wheel_manifest" "$repo" "$revision" "$draft_kind")
 mapfile -t paths <<<"$checkpoints"
 model=${paths[0]}
+if [[ "$profile" == mixed-gate-tp-low-drift-12-eagle3-short-decode-tensor-attention ]]; then
+    mixed_dir=$(mktemp -d)
+    python scripts/build_mixed_gptq.py --variant w4_low_drift_12 --out "$mixed_dir/target"
+    model="$mixed_dir/target"
+fi
 served=qwen3-8b
 if [[ "$profile" == bonus-native ]]; then served=qwen3-30b-a3b; fi
 args=(serve "$model" --host 127.0.0.1 --served-model-name "$served" --dtype half)
@@ -88,12 +101,18 @@ if [[ "$profile" == tp-* ]]; then
 fi
 export OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
 max_seqs=64
+max_len=16384
 batch_tokens=2048
-if [[ "$profile" == awq-tp-batch4096 ]]; then batch_tokens=4096; fi
+if [[ "$profile" == restored-replicas-* ]]; then
+    max_seqs=32
+    max_len=8192
+    export QWEN_T4_REPLICA_SHORT_DECODE=1
+fi
+if [[ "$profile" == awq-tp-batch4096 || "$profile" == gptq8-tp-eagle3-batch4096-short-decode-tensor-attention ]]; then batch_tokens=4096; fi
 if [[ "$profile" == fp16-tp-batch1024 || "$profile" == fp16-tp-eagle3-batch1024 ]]; then batch_tokens=1024; fi
 if [[ "$profile" == awq-tp-seqs32 ]]; then max_seqs=32; fi
 if [[ "$profile" == awq-replicas-seqs16 ]]; then max_seqs=16; fi
-args+=(--max-model-len 16384 --enable-prefix-caching --enable-chunked-prefill
+args+=(--max-model-len "$max_len" --enable-prefix-caching --enable-chunked-prefill
        --max-num-batched-tokens "$batch_tokens" --max-num-seqs "$max_seqs" --gpu-memory-utilization 0.92)
 case "$profile" in
     fp16-tp-eagle3-feedback) scheduler_class=acceptance_scheduler.AcceptanceScheduler ;;
@@ -129,9 +148,21 @@ if [[ "$profile" == *-short-decode-tensor-attention ]]; then
     export QWEN_T4_SHORT_DECODE=1
     export VLLM_CACHE_ROOT="${VLLM_CACHE_ROOT:-${XDG_CACHE_HOME:-$HOME/.cache}/vllm}/tg1-short-decode"
 fi
+if [[ "$profile" == *-fused-swiglu-short-decode-tensor-attention ]]; then
+    export QWEN_T4_FUSED_SWIGLU=1
+    export VLLM_CACHE_ROOT="$VLLM_CACHE_ROOT/fused-swiglu-v1"
+fi
 if [[ "$profile" == *-grouped-single-short-decode-tensor-attention ]]; then
     export QWEN_T4_GROUPED_SINGLE=1
     export VLLM_CACHE_ROOT="$VLLM_CACHE_ROOT/grouped-single-s8-n64"
+fi
+if [[ "$profile" == gptq8-tp-eagle3-ranked-draft-short-decode-tensor-attention ]]; then
+    draft_dir=$(mktemp -d)
+    python scripts/compact_draft.py --source "${paths[1]}" --out "$draft_dir/head" \
+        --tokenizer "$model" --width 12288 --vocab 24576 --ranking experiments/draft-vocab-ranking.json
+    paths[1]="$draft_dir/head"
+    install_plugin eagle_argmax
+    export VLLM_CACHE_ROOT="$VLLM_CACHE_ROOT/ranked-draft-24576"
 fi
 if [[ -n "$plugin" ]]; then
     install_plugin "$plugin"
@@ -146,7 +177,7 @@ depths = {"fp16-tp-eagle3-k5": 5, "fp16-tp-eagle3-k5-tensor-attention": 5,
 depth = depths.get(sys.argv[2], 3)
 config = dict(method="eagle3", model=sys.argv[1], num_speculative_tokens=depth,
               rejection_sample_method="standard")
-if sys.argv[2].endswith("-local-argmax"):
+if sys.argv[2].endswith("-local-argmax") or sys.argv[2] == "gptq8-tp-eagle3-ranked-draft-short-decode-tensor-attention":
     config["use_local_argmax_reduction"] = True
 if sys.argv[2].endswith("-feedback"):
     config["num_speculative_tokens_per_batch_size"] = [[1, 64, 3]]
@@ -190,7 +221,10 @@ if [[ "$profile" == fp16-tp-* ]]; then
     if [[ "$profile" == fp16-tp-nccl ]]; then args+=(--disable-custom-all-reduce); fi
     exec vllm "${args[@]}" --tensor-parallel-size 2 --port 8000
 fi
-if [[ "$profile" == gptq8-* || "$profile" == mixed-gate-tp* || "$profile" == w8a8-* ]]; then
+if [[ "$profile" == gptq8-* || "$profile" == mixed-gate-tp* || "$profile" == restored-replicas-* || "$profile" == w8a8-* ]]; then
+    if [[ "$profile" == mixed-gate-tp-restored-eagle3-sharded-sampling-short-decode-tensor-attention ]]; then
+        args+=(--enable-batch-sharded-sampling)
+    fi
     quantization=gptq
     if [[ "$profile" == w8a8-* ]]; then quantization=compressed-tensors; fi
     args+=(--quantization "$quantization" --tokenizer Qwen/Qwen3-8B
