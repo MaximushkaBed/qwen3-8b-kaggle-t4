@@ -2,7 +2,7 @@
 
 The notebook serves `qwen3-8b` on port 8000. vLLM shards the GPTQ8 target across two T4s. A native SM75 attention kernel handles long inputs and batches of short decode requests. EAGLE3 proposes up to three tokens, which Qwen3-8B verifies with standard acceptance.
 
-**Submission result.** On a clean Kaggle T4 ×2 session this configuration reached health in 701 seconds, completed all 903 load requests without errors and scored **+151.6** against the published baseline. On a separate pair it answered **1,594/2,000** external questions correctly, compared with **1,596/2,000** for the organizer server. These two sets use MBPP as the code proxy. The final uses different questions and the median score from three clean sessions. [Kaggle notebook](https://www.kaggle.com/code/leonteva11/qwen3-8b-inference-on-two-t4s) · [Run in a clean session](#start-in-a-clean-notebook) · [Load results](experiments/short-decode-clean-v1/standalone-leonteva11.json) · [Paired quality results](experiments/short-decode-clean-v1/low-drift-serving.json)
+**Submission result.** In the December 3 validation on a clean Kaggle T4 ×2 session, this configuration reached health in 701 seconds, completed all 903 load requests without errors and scored **+151.6** against the published baseline. On a separate pair it answered **1,594/2,000** external questions correctly, compared with **1,596/2,000** for the organizer server. These two sets use MBPP as the code proxy. The final uses different questions and the median score from three clean sessions. [Kaggle notebook](https://www.kaggle.com/code/wefffwe/qwen3-8b-inference-on-two-t4s) · [Run in a clean session](#start-in-a-clean-notebook) · [Load results](experiments/short-decode-clean-v1/standalone-leonteva11.json) · [Paired quality results](experiments/short-decode-clean-v1/low-drift-serving.json)
 
 Across the eight full public runs listed below, GPTQ8 scored **+147.2 at the median** (range **+139.7 to +153.4**) against the published baseline. The pass threshold is **+20**. All eight runs finished **64/64 long documents** within 207 seconds. We chose this configuration for its quality margin. On an independent set of 1,000 questions, it answered 807 correctly versus 814 for the organizer baseline, a loss of 0.7 percentage points against the allowed 3 points. Code questions in this comparison use MBPP as a proxy for the final's CRUXEval. [Launch instructions](#start-in-a-clean-notebook) · [Quality results by category](experiments/marlin-projections-v1/transfer-quality-1000.json) · [Tested hypotheses](#tested-hypotheses) · [Sources and licenses](#sources-and-licenses)
 
@@ -76,6 +76,14 @@ On a second T4 allocation, both servers received the same 753 fresh requests. Ac
 ## Start in a clean notebook
 
 Open the submission notebook, choose **GPU T4 ×2**, enable internet and attach the organisers’ public contest kit. Run the first code cell to launch the 8B server. The cell contains the measured serving implementation from embedded Git revision `2fc054ca037d4d16fb64742597f46214612d3c76`, including the CUDA kernels. It unpacks the code into `/kaggle/working/qwen3` and downloads the pinned packages and weights from public sources. The following cells verify both API modes and run the unmodified quality, load and score clients. [Submission notebook](notebook/inference.ipynb) · [Contest kit](https://www.kaggle.com/datasets/gefghfhrgbnrtbrtbrt/devops-contest-inference-2xt4)
+
+From the unpacked serving source in a fresh Kaggle session with the contest kit attached, the launch command is
+
+```bash
+python scripts/launch.py gptq8-tp-eagle3-short-decode-tensor-attention
+```
+
+The validation archive on the submission account contains the December 2–4 measurements. All 30 published-reference scores and all 14 recorded same-session scores were recomputed from the original load and quality JSONs. The archive includes the paired baseline directories and SHA-256 hashes for the individual files. Access to the archive is optional for running or scoring the notebook. [Validation archive](https://www.kaggle.com/datasets/wefffwe/qwen3-two-t4-validation-runs)
 
 On December 3, the submission notebook reached health 701.0 seconds after its first code cell began. All 903 load requests succeeded and both GPUs averaged at least 99.09% utilization in each required scenario. The score against the published baseline was +151.6. [Executed submission notebook](https://www.kaggle.com/code/leonteva11/qwen3-8b-inference-on-two-t4s/versions/1) · [Verified run](experiments/short-decode-clean-v1/standalone-leonteva11.json)
 

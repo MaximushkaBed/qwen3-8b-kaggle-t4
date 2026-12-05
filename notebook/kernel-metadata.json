@@ -1,5 +1,5 @@
 {
- "id": "leonteva11/qwen3-8b-inference-on-two-t4s",
+ "id": "wefffwe/qwen3-8b-inference-on-two-t4s",
  "title": "Qwen3 8B Inference on Two T4s",
  "language": "python",
  "code_file": "inference.ipynb",
