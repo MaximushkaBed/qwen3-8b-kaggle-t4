@@ -26,6 +26,7 @@ S1, S3 and S4 show completed requests per minute that met the latency limits. S2
 | 8B · independent clean repeat | 833 | 130.00 | 64/64 | 10.20 | 107.00 | 224/300 | +148.4 |
 | 8B · self-contained run, December 3 | 701 | 133.75 | 64/64 | 10.20 | 108.50 | 226/300 | +151.6 |
 | 30B · paired bonus trial | 642 | 84.00 | 64/64 | 10.80 | 86.50 | 239/300 | +30.6 |
+| [30B · December 5 replay](experiments/submission-dec5/30b/score-published.txt) | 623 | 88.50 | 64/64 | 11.00 | 88.50 | 237/300 | +34.1 |
 
 Across the eight 8B runs tabulated in the experiment log, the published-reference score ranged from +139.7 to +153.4, with a median of +147.2. In a separate same-card comparison the released 8B configuration scored +135.3. Two disjoint external sets gave the released model 1,594 correct answers out of 2,000, versus 1,596 for the organizers’ server. These sets use MBPP as the code proxy. The contest uses CRUXEval and hidden examples for its final evaluation. [Full run table](docs/experiments.md) · [Paired external quality checks](experiments/short-decode-clean-v1/low-drift-serving.json) · [30B scorer output](experiments/bonus-30b-v1/bonus-native/score-published.txt)
 
