@@ -2,7 +2,7 @@
 
 [**Open the submission notebook on Kaggle**](https://www.kaggle.com/code/wefffwe/qwen3-8b-inference-on-two-t4s)
 
-The notebook serves Qwen3-8B through vLLM on port 8000. The December 3 clean run scored **+151.6** against the published baseline, answered **226/300** quality questions correctly and completed **903 requests with zero errors**. Both GPUs averaged at least 99.09% utilization in each required scenario. The optional Qwen3-30B-A3B model scored **+33.8** against its own baseline on the same cards. [8B run](experiments/short-decode-clean-v1/standalone-leonteva11.json) · [30B paired scores](experiments/bonus-30b-v1/bonus-native/score-same-session.txt)
+The notebook serves Qwen3-8B through vLLM on port 8000. On December 5 the final notebook (version 10) scored **+151.6** against the published baseline, answered **226/300** quality questions correctly and served **902 load requests with 0 errors**. From the start of the launch cell to HTTP health took 637.3 seconds. Both T4s averaged at least 99.10% utilization in each required scenario. A fresh run of the optional Qwen3-30B-A3B configuration scored **+34.1** against its published baseline. [Executed 8B notebook](https://www.kaggle.com/code/wefffwe/qwen3-8b-inference-on-two-t4s/versions/10) · [8B scorer output](experiments/submission-dec5/8b/score-published.txt) · [30B scorer output](experiments/submission-dec5/30b/score-published.txt)
 
 ## Start in a clean notebook
 
@@ -22,6 +22,7 @@ S1, S3 and S4 show completed requests per minute that met the latency limits. S2
 
 | Model and run | Ready (s) | S1 | S2 | S3 | S4 | Quality | Score |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| [8B · final notebook v10](experiments/submission-dec5/8b/score-published.txt) | 637 | 133.50 | 64/64 | 10.20 | 109.00 | 226/300 | +151.6 |
 | 8B · main notebook v8 | 637 | 131.50 | 64/64 | 10.00 | 106.00 | 226/300 | +147.9 |
 | 8B · independent clean repeat | 833 | 130.00 | 64/64 | 10.20 | 107.00 | 224/300 | +148.4 |
 | 8B · self-contained run, December 3 | 701 | 133.75 | 64/64 | 10.20 | 108.50 | 226/300 | +151.6 |
@@ -33,6 +34,8 @@ Across the eight 8B runs tabulated in the experiment log, the published-referenc
 ## Serving configuration
 
 vLLM splits the GPTQ8 target across both T4s using tensor parallelism. Prefix caching reuses shared prompt blocks. Chunked prefill schedules long inputs alongside decoding within a 16,384-token context. The native SM75 attention kernels handle long prefill and batched short decode. EAGLE3 proposes up to three tokens at a time and Qwen3-8B verifies them using standard acceptance. All requests use the same target, draft and quantization. [Launch configuration](scripts/serve.sh) · [CUDA implementation](plugins/t4_tensor_attention)
+
+In version 10, 14/16 sequential greedy outputs matched the archived plain-target control. The first differences were on probes 9 and 12. [Version 10 token comparison](experiments/submission-dec5/8b/greedy-comparison.json)
 
 In the independent clean repeat, the speculative server reproduced 14/16 plain-target greedy outputs sequentially and 15/16 concurrently. Comparing first divergences found nearly tied logits and one isolated token choice whose cause remains open. The notebook saves the greedy diagnostic after the full score. [Prefix comparisons](experiments/short-decode-clean-v1/prefix-controls.json) · [FP32 replay of the same prefixes](experiments/short-decode-clean-v1/gptq8-cpu-margins.json)
 

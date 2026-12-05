@@ -1,0 +1,24 @@
+[
+  {
+    "path": "/v1/completions",
+    "text_events": 19,
+    "first_text_s": 0.1537787989999515,
+    "last_text_s": 0.6140387609999607,
+    "usage": {
+      "prompt_tokens": 13,
+      "total_tokens": 45,
+      "completion_tokens": 32
+    }
+  },
+  {
+    "path": "/v1/chat/completions",
+    "text_events": 10,
+    "first_text_s": 0.06277673700003561,
+    "last_text_s": 0.2952743749999627,
+    "usage": {
+      "prompt_tokens": 25,
+      "total_tokens": 57,
+      "completion_tokens": 32
+    }
+  }
+]
