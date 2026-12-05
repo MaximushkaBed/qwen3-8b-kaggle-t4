@@ -45,7 +45,7 @@ In the independent clean repeat, the speculative server reproduced 14/16 plain-t
 | Mixed 4/8-bit weights would reduce decode cost | Quantize selected MLP projections and compare against the same-session baseline | The restored model scored +172.0 paired (+145.4 published). On a separate 1,000-question check it answered 783 versus 814 for baseline, a 3.1-point loss | Use GPTQ8 for the submission’s quality margin. |
 | More prefill tokens per iteration would raise 8B throughput | Compare budgets of 4,096 and 2,048 on the same cards | Published score moved from +147.1 to +147.8 | Retain the measured 2,048-token configuration. |
 
-The full log records negative trials, CUDA profiling, fresh-prompt tests, the +166.3 published-reference mixed-weight run, independent baselines and scripts for reproducing individual experiments. [Experiment log](docs/experiments.md) · [All tested hypotheses](docs/experiments.md#tested-hypotheses) · [Historical run archive on the submission account](https://www.kaggle.com/datasets/wefffwe/qwen3-two-t4-validation-runs)
+The full log records negative trials, CUDA profiling, fresh-prompt tests, the +166.3 published-reference mixed-weight run, independent baselines and scripts for reproducing individual experiments. [Experiment log](docs/experiments.md) · [All tested hypotheses](docs/experiments.md#tested-hypotheses) · [Download the 30-run archive with source JSONs and reproduction instructions](experiments/dec2-4-validation.zip)
 
 ## Sources and licenses
 
